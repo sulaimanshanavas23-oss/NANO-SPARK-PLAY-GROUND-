@@ -61,12 +61,12 @@ export function Navbar() {
           scrolled && "shadow-nav",
         )}
       >
-        <div className="container-wide flex h-14 items-center gap-2 sm:h-16 sm:gap-4">
+        <div className="container-wide flex h-16 items-center gap-2 sm:h-[68px] sm:gap-4">
           <Logo size="xs" className="shrink-0" />
 
           <nav
             aria-label="Primary"
-            className="no-scrollbar hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto lg:flex"
+            className="no-scrollbar hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto lg:flex"
           >
             {navigation.map((item) => {
               const active = isActive(item.href);
@@ -76,8 +76,8 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group relative whitespace-nowrap rounded-lg px-2 py-2 text-[12px] font-semibold transition-colors duration-200 xl:px-2.5 xl:text-[12.5px]",
-                    active ? "text-ink" : "text-ink/70 hover:text-ink",
+                    "group relative whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[13px] font-bold transition-colors duration-200 xl:px-3 xl:text-[14px]",
+                    active ? "text-ink" : "text-ink/85 hover:text-ink",
                   )}
                 >
                   {item.label}

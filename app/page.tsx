@@ -33,6 +33,41 @@ export default function HomePage() {
     <>
       <Hero />
 
+      <section className="pb-6 pt-8 sm:pt-10">
+        <div className="container-wide grid gap-4 sm:grid-cols-2">
+          <Reveal delay={0.08}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-ink/10">
+              <Image
+                src={assets.images.classroom}
+                alt="A Nano Spark classroom teaching session with students and technology"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
+              <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                Workshops &amp; classes
+              </span>
+            </div>
+          </Reveal>
+          <Reveal delay={0.14}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-ink/10">
+              <Image
+                src={assets.images.droneLab}
+                alt="Students working with drones and robotics in the Nano Spark lab"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
+              <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                Robotics experiments
+              </span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <Marquee
         className="mt-14"
         items={[
@@ -204,39 +239,6 @@ export default function HomePage() {
                     {feature}
                   </div>
                 ))}
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <Reveal delay={0.08}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-ink/10">
-                <Image
-                  src={assets.images.classroom}
-                  alt="A Nano Spark classroom teaching session with students and technology"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
-                <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
-                  Workshops &amp; classes
-                </span>
-              </div>
-            </Reveal>
-            <Reveal delay={0.14}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-ink/10">
-                <Image
-                  src={assets.images.droneLab}
-                  alt="Students working with drones and robotics in the Nano Spark lab"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
-                <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
-                  Robotics experiments
-                </span>
               </div>
             </Reveal>
           </div>

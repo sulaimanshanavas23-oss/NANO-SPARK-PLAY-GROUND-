@@ -7,10 +7,12 @@ import {
   ArrowLeft,
   ArrowRight,
   Boxes,
+  ChevronLeft,
   Maximize2,
   Play,
   RefreshCw,
   Sparkles,
+  X,
 } from "lucide-react";
 import { labs, getLab, type Lab } from "@/src/lib/labs";
 import { LabGlyph } from "@/components/shared/icons";
@@ -81,7 +83,7 @@ export function PlaygroundWorkspace() {
   const [selectedId, setSelectedId] = useState(initial.id);
   const [frameKey, setFrameKey] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
-  const [entered, setEntered] = useState(params.get("embed") === "1");
+  const [entered, setEntered] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const visited = useRef<Set<string>>(new Set());
 
@@ -111,11 +113,20 @@ export function PlaygroundWorkspace() {
     setFrameKey((value) => value + 1);
   }, [selected.id]);
 
+  useEffect(() => {
+    if (!entered) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [entered]);
+
   const selectLab = useCallback(
     (id: string) => {
       setSelectedId(id);
-      setEntered(false);
-      setViewerOpen(true);
+      setEntered(true);
+      setViewerOpen(false);
       setFrameKey((value) => value + 1);
       router.replace(`/playground?lab=${id}`, { scroll: false });
     },
@@ -259,45 +270,15 @@ export function PlaygroundWorkspace() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
-                {entered && selected.url && (
-                  <>
-                    <button
-                      onClick={reload}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-                      aria-label="Reload embedded lab"
-                      title="Reload"
-                    >
-                      <RefreshCw className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={fullscreen}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-                      aria-label="Fullscreen lab"
-                      title="Fullscreen"
-                    >
-                      <Maximize2 className="h-4 w-4" />
-                    </button>
-                  </>
-                )}
-              </div>
+              <div className="flex flex-wrap items-center gap-1.5" />
             </div>
 
-            <div ref={frameRef} className="mt-4">
-              {entered && selected.url ? (
-                <LabEmbed
-                  key={frameKey}
-                  url={selected.url}
-                  name={selected.name}
-                  description={selected.description}
-                />
-              ) : (
-                <LabShowcase
-                  lab={selected}
-                  onOpen3D={() => setViewerOpen(true)}
-                  onEnter={() => setEntered(true)}
-                />
-              )}
+            <div className="mt-4">
+              <LabShowcase
+                lab={selected}
+                onOpen3D={() => setViewerOpen(true)}
+                onEnter={() => setEntered(true)}
+              />
             </div>
 
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -378,6 +359,80 @@ export function PlaygroundWorkspace() {
         open={viewerOpen}
         onClose={() => setViewerOpen(false)}
       />
+
+      {entered && selected.url && (
+        <div className="fixed inset-0 z-[150] flex flex-col bg-white">
+          <div className="flex items-center gap-2 border-b border-ink/10 bg-white px-2 py-2 sm:px-4">
+            <button
+              type="button"
+              onClick={() => setEntered(false)}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+              aria-label="Back to playground"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink text-spark-yellow">
+              <LabGlyph icon={selected.icon} className="h-4 w-4" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-ink-muted/60">
+                Lab {selected.number}
+              </p>
+              <p className="truncate font-display text-[13px] font-semibold leading-tight">
+                {selected.name}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={reload}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+              aria-label="Reload lab"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={fullscreen}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+              aria-label="Fullscreen lab"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setEntered(false)}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+              aria-label="Close lab"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="flex gap-1 overflow-x-auto border-b border-ink/10 bg-white px-2 py-1.5 sm:px-3">
+            {labs.map((lab) => (
+              <button
+                key={lab.id}
+                type="button"
+                onClick={() => selectLab(lab.id)}
+                className={cn(
+                  "flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors",
+                  lab.id === selected.id
+                    ? "border-ink bg-ink text-white"
+                    : "border-ink/10 text-ink-muted hover:border-spark-dark/40 hover:text-ink",
+                )}
+                aria-current={lab.id === selected.id ? "page" : undefined}
+              >
+                <span className="opacity-50">{lab.number}</span>
+                {lab.shortName}
+              </button>
+            ))}
+          </div>
+
+          <div ref={frameRef} className="relative min-h-0 flex-1 bg-white">
+            <LabEmbed key={frameKey} url={selected.url} name={selected.name} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

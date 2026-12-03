@@ -874,43 +874,6 @@ function KartModel({ children }: { children?: ReactNode }) {
   );
 }
 
-function DuckModel({ children }: { children?: ReactNode }) {
-  return (
-    <group scale={0.98} rotation={[0, 0.35, 0]}>
-      {children}
-      <mesh position={[0, 0.42, 0]} scale={[1, 0.85, 1.15]}>
-        <sphereGeometry args={[0.46, 28, 22]} />
-        <meshStandardMaterial color="#FFC107" roughness={0.45} metalness={0.05} />
-      </mesh>
-      <mesh position={[0.28, 0.78, 0]}>
-        <sphereGeometry args={[0.25, 24, 20]} />
-        <meshStandardMaterial color="#FFD54F" roughness={0.4} />
-      </mesh>
-      <mesh position={[0.52, 0.76, 0]} rotation={[0, 0, -Math.PI / 2]}>
-        <coneGeometry args={[0.11, 0.22, 18]} />
-        <meshStandardMaterial color="#f28c28" roughness={0.5} />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[0.36, 0.86, side * 0.14]}>
-          <sphereGeometry args={[0.035, 12, 12]} />
-          <meshStandardMaterial color="#111111" roughness={0.3} />
-        </mesh>
-      ))}
-      <mesh position={[0, 0.46, 0.38]} scale={[1.1, 0.65, 0.15]} rotation={[0, 0, 0.3]}>
-        <sphereGeometry args={[0.24, 18, 14]} />
-        <meshStandardMaterial color="#ffb300" roughness={0.5} />
-      </mesh>
-      {[-0.18, 0.18].map((z) => (
-        <mesh key={z} position={[0.02, 0.13, z]}>
-          <boxGeometry args={[0.26, 0.04, 0.14]} />
-          <meshStandardMaterial color="#f28c28" roughness={0.6} />
-        </mesh>
-      ))}
-      <Led color="#00e5ff" position={[0.1, 0.58, 0.38]} size={0.02} />
-    </group>
-  );
-}
-
 function AlgorithmModel({ children }: { children?: ReactNode }) {
   const nodes: [number, number, number][] = [
     [-0.68, 0.38, 0.12],
@@ -1027,8 +990,6 @@ export function LabModel({
       return <WokwiModel>{children}</WokwiModel>;
     case "spark-to-wheels":
       return <KartModel>{children}</KartModel>;
-    case "microduck-simulator":
-      return <DuckModel>{children}</DuckModel>;
     case "algorithm-lab":
       return <AlgorithmModel>{children}</AlgorithmModel>;
     case "system-design-lab":

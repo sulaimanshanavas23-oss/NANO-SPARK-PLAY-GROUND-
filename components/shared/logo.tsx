@@ -60,7 +60,7 @@ export function Logo({
             size === "lg"
               ? "h-10 sm:h-12 lg:h-14"
               : size === "xs"
-                ? "h-7 sm:h-8"
+                ? "h-9 sm:h-11"
                 : "h-10 sm:h-12",
           )}
         />

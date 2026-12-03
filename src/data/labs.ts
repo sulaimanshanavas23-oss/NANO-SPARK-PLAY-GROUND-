@@ -64,8 +64,24 @@ export const labsData: LabDefinition[] = [
     skills: ["Wiring", "Connections", "Circuit tracing", "Safety"],
   },
   {
-    id: "robotics-lab",
+    id: "nano-lab",
     order: 3,
+    name: "NANO Lab",
+    icon: "bot",
+    color: "#FFB900",
+    description:
+      "Explore the NANO Lab robotics workspace — assemble, wire and program a real robot step by step.",
+    type: "embed",
+    url: "https://robotics-lab-app.vercel.app/",
+    has3D: false,
+    tagline: "Build and program a NANO robot",
+    longDescription:
+      "Open the NANO Lab robotics app right inside the playground. Assemble the robot, connect its electronics and write the code that brings it to life, all in one interactive workspace.",
+    skills: ["Robotics", "Assembly", "Wiring", "Programming"],
+  },
+  {
+    id: "robotics-lab",
+    order: 5,
     name: "Robotics Lab",
     icon: "bot",
     color: "#4DD0E1",
@@ -97,7 +113,7 @@ export const labsData: LabDefinition[] = [
   },
   {
     id: "esp32-lab",
-    order: 5,
+    order: 6,
     name: "ESP32 Lab",
     icon: "wifi",
     color: "#FFD54F",
@@ -113,7 +129,7 @@ export const labsData: LabDefinition[] = [
   },
   {
     id: "roverkit-lab",
-    order: 6,
+    order: 7,
     name: "RoverKit Lab",
     icon: "rover",
     color: "#FFC107",
@@ -134,7 +150,7 @@ export const labsData: LabDefinition[] = [
   },
   {
     id: "wokwi-lab",
-    order: 7,
+    order: 8,
     name: "Wokwi Lab",
     icon: "chip",
     color: "#9C6ADE",
@@ -150,7 +166,7 @@ export const labsData: LabDefinition[] = [
   },
   {
     id: "3d-explore",
-    order: 8,
+    order: 9,
     name: "3D Explore Lab",
     icon: "boxes",
     color: "#FFB900",
@@ -171,7 +187,7 @@ export const labsData: LabDefinition[] = [
   },
   {
     id: "spark-to-wheels",
-    order: 9,
+    order: 10,
     name: "Spark to Wheels Lab",
     icon: "wheels",
     color: "#FF7043",
@@ -184,22 +200,6 @@ export const labsData: LabDefinition[] = [
     longDescription:
       "Explore the journey from a first circuit spark to a wheeled robot that responds to code and sensors.",
     skills: ["Motors", "Wheels", "Control code", "Prototyping"],
-  },
-  {
-    id: "microduck-simulator",
-    order: 10,
-    name: "MicroDuck Simulator Lab",
-    icon: "duck",
-    color: "#FFD54F",
-    description:
-      "Meet MicroDuck, a tiny open-source robot duck you can simulate and program in your browser.",
-    type: "embed",
-    url: "https://huggingface.co/spaces/pollen-robotics/microduck-simulator",
-    has3D: true,
-    tagline: "Simulate a tiny robot duck",
-    longDescription:
-      "Pollen Robotics' MicroDuck simulator lets you explore a small walking robot and its playful behaviours.",
-    skills: ["Robotics", "Simulation", "Gait", "Programming"],
   },
   {
     id: "algorithm-lab",

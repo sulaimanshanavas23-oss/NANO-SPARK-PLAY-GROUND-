@@ -450,48 +450,6 @@ export const labModelConfigs: Record<string, LabModelConfig> = {
       },
     ],
   },
-  "microduck-simulator": {
-    id: "microduck-simulator",
-    modelPath: "/models/duck/microduck.glb",
-    placeholder: true,
-    accent: "#FFD54F",
-    rotation: [0.04, 0.35, 0],
-    idleRotation: 0.16,
-    hoverRotation: 0.52,
-    hoverScale: 1.25,
-    previewCamera: cameraPreview,
-    viewerCamera: cameraViewer,
-    hotspots: [
-      {
-        id: "body",
-        label: "Duck body",
-        detail:
-          "The rounded yellow body houses the tiny controller and battery.",
-        position: [0, 0.42, 0],
-      },
-      {
-        id: "head",
-        label: "Head & eyes",
-        detail:
-          "The head carries the sensors and status LEDs used by the simulator.",
-        position: [0.28, 0.78, 0],
-      },
-      {
-        id: "beak",
-        label: "Beak",
-        detail:
-          "The orange beak is the recognisable front of the MicroDuck.",
-        position: [0.52, 0.76, 0],
-      },
-      {
-        id: "feet",
-        label: "Feet",
-        detail:
-          "Two small feet anchor the duck and complete its walking gait.",
-        position: [0.02, 0.13, 0.18],
-      },
-    ],
-  },
   "algorithm-lab": {
     id: "algorithm-lab",
     modelPath: "/models/algorithms/algorithm-graph.glb",
