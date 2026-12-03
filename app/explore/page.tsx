@@ -24,23 +24,23 @@ import { labs } from "@/src/lib/labs";
 export const metadata: Metadata = {
   title: "Explore the Labs",
   description:
-    "Explore the seven interactive Nano Playground labs: Arduino, ESP32, Protocol Explorer, Electronics 101, RoverKit, 3D Vehicle Explorer and Robotics.",
+    "Explore the fifteen interactive Nano Playground labs: electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, micro:bit, algorithms, system design, protocols, block coding and chess.",
 };
 
 export default function ExplorePage() {
   return (
     <>
       <PageHero
-        eyebrow="Explore labs · 7 interactive stations"
+        eyebrow="Explore labs · 15 interactive stations"
         title={
           <>
-            One campus. Seven ways to{" "}
+            One campus. Fifteen ways to{" "}
             <span className="text-spark-dark">start building.</span>
           </>
         }
         description="Every Nano Spark laboratory is a real working application with a dedicated station on the 3D campus. Inspect the stations, open the exploded view and step into any lab."
         image={assets.images.labsCampus}
-        imageAlt="The Nano Spark Interactive Learning Labs campus with seven illuminated laboratory platforms"
+        imageAlt="The Nano Spark Interactive Learning Labs campus with fifteen illuminated laboratory platforms"
         actions={
           <>
             <Link href="#campus" className={buttonClass("primary")}>
@@ -83,7 +83,7 @@ export default function ExplorePage() {
             action={
               <div className="flex flex-wrap gap-2">
                 <span className="chip">
-                  <Boxes className="h-3.5 w-3.5" /> 7 stations
+                  <Boxes className="h-3.5 w-3.5" /> 15 stations
                 </span>
                 <span className="chip">
                   <Sparkles className="h-3.5 w-3.5" /> Real-time WebGL
@@ -103,7 +103,7 @@ export default function ExplorePage() {
             eyebrow="Laboratory index"
             title={
               <>
-                Seven labs.{" "}
+                Fifteen labs.{" "}
                 <span className="text-spark-dark">Every one live.</span>
               </>
             }
@@ -156,7 +156,7 @@ export default function ExplorePage() {
             <div className="relative overflow-hidden rounded-[28px] border border-ink/10">
               <Image
                 src={assets.images.labsCampus}
-                alt="Overhead view of the seven Nano Spark lab stations"
+                alt="Overhead view of the fifteen Nano Spark lab stations"
                 width={1256}
                 height={1256}
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -168,7 +168,7 @@ export default function ExplorePage() {
                   The Nano Spark campus
                 </p>
                 <span className="rounded-full bg-spark-yellow px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-ink">
-                  7 labs
+                  15 labs
                 </span>
               </div>
             </div>

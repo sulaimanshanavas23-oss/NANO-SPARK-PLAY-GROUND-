@@ -22,7 +22,7 @@ import {
 } from "@/src/lib/use-device-quality";
 import { cn } from "@/src/lib/utils";
 
-const RING_RADIUS = 5.2;
+const RING_RADIUS = 6.4;
 const STATION_RADIUS = 1.2;
 const CAMERA_FOV = 20;
 const CAMERA_AZIMUTH = Math.PI / 4;
@@ -33,16 +33,6 @@ const CAMERA_DIRECTION = new THREE.Vector3(
   Math.sin(CAMERA_AZIMUTH) * Math.cos(CAMERA_ELEVATION),
 ).normalize();
 
-const LAB_ORDER = [
-  "arduino-lab",
-  "esp32-lab",
-  "protocol-explorer",
-  "electronics-101",
-  "roverkit-lab",
-  "vehicle-explorer",
-  "robotics-lab",
-] as const;
-
 export type StationConfig = {
   id: string;
   index: number;
@@ -50,10 +40,10 @@ export type StationConfig = {
   position: [number, number, number];
 };
 
-export const LAB_STATIONS: StationConfig[] = LAB_ORDER.map((id, index) => {
-  const angle = Math.PI / 2 + (index / LAB_ORDER.length) * Math.PI * 2;
+export const LAB_STATIONS: StationConfig[] = labs.map((lab, index) => {
+  const angle = -Math.PI / 2 + (index / labs.length) * Math.PI * 2;
   return {
-    id,
+    id: lab.id,
     index,
     angle,
     position: [
@@ -83,7 +73,7 @@ function getFitDistance(
   const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect);
   const limitingFov = Math.min(verticalFov, horizontalFov);
   const radius =
-    RING_RADIUS * (exploded ? 1.55 : 1) + STATION_RADIUS + 0.4;
+    RING_RADIUS * (exploded ? 1.45 : 1) + STATION_RADIUS + 0.5;
   return (radius * 1.12) / Math.sin(limitingFov / 2);
 }
 
@@ -122,9 +112,9 @@ function CameraRig({
     const zoomFactor = 1 - zoom * 0.1;
     const target = base
       ? new THREE.Vector3(
-          base[0] * (exploded ? 1.5 : 1),
+          base[0] * (exploded ? 1.45 : 1),
           exploded ? 0.9 : 0.68,
-          base[2] * (exploded ? 1.55 : 1),
+          base[2] * (exploded ? 1.45 : 1),
         )
       : new THREE.Vector3(0, exploded ? 0.85 : 0.55, 0);
 
@@ -227,10 +217,9 @@ function Ground({ quality }: { quality: SceneQuality }) {
 }
 
 function Pathways({ exploded }: { exploded: boolean }) {
-  const material = useRef<THREE.MeshBasicMaterial>(null);
-  const geometry = useMemo(() => {
-    const points = Array.from({ length: 96 }, (_, index) => {
-      const angle = (index / 96) * Math.PI * 2;
+  const partyRing = useMemo(() => {
+    const points = Array.from({ length: 120 }, (_, index) => {
+      const angle = (index / 120) * Math.PI * 2;
       return new THREE.Vector3(
         Math.cos(angle) * RING_RADIUS,
         0.02,
@@ -238,49 +227,33 @@ function Pathways({ exploded }: { exploded: boolean }) {
       );
     });
     const curve = new THREE.CatmullRomCurve3(points, true);
-    return new THREE.TubeGeometry(curve, 160, 0.012, 6, true);
+    return new THREE.TubeGeometry(curve, 180, 0.012, 6, true);
   }, []);
 
-  useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => () => partyRing.dispose(), [partyRing]);
 
-  useFrame((_, delta) => {
-    if (!material.current) return;
-    const k = 1 - Math.exp(-delta * 5);
-    material.current.opacity = THREE.MathUtils.lerp(
-      material.current.opacity,
-      exploded ? 0.16 : 0.38,
-      k,
-    );
-  });
-
-  return (
-    <mesh geometry={geometry}>
-      <meshBasicMaterial
-        ref={material}
-        color="#FFC107"
-        transparent
-        opacity={0.38}
-        toneMapped={false}
-        depthWrite={false}
-      />
-    </mesh>
-  );
-}
-
-function Spokes() {
   return (
     <group>
+      <mesh geometry={partyRing}>
+        <meshBasicMaterial
+          color="#FFC107"
+          transparent
+          opacity={exploded ? 0.14 : 0.34}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
       {LAB_STATIONS.map((station) => (
         <Line
           key={station.id}
           points={[
-            [0, 0.06, 0],
-            [station.position[0], 0.06, station.position[2]],
+            [0, 0.02, 0],
+            [station.position[0], 0.02, station.position[2]],
           ]}
           color="#FFC107"
-          lineWidth={1.4}
+          lineWidth={1.1}
           transparent
-          opacity={0.4}
+          opacity={exploded ? 0.08 : 0.22}
         />
       ))}
     </group>
@@ -463,7 +436,7 @@ function StationPill({
         onFocus={() => onHover(true)}
         onBlur={() => onHover(false)}
         className={cn(
-          "min-w-[116px] rounded-xl border bg-ink/90 px-2.5 py-2 text-left shadow-[0_8px_30px_rgba(0,0,0,0.22)] transition-colors sm:min-w-[156px] sm:px-3",
+          "min-w-[104px] rounded-xl border bg-ink/90 px-2.5 py-2 text-left shadow-[0_8px_30px_rgba(0,0,0,0.22)] transition-colors sm:min-w-[132px] sm:px-3",
           selected || hovered
             ? "border-spark-yellow/50 bg-ink/95"
             : "border-white/10 hover:border-spark-yellow/35",
@@ -498,6 +471,7 @@ function LabStation({
   exploded,
   onSelect,
   reduceMotion,
+  modelSpeed,
 }: {
   lab: Lab;
   station: StationConfig;
@@ -505,6 +479,7 @@ function LabStation({
   exploded: boolean;
   onSelect: (id: string | null) => void;
   reduceMotion: boolean;
+  modelSpeed: number;
 }) {
   const group = useRef<THREE.Group>(null);
   const model = useRef<THREE.Group>(null);
@@ -523,8 +498,8 @@ function LabStation({
   useFrame(({ clock }, delta) => {
     if (!group.current) return;
     const k = 1 - Math.exp(-delta * 6);
-    const targetX = base[0] * (exploded ? 1.5 : 1);
-    const targetZ = base[2] * (exploded ? 1.55 : 1);
+    const targetX = base[0] * (exploded ? 1.45 : 1);
+    const targetZ = base[2] * (exploded ? 1.45 : 1);
     const targetY =
       (exploded ? 0.55 : 0) + (hovered ? 0.08 : 0) + (selected ? 0.12 : 0);
 
@@ -562,7 +537,7 @@ function LabStation({
         k,
       );
       if (!reduceMotion) {
-        const speed = hovered || selected ? 0.55 : 0.14;
+        const speed = (hovered || selected ? 0.55 : 0.14) * modelSpeed;
         model.current.rotation.y += delta * speed;
       }
     }
@@ -629,6 +604,7 @@ function Scene({
   resetSignal,
   reduceMotion,
   quality,
+  modelSpeed,
 }: {
   selectedId: string | null;
   onSelect: (id: string | null) => void;
@@ -640,6 +616,7 @@ function Scene({
   resetSignal: number;
   reduceMotion: boolean;
   quality: SceneQuality;
+  modelSpeed: number;
 }) {
   const settings = QUALITY_SETTINGS[quality];
   const size = useThree((state) => state.size);
@@ -677,8 +654,9 @@ function Scene({
 
       <Ground quality={quality} />
       <Pathways exploded={exploded} />
-      <Spokes />
-      <CentralHub onReset={onReset} reduceMotion={reduceMotion} />
+      <group scale={1.35}>
+        <CentralHub onReset={onReset} reduceMotion={reduceMotion} />
+      </group>
       <ContactShadows
         position={[0, 0.008, 0]}
         opacity={0.28}
@@ -701,6 +679,7 @@ function Scene({
             exploded={exploded}
             onSelect={onSelect}
             reduceMotion={reduceMotion}
+            modelSpeed={modelSpeed}
           />
         );
       })}
@@ -744,6 +723,7 @@ export default function CampusCanvas({
   zoom = 0,
   resetSignal = 0,
   reduceMotion = false,
+  modelSpeed = 1,
 }: {
   selectedId: string | null;
   onSelect: (id: string | null) => void;
@@ -754,6 +734,7 @@ export default function CampusCanvas({
   zoom?: number;
   resetSignal?: number;
   reduceMotion?: boolean;
+  modelSpeed?: number;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const quality = useDeviceQuality();
@@ -767,7 +748,7 @@ export default function CampusCanvas({
         shadows={settings.shadows ? { type: THREE.PCFSoftShadowMap } : false}
         frameloop={active ? "always" : "demand"}
         performance={{ min: 0.4 }}
-        camera={{ position: [18, 14, 22], fov: CAMERA_FOV, near: 0.1, far: 120 }}
+        camera={{ position: [18, 14, 22], fov: CAMERA_FOV, near: 0.1, far: 240 }}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         onPointerMissed={() => onSelect(null)}
         className="!absolute inset-0"
@@ -784,6 +765,7 @@ export default function CampusCanvas({
             resetSignal={resetSignal}
             reduceMotion={reduceMotion}
             quality={quality}
+            modelSpeed={modelSpeed}
           />
         </Suspense>
       </Canvas>

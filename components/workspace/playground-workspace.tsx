@@ -1,17 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
+  Boxes,
   CheckCircle2,
   ExternalLink,
-  Loader2,
   Maximize2,
   Play,
   RefreshCw,
@@ -19,80 +16,75 @@ import {
   Wifi,
 } from "lucide-react";
 import { labs, getLab, type Lab } from "@/src/lib/labs";
-import { assets } from "@/src/lib/assets";
-import { buttonClass } from "@/components/shared/button";
 import { LabGlyph } from "@/components/shared/icons";
 import { Lab3DPreview } from "@/components/laboratories/lab-3d-preview";
+import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
+import { LabEmbed } from "@/src/components/labs/lab-embed";
+import { BlockCodingLab } from "@/src/components/labs/block-coding-lab";
+import { ChessLab } from "@/src/components/labs/chess-lab";
 import { useApp } from "@/src/lib/store/app-provider";
 import { cn } from "@/src/lib/utils";
 
-type FrameState = "loading" | "ready" | "blocked";
+function NativeLabPanel({ lab }: { lab: Lab }) {
+  const [viewerOpen, setViewerOpen] = useState(false);
 
-function LaunchCard({
-  lab,
-  reason,
-  onRetry,
-}: {
-  lab: Lab;
-  reason: "blocked" | "external";
-  onRetry?: () => void;
-}) {
+  if (lab.id === "block-coding") return <BlockCodingLab />;
+  if (lab.id === "chess") return <ChessLab />;
+
   return (
-    <div className="relative flex h-full items-center justify-center overflow-hidden p-5 sm:p-8">
-      <Image
-        src={assets.images.labsCampus}
-        alt=""
-        fill
-        sizes="(max-width: 1024px) 100vw, 900px"
-        className="object-cover opacity-[0.14]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#f7f7f4] via-[#f7f7f4]/80 to-[#f3e6bd]/50" />
-      <div className="relative w-full max-w-md rounded-3xl border border-ink/10 bg-white/90 p-5 text-center shadow-card backdrop-blur sm:p-6">
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-spark-yellow">
-            <LabGlyph icon={lab.icon} className="h-4 w-4" />
+    <div className="rounded-2xl border border-ink/10 bg-white p-4 sm:p-5">
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
+        <Lab3DPreview
+          lab={lab}
+          onExpand={() => setViewerOpen(true)}
+          className="min-h-[240px] w-full"
+        />
+        <div>
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-spark-yellow">
+            <LabGlyph icon={lab.icon} className="h-5 w-5" />
           </span>
-          <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-spark-dark">
-            Lab {lab.number}
+          <h3 className="mt-4 font-display text-xl font-semibold">
+            {lab.name}
+          </h3>
+          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+            {lab.longDescription}
           </p>
-        </div>
-        <Lab3DPreview lab={lab} className="mx-auto mt-3 h-32 w-full" showHint={false} />
-        <h3 className="mt-4 font-display text-2xl font-semibold">{lab.name}</h3>
-        <p className="mt-2 text-[12.5px] leading-relaxed text-ink-muted">
-          This application runs best in its own full-screen environment. Launch
-          it below — the workspace will keep your place in the campus.
-        </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
-          {lab.skills.slice(0, 3).map((skill) => (
-            <span
-              key={skill}
-              className="rounded-full border border-ink/[0.08] bg-warm px-2.5 py-1 text-[10px] text-ink-muted"
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {lab.skills.slice(0, 4).map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-ink/[0.08] bg-warm px-2.5 py-1 text-[10px] text-ink-muted"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setViewerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-spark-dark"
             >
-              {skill}
-            </span>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
-          <a
-            href={lab.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className={buttonClass("primary")}
-          >
-            <Play className="h-4 w-4 fill-current" /> Open lab
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-          {reason === "blocked" && onRetry && (
-            <button onClick={onRetry} className={buttonClass("outline")}>
-              <RefreshCw className="h-4 w-4" /> Retry embed
+              <Boxes className="h-3.5 w-3.5" /> Open 3D explorer
             </button>
-          )}
+            {lab.url && (
+              <a
+                href={lab.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-4 py-2.5 text-[11px] font-semibold text-ink-muted transition-colors hover:border-spark-dark/40 hover:text-ink"
+              >
+                <ExternalLink className="h-3.5 w-3.5" /> Launch app
+              </a>
+            )}
+          </div>
         </div>
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-ink-muted/60">
-          <ExternalLink className="h-3 w-3" />
-          Runs best in a dedicated browser tab
-        </p>
       </div>
+      <LabModelViewer
+        lab={lab}
+        open={viewerOpen}
+        onClose={() => setViewerOpen(false)}
+      />
     </div>
   );
 }
@@ -104,7 +96,6 @@ export function PlaygroundWorkspace() {
   const initial = getLab(params.get("lab") ?? "") ?? labs[0];
   const [selectedId, setSelectedId] = useState(initial.id);
   const [frameKey, setFrameKey] = useState(0);
-  const [frameState, setFrameState] = useState<FrameState>("loading");
   const frameRef = useRef<HTMLDivElement>(null);
   const visited = useRef<Set<string>>(new Set());
 
@@ -127,13 +118,8 @@ export function PlaygroundWorkspace() {
   }, [selected.id, recordLabVisit]);
 
   useEffect(() => {
-    setFrameState(selected.embeddable ? "loading" : "blocked");
     setFrameKey((value) => value + 1);
-    const timer = window.setTimeout(() => {
-      setFrameState((state) => (state === "loading" ? "blocked" : state));
-    }, 10000);
-    return () => window.clearTimeout(timer);
-  }, [selected.id, selected.embeddable]);
+  }, [selected.id]);
 
   const selectLab = useCallback(
     (id: string) => {
@@ -145,13 +131,9 @@ export function PlaygroundWorkspace() {
   );
 
   const reload = useCallback(() => {
-    if (!selected.embeddable) return;
-    setFrameState("loading");
+    if (selected.type !== "embed") return;
     setFrameKey((value) => value + 1);
-    window.setTimeout(() => {
-      setFrameState((state) => (state === "loading" ? "blocked" : state));
-    }, 10000);
-  }, [selected.embeddable]);
+  }, [selected.type]);
 
   async function fullscreen() {
     try {
@@ -171,7 +153,7 @@ export function PlaygroundWorkspace() {
                 Lab switcher
               </p>
               <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-[8.5px] font-semibold uppercase tracking-[0.1em] text-emerald-700">
-                7 online
+                {labs.length} online
               </span>
             </div>
             <nav className="grid grid-cols-1 gap-1">
@@ -245,14 +227,14 @@ export function PlaygroundWorkspace() {
               <p className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted/70">
                 Session progress
                 <span className="text-ink">
-                  {Object.keys(progress).length}/7
+                  {Object.keys(progress).length}/{labs.length}
                 </span>
               </p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink/10">
                 <div
                   className="h-full rounded-full bg-spark-yellow transition-all duration-500"
                   style={{
-                    width: `${(Object.keys(progress).length / 7) * 100}%`,
+                    width: `${(Object.keys(progress).length / labs.length) * 100}%`,
                   }}
                 />
               </div>
@@ -302,80 +284,40 @@ export function PlaygroundWorkspace() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
-                {selected.embeddable && (
-                  <button
-                    onClick={reload}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-                    aria-label="Reload embedded lab"
-                    title="Reload"
-                  >
-                    <RefreshCw className="h-4 w-4" />
-                  </button>
-                )}
-                {frameState === "ready" && (
-                  <button
-                    onClick={fullscreen}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-                    aria-label="Fullscreen lab"
-                    title="Fullscreen"
-                  >
-                    <Maximize2 className="h-4 w-4" />
-                  </button>
+                {selected.type === "embed" && (
+                  <>
+                    <button
+                      onClick={reload}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+                      aria-label="Reload embedded lab"
+                      title="Reload"
+                    >
+                      <RefreshCw className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={fullscreen}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+                      aria-label="Fullscreen lab"
+                      title="Fullscreen"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </button>
+                  </>
                 )}
               </div>
             </div>
 
-            <div
-              ref={frameRef}
-              className="relative mt-4 h-[70vh] min-h-[420px] overflow-hidden rounded-2xl border border-ink/10 bg-[#f6f6f2] sm:min-h-[480px] lg:h-[70vh]"
-            >
-              {selected.embeddable && frameState !== "blocked" && (
-                <iframe
+            <div ref={frameRef} className="mt-4">
+              {selected.type === "embed" ? (
+                <LabEmbed
                   key={frameKey}
-                  src={selected.url}
-                  title={`${selected.name} interactive lab`}
-                  className="h-full w-full border-0 bg-white"
-                  allow="fullscreen; clipboard-read; clipboard-write; autoplay"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  onLoad={() => setFrameState("ready")}
+                  url={selected.url}
+                  name={selected.name}
+                  description={selected.description}
                 />
+              ) : (
+                <NativeLabPanel lab={selected} />
               )}
-
-              <AnimatePresence mode="wait">
-                {frameState === "loading" && (
-                  <motion.div
-                    key="loading"
-                    initial={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#f6f6f2]"
-                  >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-spark-yellow">
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                    </span>
-                    <p className="font-display text-sm font-semibold">
-                      Connecting to {selected.name}…
-                    </p>
-                    <p className="max-w-xs text-center text-[10.5px] leading-relaxed text-ink-muted">
-                      Preparing your interactive environment.
-                    </p>
-                  </motion.div>
-                )}
-
-                {frameState === "blocked" && (
-                  <motion.div
-                    key="blocked"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="absolute inset-0"
-                  >
-                    <LaunchCard
-                      lab={selected}
-                      reason={selected.embeddable ? "blocked" : "external"}
-                      onRetry={selected.embeddable ? reload : undefined}
-                    />
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
 
             <div className="mt-3 flex flex-wrap gap-1.5">

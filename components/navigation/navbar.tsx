@@ -113,8 +113,8 @@ export function Navbar() {
     return [
       ...recentItems,
       {
-        title: "Seven labs are online",
-        body: "Arduino, ESP32, Protocol Explorer and more are ready.",
+        title: "Fifteen labs are online",
+        body: "Electronics, Arduino, ESP32, robotics, coding and more are ready.",
         href: "/explore",
       },
       {

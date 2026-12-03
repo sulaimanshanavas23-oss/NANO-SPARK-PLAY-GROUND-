@@ -3,10 +3,11 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Boxes,
   Expand,
   Minus,
@@ -16,9 +17,11 @@ import {
   RotateCcw,
   Rotate3D,
   Sparkles,
+  X,
 } from "lucide-react";
 import { labs } from "@/src/lib/labs";
 import { assets } from "@/src/lib/assets";
+import { LabGlyph } from "@/components/shared/icons";
 import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
 import { useWebGLAvailable } from "@/components/shared/webgl";
 import { cn } from "@/src/lib/utils";
@@ -42,7 +45,7 @@ function SceneLoading({ height }: { height: string }) {
         </span>
         <p className="font-display text-sm font-semibold">Booting the 3D campus…</p>
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink-muted/70">
-          Seven stations · real-time WebGL
+          Fifteen stations · real-time WebGL
         </p>
       </div>
     </div>
@@ -59,7 +62,7 @@ export function CampusFallback({ height }: { height: string }) {
     >
       <Image
         src={assets.images.labsCampus}
-        alt="The seven Nano Spark interactive learning labs arranged on illuminated campus platforms"
+        alt="The fifteen Nano Spark interactive learning labs arranged on illuminated campus platforms"
         fill
         sizes="(max-width: 1024px) 100vw, 1400px"
         className="object-cover"
@@ -99,11 +102,10 @@ export function CampusExplorer({
   const reduceMotion = useReducedMotion() ?? false;
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const openTimer = useRef<number | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [exploded, setExploded] = useState(defaultExploded);
-  const [autoRotate, setAutoRotate] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(true);
   const [rotationSpeed, setRotationSpeed] = useState(0.55);
   const [zoom, setZoom] = useState(0);
   const [resetSignal, setResetSignal] = useState(0);
@@ -113,46 +115,16 @@ export function CampusExplorer({
     [selectedId],
   );
 
-  function clearOpenTimer() {
-    if (openTimer.current === null) return;
-    window.clearTimeout(openTimer.current);
-    openTimer.current = null;
-  }
-
-  useEffect(
-    () => () => {
-      if (openTimer.current !== null) {
-        window.clearTimeout(openTimer.current);
-      }
-    },
-    [],
-  );
-
   function handleSelect(id: string | null) {
-    clearOpenTimer();
     setSelectedId(id);
-
-    if (!id) {
-      setViewerOpen(false);
-      return;
-    }
-
     setViewerOpen(false);
-    openTimer.current = window.setTimeout(
-      () => {
-        setViewerOpen(true);
-        openTimer.current = null;
-      },
-      reduceMotion ? 0 : 950,
-    );
   }
 
   function reset() {
-    clearOpenTimer();
     setSelectedId(null);
     setViewerOpen(false);
     setExploded(false);
-    setAutoRotate(false);
+    setAutoRotate(true);
     setRotationSpeed(0.55);
     setZoom(0);
     setResetSignal((value) => value + 1);
@@ -192,6 +164,7 @@ export function CampusExplorer({
             zoom={zoom}
             resetSignal={resetSignal}
             reduceMotion={reduceMotion}
+            modelSpeed={0.45 + rotationSpeed * 1.2}
           />
         )}
 
@@ -203,7 +176,7 @@ export function CampusExplorer({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
-                3D Campus · 7 stations
+                3D Campus · 15 stations
               </span>
               <span className="hidden rounded-full border border-ink/10 bg-white/85 px-3 py-1.5 text-[10px] font-medium text-ink-muted shadow-sm backdrop-blur sm:inline-flex">
                 {exploded ? "Exploded view" : "Assembled"}
@@ -280,8 +253,8 @@ export function CampusExplorer({
                     setRotationSpeed(value);
                     setAutoRotate(value > 0);
                   }}
-                  aria-label="Lab rotation speed"
-                  title="Rotation speed"
+                  aria-label="Campus and model rotation speed"
+                  title="Campus & 3D model rotation speed"
                   className="lab-rotate-slider w-14 sm:w-24"
                 />
                 <span className="w-7 text-right text-[10px] font-medium tabular-nums text-white/55">
@@ -315,6 +288,110 @@ export function CampusExplorer({
             )}
           </>
         )}
+
+        <AnimatePresence>
+          {selectedLab && (
+            <motion.aside
+              key={selectedLab.id}
+              initial={{ x: "100%", opacity: 0.4 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: "100%", opacity: 0.4 }}
+              transition={{ type: "spring", stiffness: 300, damping: 32 }}
+              className="absolute inset-y-0 right-0 z-40 flex w-[min(88vw,380px)] flex-col border-l border-ink/10 bg-white/95 shadow-[-24px_0_70px_-32px_rgba(17,17,17,0.45)] backdrop-blur-xl"
+              aria-label={`${selectedLab.name} lab details`}
+            >
+              <div className="flex items-start justify-between gap-3 border-b border-ink/[0.07] p-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-ink shadow-sm"
+                    style={{ backgroundColor: selectedLab.accent }}
+                  >
+                    <LabGlyph icon={selectedLab.icon} className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-ink-muted/60">
+                      Lab {selectedLab.number}
+                    </p>
+                    <h3 className="truncate font-display text-lg font-bold">
+                      {selectedLab.name}
+                    </h3>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSelect(null)}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-warm hover:text-ink"
+                  aria-label="Close lab panel"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="min-h-0 flex-1 overflow-y-auto p-4">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="rounded-full bg-warm px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+                    {selectedLab.type === "embed" ? "Embedded app" : "Native lab"}
+                  </span>
+                  {selectedLab.has3D && (
+                    <span className="rounded-full bg-spark-yellow/20 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-spark-dark">
+                      3D station
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-3 text-[12px] font-semibold leading-relaxed text-ink">
+                  {selectedLab.tagline}
+                </p>
+                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-muted">
+                  {selectedLab.longDescription}
+                </p>
+
+                <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-muted/60">
+                  What you will learn
+                </p>
+                <ul className="mt-2 space-y-1.5">
+                  {selectedLab.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-muted"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-spark-dark" />
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 grid gap-2">
+                  {selectedLab.has3D && (
+                    <button
+                      type="button"
+                      onClick={() => setViewerOpen(true)}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-spark-dark"
+                    >
+                      <Rotate3D className="h-4 w-4" /> Explore in 3D
+                    </button>
+                  )}
+                  <Link
+                    href={`/playground?lab=${selectedLab.id}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-ink/10 bg-white px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-warm"
+                  >
+                    Open in playground <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  {selectedLab.url && (
+                    <a
+                      href={selectedLab.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-spark-dark/25 bg-spark-yellow/10 px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-spark-yellow/25"
+                    >
+                      Launch the app <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.aside>
+          )}
+        </AnimatePresence>
       </div>
 
       {selectedLab && (

@@ -1,10 +1,16 @@
 import {
+  Bird,
   Bot,
+  Boxes,
+  Cable,
   CarFront,
   CircuitBoard,
   Code2,
+  Cog,
   Cpu,
+  Crown,
   Network,
+  Puzzle,
   Shapes,
   Sparkles,
   Truck,
@@ -23,6 +29,14 @@ const labIcons: Record<LabIcon, LucideIcon> = {
   rover: CarFront,
   truck: Truck,
   bot: Bot,
+  cable: Cable,
+  chip: Cpu,
+  boxes: Boxes,
+  wheels: Cog,
+  duck: Bird,
+  code: Code2,
+  blocks: Puzzle,
+  chess: Crown,
 };
 
 export function LabGlyph({

@@ -240,8 +240,8 @@ export const labModelConfigs: Record<string, LabModelConfig> = {
       },
     ],
   },
-  "vehicle-explorer": {
-    id: "vehicle-explorer",
+  "3d-explore": {
+    id: "3d-explore",
     modelPath: "/models/vehicle/six-wheel-rover.glb",
     placeholder: true,
     accent: "#FFB900",

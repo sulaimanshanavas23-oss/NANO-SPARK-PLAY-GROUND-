@@ -10,7 +10,7 @@ import { labs } from "@/src/lib/labs";
 export const metadata: Metadata = {
   title: "Playground Workspace",
   description:
-    "One workspace for all seven Nano Spark interactive labs — Arduino, ESP32, protocols, electronics, RoverKit, 3D vehicle and robotics.",
+    "One workspace for all fifteen Nano Spark interactive labs — electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, micro:bit, algorithms, system design, protocols, block coding and chess.",
 };
 
 export default function PlaygroundPage() {
@@ -26,7 +26,7 @@ export default function PlaygroundPage() {
                 Playground · live lab workspace
               </p>
               <h1 className="mt-4 text-balance text-[2.4rem] leading-[1.03] sm:text-[3.2rem]">
-                Seven labs.{" "}
+                Fifteen labs.{" "}
                 <span className="text-spark-yellow">One workspace.</span>
               </h1>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/55">
@@ -37,7 +37,7 @@ export default function PlaygroundPage() {
               <div className="mt-6 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-semibold text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  7 verified live apps
+                  15 verified live labs
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[10px] text-white/60">
                   <ShieldCheck className="h-3 w-3" /> Secure cross-origin frames
@@ -61,7 +61,7 @@ export default function PlaygroundPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7">
+          <div className="mt-8 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5">
             {labs.map((lab) => (
               <Link
                 key={lab.id}

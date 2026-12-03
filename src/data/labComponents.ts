@@ -64,7 +64,7 @@ export const labComponents: Record<string, LabComponentConfig> = {
   "arduino-lab": {
     id: "arduino-lab",
     title: "Arduino UNO",
-    labNumber: "01",
+    labNumber: "04",
     model: null,
     cameraStart,
     cameraFov: 36,
@@ -228,7 +228,7 @@ export const labComponents: Record<string, LabComponentConfig> = {
   "esp32-lab": {
     id: "esp32-lab",
     title: "ESP32 DevKit",
-    labNumber: "02",
+    labNumber: "05",
     model: null,
     cameraStart,
     cameraFov: 36,
@@ -383,7 +383,7 @@ export const labComponents: Record<string, LabComponentConfig> = {
   "protocol-explorer": {
     id: "protocol-explorer",
     title: "Protocol Explorer",
-    labNumber: "03",
+    labNumber: "13",
     model: null,
     cameraStart: [3.1, 2.3, 3.7],
     cameraFov: 36,
@@ -393,7 +393,7 @@ export const labComponents: Record<string, LabComponentConfig> = {
   "electronics-101": {
     id: "electronics-101",
     title: "Electronics 101",
-    labNumber: "04",
+    labNumber: "01",
     model: null,
     cameraStart,
     cameraFov: 36,
@@ -512,7 +512,7 @@ export const labComponents: Record<string, LabComponentConfig> = {
   "roverkit-lab": {
     id: "roverkit-lab",
     title: "RoverKit",
-    labNumber: "05",
+    labNumber: "06",
     model: null,
     cameraStart,
     cameraFov: 36,
@@ -646,10 +646,10 @@ export const labComponents: Record<string, LabComponentConfig> = {
       ),
     ],
   },
-  "vehicle-explorer": {
-    id: "vehicle-explorer",
-    title: "Six-Wheel Vehicle",
-    labNumber: "06",
+  "3d-explore": {
+    id: "3d-explore",
+    title: "3D Explore",
+    labNumber: "08",
     model: null,
     cameraStart,
     cameraFov: 36,
@@ -777,7 +777,7 @@ export const labComponents: Record<string, LabComponentConfig> = {
   "robotics-lab": {
     id: "robotics-lab",
     title: "Raspberry Pi Robot",
-    labNumber: "07",
+    labNumber: "03",
     model: null,
     cameraStart,
     cameraFov: 36,

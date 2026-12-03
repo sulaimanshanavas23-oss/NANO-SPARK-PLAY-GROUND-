@@ -780,6 +780,321 @@ function RoboticsModel({ children }: { children?: ReactNode }) {
   );
 }
 
+function WiringModel({ children }: { children?: ReactNode }) {
+  const cables = ["#ff3b30", "#1d4ed8", "#34c759", "#FFC107", "#8b5cf6"];
+  return (
+    <group scale={0.9} rotation={[0, 0.25, 0]}>
+      {children}
+      <RoundedBox args={[1.52, 0.12, 0.92]} radius={0.03} smoothness={3} position={[0, 0.12, 0]}>
+        <meshStandardMaterial color="#e9e5d8" roughness={0.65} />
+      </RoundedBox>
+      <mesh position={[0, 0.2, 0]}>
+        <boxGeometry args={[0.52, 0.1, 0.3]} />
+        <meshStandardMaterial color="#1b1b1b" metalness={0.5} roughness={0.4} />
+      </mesh>
+      {cables.map((color, index) => (
+        <mesh key={color} position={[-0.56 + index * 0.28, 0.24, 0]}>
+          <boxGeometry args={[0.055, 0.07, 0.66]} />
+          <meshStandardMaterial color={color} roughness={0.45} />
+        </mesh>
+      ))}
+      <Led color="#39ff14" position={[0.46, 0.26, 0.22]} size={0.03} />
+      <Led color="#ff3b30" position={[0.56, 0.26, 0.22]} size={0.026} offset={1.4} />
+      <mesh position={[-0.55, 0.21, 0.3]}>
+        <cylinderGeometry args={[0.05, 0.05, 0.1, 14]} />
+        <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.2} />
+      </mesh>
+    </group>
+  );
+}
+
+function WokwiModel({ children }: { children?: ReactNode }) {
+  return (
+    <group scale={0.86} rotation={[0, -0.18, 0]}>
+      {children}
+      <RoundedBox args={[1.46, 1.02, 0.1]} radius={0.04} smoothness={3} position={[0, 0.62, 0]}>
+        <meshStandardMaterial color="#161616" metalness={0.6} roughness={0.35} />
+      </RoundedBox>
+      <mesh position={[0, 0.62, 0.056]}>
+        <planeGeometry args={[1.28, 0.84]} />
+        <meshStandardMaterial color="#0b1d18" emissive="#06241b" emissiveIntensity={0.8} />
+      </mesh>
+      {[0, 1, 2].map((index) => (
+        <mesh key={index} position={[-0.32 + index * 0.32, 0.62, 0.06]}>
+          <boxGeometry args={[0.2, 0.2, 0.01]} />
+          <meshStandardMaterial
+            color={index === 1 ? "#FFC107" : "#1f7a3f"}
+            emissive={index === 1 ? "#FFB900" : "#39ff14"}
+            emissiveIntensity={1.4}
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
+      {[-0.28, 0, 0.28].map((x, index) => (
+        <mesh key={x} position={[x, 0.73 - index * 0.15, 0.065]}>
+          <boxGeometry args={[0.36, 0.02, 0.005]} />
+          <meshStandardMaterial color="#39ff14" emissive="#39ff14" emissiveIntensity={1.8} toneMapped={false} />
+        </mesh>
+      ))}
+      <Led color="#00e5ff" position={[0.5, 0.3, 0.065]} size={0.025} />
+      <mesh position={[0, 0.18, 0]}>
+        <boxGeometry args={[0.6, 0.1, 0.4]} />
+        <meshStandardMaterial color="#2a2a2a" metalness={0.6} roughness={0.4} />
+      </mesh>
+    </group>
+  );
+}
+
+function KartModel({ children }: { children?: ReactNode }) {
+  return (
+    <group scale={0.92} rotation={[0, 0.32, 0]}>
+      {children}
+      <RoundedBox args={[1.12, 0.2, 0.66]} radius={0.06} smoothness={3} position={[0, 0.36, 0]}>
+        <meshStandardMaterial color="#e8452c" metalness={0.35} roughness={0.35} />
+      </RoundedBox>
+      <RoundedBox args={[0.44, 0.2, 0.34]} radius={0.05} smoothness={3} position={[-0.16, 0.5, 0]}>
+        <meshStandardMaterial color="#1b1b1b" metalness={0.5} roughness={0.4} />
+      </RoundedBox>
+      <mesh position={[0.3, 0.46, 0]} rotation={[0, 0, -0.4]}>
+        <cylinderGeometry args={[0.026, 0.026, 0.24, 10]} />
+        <meshStandardMaterial color="#2b2b2b" metalness={0.8} roughness={0.25} />
+      </mesh>
+      <mesh position={[0.38, 0.54, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.1, 0.014, 8, 24]} />
+        <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.4} />
+      </mesh>
+      {[-0.36, 0.36].map((x) =>
+        [-0.38, 0.38].map((z) => (
+          <Wheel key={`${x}-${z}`} position={[x, 0.24, z]} radius={0.2} width={0.14} spin={0.9} />
+        )),
+      )}
+      <Led color="#39ff14" position={[0.42, 0.42, 0.2]} size={0.026} />
+      <SensorWaves position={[0.55, 0.4, 0]} />
+    </group>
+  );
+}
+
+function DuckModel({ children }: { children?: ReactNode }) {
+  return (
+    <group scale={0.98} rotation={[0, 0.35, 0]}>
+      {children}
+      <mesh position={[0, 0.42, 0]} scale={[1, 0.85, 1.15]}>
+        <sphereGeometry args={[0.46, 28, 22]} />
+        <meshStandardMaterial color="#FFC107" roughness={0.45} metalness={0.05} />
+      </mesh>
+      <mesh position={[0.28, 0.78, 0]}>
+        <sphereGeometry args={[0.25, 24, 20]} />
+        <meshStandardMaterial color="#FFD54F" roughness={0.4} />
+      </mesh>
+      <mesh position={[0.52, 0.76, 0]} rotation={[0, 0, -Math.PI / 2]}>
+        <coneGeometry args={[0.11, 0.22, 18]} />
+        <meshStandardMaterial color="#f28c28" roughness={0.5} />
+      </mesh>
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[0.36, 0.86, side * 0.14]}>
+          <sphereGeometry args={[0.035, 12, 12]} />
+          <meshStandardMaterial color="#111111" roughness={0.3} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.46, 0.38]} scale={[1.1, 0.65, 0.15]} rotation={[0, 0, 0.3]}>
+        <sphereGeometry args={[0.24, 18, 14]} />
+        <meshStandardMaterial color="#ffb300" roughness={0.5} />
+      </mesh>
+      {[-0.18, 0.18].map((z) => (
+        <mesh key={z} position={[0.02, 0.13, z]}>
+          <boxGeometry args={[0.26, 0.04, 0.14]} />
+          <meshStandardMaterial color="#f28c28" roughness={0.6} />
+        </mesh>
+      ))}
+      <Led color="#00e5ff" position={[0.1, 0.58, 0.38]} size={0.02} />
+    </group>
+  );
+}
+
+function AlgorithmModel({ children }: { children?: ReactNode }) {
+  const nodes: [number, number, number][] = [
+    [-0.68, 0.38, 0.12],
+    [-0.2, 0.62, -0.1],
+    [0.32, 0.46, 0.18],
+    [0.66, 0.78, -0.12],
+  ];
+  return (
+    <group scale={0.9} rotation={[0, -0.22, 0]}>
+      {children}
+      <mesh position={[0, 0.16, 0]}>
+        <cylinderGeometry args={[0.72, 0.78, 0.12, 40]} />
+        <meshStandardMaterial color="#1b1b1b" metalness={0.4} roughness={0.5} />
+      </mesh>
+      {nodes.map((node, index) => (
+        <group key={index} position={node}>
+          <RoundedBox args={[0.34, 0.22, 0.34]} radius={0.04} smoothness={3}>
+            <meshStandardMaterial
+              color={index === nodes.length - 1 ? "#FFC107" : "#2563eb"}
+              emissive={index === nodes.length - 1 ? "#FFB900" : "#1d4ed8"}
+              emissiveIntensity={0.55}
+              metalness={0.3}
+              roughness={0.4}
+            />
+          </RoundedBox>
+          <mesh position={[0, 0.13, 0]}>
+            <sphereGeometry args={[0.035, 12, 12]} />
+            <meshBasicMaterial color="#ffffff" toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      {nodes.slice(0, -1).map((node, index) => {
+        const next = nodes[index + 1];
+        const direction = new THREE.Vector3(next[0] - node[0], next[1] - node[1], next[2] - node[2]);
+        const length = direction.length();
+        const midpoint = new THREE.Vector3(
+          (node[0] + next[0]) / 2,
+          (node[1] + next[1]) / 2,
+          (node[2] + next[2]) / 2,
+        );
+        const quaternion = new THREE.Quaternion().setFromUnitVectors(
+          new THREE.Vector3(0, 1, 0),
+          direction.normalize(),
+        );
+        return (
+          <mesh key={index} position={midpoint} quaternion={quaternion}>
+            <cylinderGeometry args={[0.008, 0.008, length, 6]} />
+            <meshStandardMaterial color="#FFC107" emissive="#FFB900" emissiveIntensity={1.4} toneMapped={false} />
+          </mesh>
+        );
+      })}
+      <Led color="#39ff14" position={[0.66, 0.78, -0.29]} size={0.03} />
+    </group>
+  );
+}
+
+function SystemDesignModel({ children }: { children?: ReactNode }) {
+  return (
+    <group scale={0.9} rotation={[0, 0.22, 0]}>
+      {children}
+      {[-0.46, 0, 0.46].map((x, index) => (
+        <group key={x} position={[x, 0.16, 0]}>
+          <RoundedBox args={[0.34, 0.72 + index * 0.12, 0.48]} radius={0.03} smoothness={3}>
+            <meshStandardMaterial color="#1b1b1b" metalness={0.65} roughness={0.35} />
+          </RoundedBox>
+          {[0, 1, 2].map((row) => (
+            <Led
+              key={row}
+              color={row === 1 ? "#00e5ff" : "#39ff14"}
+              position={[0.08, -0.14 + row * 0.16, 0.25]}
+              size={0.022}
+              offset={row + index}
+            />
+          ))}
+        </group>
+      ))}
+      <mesh position={[0, 0.96, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.48, 0.018, 10, 48]} />
+        <meshStandardMaterial color="#FFC107" emissive="#FFB900" emissiveIntensity={1.6} toneMapped={false} />
+      </mesh>
+      {[-0.24, 0, 0.24].map((x) => (
+        <mesh key={x} position={[x, 0.82, 0]}>
+          <cylinderGeometry args={[0.008, 0.008, 0.28, 6]} />
+          <meshStandardMaterial color="#bdbdbd" metalness={0.8} roughness={0.3} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function BlockCodingModel({ children }: { children?: ReactNode }) {
+  const blocks = [
+    { color: "#FFC107", width: 0.78 },
+    { color: "#2563eb", width: 0.66 },
+    { color: "#34c759", width: 0.84 },
+    { color: "#e8452c", width: 0.6 },
+    { color: "#8b5cf6", width: 0.72 },
+  ];
+  return (
+    <group scale={0.92} rotation={[0, -0.24, 0]}>
+      {children}
+      {blocks.map((block, index) => (
+        <group key={block.color} position={[0, 0.2 + index * 0.19, 0]}>
+          <RoundedBox
+            args={[block.width, 0.15, 0.4]}
+            radius={0.025}
+            smoothness={3}
+            position={[0, 0, index % 2 === 0 ? 0 : 0.04]}
+          >
+            <meshStandardMaterial color={block.color} roughness={0.42} metalness={0.1} />
+          </RoundedBox>
+          <mesh position={[-block.width / 2 + 0.09, 0.09, 0]}>
+            <boxGeometry args={[0.12, 0.035, 0.18]} />
+            <meshStandardMaterial color={block.color} roughness={0.42} />
+          </mesh>
+          <mesh position={[block.width / 2 - 0.12, 0.09, 0]}>
+            <boxGeometry args={[0.08, 0.035, 0.18]} />
+            <meshStandardMaterial color="#f4f2ea" roughness={0.55} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0.46, 0.66, 0.18]}>
+        <sphereGeometry args={[0.07, 16, 14]} />
+        <meshStandardMaterial color="#FFC107" emissive="#FFB900" emissiveIntensity={1.6} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function ChessModel({ children }: { children?: ReactNode }) {
+  const cells = useMemo(() => {
+    const list: { position: [number, number, number]; light: boolean }[] = [];
+    for (let row = 0; row < 8; row += 1) {
+      for (let column = 0; column < 8; column += 1) {
+        list.push({
+          position: [-0.49 + column * 0.14, 0.14, -0.49 + row * 0.14],
+          light: (row + column) % 2 === 0,
+        });
+      }
+    }
+    return list;
+  }, []);
+
+  return (
+    <group scale={0.9} rotation={[0, 0.28, 0]}>
+      {children}
+      <RoundedBox args={[1.32, 0.12, 1.32]} radius={0.03} smoothness={3} position={[0, 0.1, 0]}>
+        <meshStandardMaterial color="#3b2a1a" roughness={0.55} />
+      </RoundedBox>
+      {cells.map((cell, index) => (
+        <mesh key={index} position={cell.position}>
+          <boxGeometry args={[0.14, 0.02, 0.14]} />
+          <meshStandardMaterial color={cell.light ? "#f4ecd8" : "#7a5230"} roughness={0.6} />
+        </mesh>
+      ))}
+      <group position={[-0.21, 0.2, 0.21]}>
+        <mesh position={[0, 0.12, 0]}>
+          <cylinderGeometry args={[0.08, 0.1, 0.22, 16]} />
+          <meshStandardMaterial color="#f4ecd8" roughness={0.4} />
+        </mesh>
+        <mesh position={[0, 0.27, 0]}>
+          <sphereGeometry args={[0.075, 16, 12]} />
+          <meshStandardMaterial color="#f4ecd8" roughness={0.4} />
+        </mesh>
+        <mesh position={[0, 0.36, 0]}>
+          <coneGeometry args={[0.05, 0.12, 12]} />
+          <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.35} />
+        </mesh>
+      </group>
+      <group position={[0.21, 0.2, -0.21]}>
+        <mesh position={[0, 0.1, 0]}>
+          <cylinderGeometry args={[0.06, 0.085, 0.2, 16]} />
+          <meshStandardMaterial color="#1b1b1b" roughness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.24, 0]}>
+          <sphereGeometry args={[0.075, 16, 12]} />
+          <meshStandardMaterial color="#1b1b1b" roughness={0.45} />
+        </mesh>
+      </group>
+      <Led color="#39ff14" position={[0.56, 0.2, 0.5]} size={0.022} />
+    </group>
+  );
+}
+
 export function LabModel({
   id,
   children,
@@ -800,8 +1115,24 @@ export function LabModel({
       return <ElectronicsModel>{children}</ElectronicsModel>;
     case "roverkit-lab":
       return <RoverModel>{children}</RoverModel>;
-    case "vehicle-explorer":
+    case "how-its-wired":
+      return <WiringModel>{children}</WiringModel>;
+    case "wokwi-lab":
+      return <WokwiModel>{children}</WokwiModel>;
+    case "spark-to-wheels":
+      return <KartModel>{children}</KartModel>;
+    case "microduck-simulator":
+      return <DuckModel>{children}</DuckModel>;
+    case "algorithm-lab":
+      return <AlgorithmModel>{children}</AlgorithmModel>;
+    case "system-design-lab":
+      return <SystemDesignModel>{children}</SystemDesignModel>;
+    case "3d-explore":
       return <VehicleModel explode={explode}>{children}</VehicleModel>;
+    case "block-coding":
+      return <BlockCodingModel>{children}</BlockCodingModel>;
+    case "chess":
+      return <ChessModel>{children}</ChessModel>;
     case "robotics-lab":
       return <RoboticsModel>{children}</RoboticsModel>;
     default:
