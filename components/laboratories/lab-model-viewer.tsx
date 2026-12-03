@@ -16,7 +16,6 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import {
   ArrowRight,
-  ArrowUpRight,
   Boxes,
   Info,
   Layers,
@@ -628,26 +627,14 @@ export function LabModelViewer({
                   >
                     <Star className={cn("h-4 w-4", favorite && "fill-current")} />
                   </button>
-                  {lab.embeddable ? (
-                    <Link
-                      href={`/playground?lab=${lab.id}`}
-                      onClick={onClose}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-spark-yellow px-6 text-[13px] font-bold text-ink shadow-[0_10px_30px_-10px_rgba(255,193,7,0.8)] transition-transform hover:-translate-y-0.5"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" /> Enter lab
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  ) : (
-                    <a
-                      href={lab.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-spark-yellow px-6 text-[13px] font-bold text-ink shadow-[0_10px_30px_-10px_rgba(255,193,7,0.8)] transition-transform hover:-translate-y-0.5"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" /> Open lab
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                  <Link
+                    href={`/playground?lab=${lab.id}&embed=1`}
+                    onClick={onClose}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-spark-yellow px-6 text-[13px] font-bold text-ink shadow-[0_10px_30px_-10px_rgba(255,193,7,0.8)] transition-transform hover:-translate-y-0.5"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" /> Enter lab
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>

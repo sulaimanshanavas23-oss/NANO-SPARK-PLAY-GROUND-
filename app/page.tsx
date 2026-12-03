@@ -105,7 +105,7 @@ export default function HomePage() {
                 {
                   icon: Boxes,
                   title: "Assembled",
-                  body: "Fifteen labs connected by illuminated golden pathways.",
+                  body: "Thirteen labs connected by illuminated golden pathways.",
                   active: true,
                 },
                 {
@@ -187,8 +187,8 @@ export default function HomePage() {
                 }
                 description="An ecosystem where students turn ideas into real technology projects through hands-on learning, experimentation and collaboration."
                 action={
-                  <Link href="/community" className={buttonClass("dark")}>
-                    Meet the community <ArrowRight className="h-4 w-4" />
+                  <Link href="/explore" className={buttonClass("dark")}>
+                    Explore the labs <ArrowRight className="h-4 w-4" />
                   </Link>
                 }
               />
@@ -264,7 +264,7 @@ export default function HomePage() {
                 Ready to build something that matters?
               </h2>
               <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-ink/70">
-                Fifteen labs, sixteen tools and one campus. Pick a station and
+                Thirteen labs, sixteen tools and one campus. Pick a station and
                 start experimenting — or sign in to save your progress.
               </p>
             </div>

@@ -1001,100 +1001,6 @@ function SystemDesignModel({ children }: { children?: ReactNode }) {
   );
 }
 
-function BlockCodingModel({ children }: { children?: ReactNode }) {
-  const blocks = [
-    { color: "#FFC107", width: 0.78 },
-    { color: "#2563eb", width: 0.66 },
-    { color: "#34c759", width: 0.84 },
-    { color: "#e8452c", width: 0.6 },
-    { color: "#8b5cf6", width: 0.72 },
-  ];
-  return (
-    <group scale={0.92} rotation={[0, -0.24, 0]}>
-      {children}
-      {blocks.map((block, index) => (
-        <group key={block.color} position={[0, 0.2 + index * 0.19, 0]}>
-          <RoundedBox
-            args={[block.width, 0.15, 0.4]}
-            radius={0.025}
-            smoothness={3}
-            position={[0, 0, index % 2 === 0 ? 0 : 0.04]}
-          >
-            <meshStandardMaterial color={block.color} roughness={0.42} metalness={0.1} />
-          </RoundedBox>
-          <mesh position={[-block.width / 2 + 0.09, 0.09, 0]}>
-            <boxGeometry args={[0.12, 0.035, 0.18]} />
-            <meshStandardMaterial color={block.color} roughness={0.42} />
-          </mesh>
-          <mesh position={[block.width / 2 - 0.12, 0.09, 0]}>
-            <boxGeometry args={[0.08, 0.035, 0.18]} />
-            <meshStandardMaterial color="#f4f2ea" roughness={0.55} />
-          </mesh>
-        </group>
-      ))}
-      <mesh position={[0.46, 0.66, 0.18]}>
-        <sphereGeometry args={[0.07, 16, 14]} />
-        <meshStandardMaterial color="#FFC107" emissive="#FFB900" emissiveIntensity={1.6} toneMapped={false} />
-      </mesh>
-    </group>
-  );
-}
-
-function ChessModel({ children }: { children?: ReactNode }) {
-  const cells = useMemo(() => {
-    const list: { position: [number, number, number]; light: boolean }[] = [];
-    for (let row = 0; row < 8; row += 1) {
-      for (let column = 0; column < 8; column += 1) {
-        list.push({
-          position: [-0.49 + column * 0.14, 0.14, -0.49 + row * 0.14],
-          light: (row + column) % 2 === 0,
-        });
-      }
-    }
-    return list;
-  }, []);
-
-  return (
-    <group scale={0.9} rotation={[0, 0.28, 0]}>
-      {children}
-      <RoundedBox args={[1.32, 0.12, 1.32]} radius={0.03} smoothness={3} position={[0, 0.1, 0]}>
-        <meshStandardMaterial color="#3b2a1a" roughness={0.55} />
-      </RoundedBox>
-      {cells.map((cell, index) => (
-        <mesh key={index} position={cell.position}>
-          <boxGeometry args={[0.14, 0.02, 0.14]} />
-          <meshStandardMaterial color={cell.light ? "#f4ecd8" : "#7a5230"} roughness={0.6} />
-        </mesh>
-      ))}
-      <group position={[-0.21, 0.2, 0.21]}>
-        <mesh position={[0, 0.12, 0]}>
-          <cylinderGeometry args={[0.08, 0.1, 0.22, 16]} />
-          <meshStandardMaterial color="#f4ecd8" roughness={0.4} />
-        </mesh>
-        <mesh position={[0, 0.27, 0]}>
-          <sphereGeometry args={[0.075, 16, 12]} />
-          <meshStandardMaterial color="#f4ecd8" roughness={0.4} />
-        </mesh>
-        <mesh position={[0, 0.36, 0]}>
-          <coneGeometry args={[0.05, 0.12, 12]} />
-          <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.35} />
-        </mesh>
-      </group>
-      <group position={[0.21, 0.2, -0.21]}>
-        <mesh position={[0, 0.1, 0]}>
-          <cylinderGeometry args={[0.06, 0.085, 0.2, 16]} />
-          <meshStandardMaterial color="#1b1b1b" roughness={0.45} />
-        </mesh>
-        <mesh position={[0, 0.24, 0]}>
-          <sphereGeometry args={[0.075, 16, 12]} />
-          <meshStandardMaterial color="#1b1b1b" roughness={0.45} />
-        </mesh>
-      </group>
-      <Led color="#39ff14" position={[0.56, 0.2, 0.5]} size={0.022} />
-    </group>
-  );
-}
-
 export function LabModel({
   id,
   children,
@@ -1129,10 +1035,6 @@ export function LabModel({
       return <SystemDesignModel>{children}</SystemDesignModel>;
     case "3d-explore":
       return <VehicleModel explode={explode}>{children}</VehicleModel>;
-    case "block-coding":
-      return <BlockCodingModel>{children}</BlockCodingModel>;
-    case "chess":
-      return <ChessModel>{children}</ChessModel>;
     case "robotics-lab":
       return <RoboticsModel>{children}</RoboticsModel>;
     default:

@@ -24,7 +24,7 @@ export function LabCard({
   const reduceMotion = useReducedMotion() ?? false;
   const { isFavorite, toggleFavorite } = useApp();
   const favorite = isFavorite("lab", lab.id);
-  const detailHref = `/playground?lab=${lab.id}`;
+  const detailHref = `/playground?lab=${lab.id}&embed=1`;
   const [viewerOpen, setViewerOpen] = useState(false);
   const [entering, setEntering] = useState(false);
 
@@ -106,7 +106,7 @@ export function LabCard({
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
           <span className="flex items-center gap-1.5 whitespace-nowrap text-[9.5px] font-semibold text-ink-muted">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-            {lab.embeddable ? "Lab online" : "Opens in a new tab"}
+            Lab online
           </span>
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <button
@@ -118,26 +118,14 @@ export function LabCard({
               <Boxes className="lab-btn-secondary__icon h-3.5 w-3.5" />
               3D
             </button>
-            {lab.embeddable ? (
-              <button
-                type="button"
-                onClick={enterLab}
-                className="lab-btn-primary"
-              >
-                <Play className="lab-btn-primary__icon h-3 w-3 fill-current" />
-                Enter Lab
-              </button>
-            ) : (
-              <a
-                href={lab.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lab-btn-primary"
-              >
-                <Play className="lab-btn-primary__icon h-3 w-3 fill-current" />
-                Open lab
-              </a>
-            )}
+            <button
+              type="button"
+              onClick={enterLab}
+              className="lab-btn-primary"
+            >
+              <Play className="lab-btn-primary__icon h-3 w-3 fill-current" />
+              Enter Lab
+            </button>
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ export function Footer() {
           <div>
             <Logo tone="dark" size="md" />
             <p className="mt-6 max-w-sm text-pretty text-sm leading-relaxed text-white/55">
-              The interactive learning campus from Nano Spark. Fifteen labs,
+              The interactive learning campus from Nano Spark. Thirteen labs,
               real tools and a generation of students turning small ideas into
               big impact.
             </p>
@@ -75,7 +75,7 @@ export function Footer() {
                   href="/explore"
                   className="inline-flex items-center gap-1 text-sm font-medium text-spark-yellow transition-colors hover:text-spark-light"
                 >
-                  All fifteen labs <ArrowUpRight className="h-3.5 w-3.5" />
+                  All Thirteen labs <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </li>
             </ul>
@@ -96,18 +96,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/community"
+                  href="/playground"
                   className="text-sm text-white/50 transition-colors hover:text-spark-light"
                 >
-                  Community
+                  Playground
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/projects"
+                  href="/explore"
                   className="text-sm text-white/50 transition-colors hover:text-spark-light"
                 >
-                  Student projects
+                  Explore labs
                 </Link>
               </li>
               <li>
@@ -143,7 +143,7 @@ export function Footer() {
             <span className="hidden h-3 w-px bg-white/15 sm:block" />
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-spark-yellow" />
-              Fifteen labs online
+              Thirteen labs online
             </span>
           </div>
         </div>

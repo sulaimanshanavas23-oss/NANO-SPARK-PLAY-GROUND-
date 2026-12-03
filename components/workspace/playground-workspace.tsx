@@ -7,45 +7,37 @@ import {
   ArrowLeft,
   ArrowRight,
   Boxes,
-  CheckCircle2,
-  ExternalLink,
   Maximize2,
   Play,
   RefreshCw,
   Sparkles,
-  Wifi,
 } from "lucide-react";
 import { labs, getLab, type Lab } from "@/src/lib/labs";
 import { LabGlyph } from "@/components/shared/icons";
 import { Lab3DPreview } from "@/components/laboratories/lab-3d-preview";
 import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
 import { LabEmbed } from "@/src/components/labs/lab-embed";
-import { BlockCodingLab } from "@/src/components/labs/block-coding-lab";
-import { ChessLab } from "@/src/components/labs/chess-lab";
 import { useApp } from "@/src/lib/store/app-provider";
 import { cn } from "@/src/lib/utils";
 
-function NativeLabPanel({ lab }: { lab: Lab }) {
-  const [viewerOpen, setViewerOpen] = useState(false);
-
-  if (lab.id === "block-coding") return <BlockCodingLab />;
-  if (lab.id === "chess") return <ChessLab />;
-
+function LabShowcase({
+  lab,
+  onOpen3D,
+  onEnter,
+}: {
+  lab: Lab;
+  onOpen3D: () => void;
+  onEnter: () => void;
+}) {
   return (
     <div className="rounded-2xl border border-ink/10 bg-white p-4 sm:p-5">
       <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
-        <Lab3DPreview
-          lab={lab}
-          onExpand={() => setViewerOpen(true)}
-          className="min-h-[240px] w-full"
-        />
+        <Lab3DPreview lab={lab} onExpand={onOpen3D} className="min-h-[240px] w-full" />
         <div>
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-spark-yellow">
             <LabGlyph icon={lab.icon} className="h-5 w-5" />
           </span>
-          <h3 className="mt-4 font-display text-xl font-semibold">
-            {lab.name}
-          </h3>
+          <h3 className="mt-4 font-display text-xl font-semibold">{lab.name}</h3>
           <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
             {lab.longDescription}
           </p>
@@ -62,29 +54,21 @@ function NativeLabPanel({ lab }: { lab: Lab }) {
           <div className="mt-5 flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setViewerOpen(true)}
+              onClick={onOpen3D}
               className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-spark-dark"
             >
               <Boxes className="h-3.5 w-3.5" /> Open 3D explorer
             </button>
-            {lab.url && (
-              <a
-                href={lab.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-4 py-2.5 text-[11px] font-semibold text-ink-muted transition-colors hover:border-spark-dark/40 hover:text-ink"
-              >
-                <ExternalLink className="h-3.5 w-3.5" /> Launch app
-              </a>
-            )}
+            <button
+              type="button"
+              onClick={onEnter}
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-4 py-2.5 text-[11px] font-semibold text-ink-muted transition-colors hover:border-spark-dark/40 hover:text-ink"
+            >
+              <Play className="h-3 w-3 fill-current" /> Enter lab
+            </button>
           </div>
         </div>
       </div>
-      <LabModelViewer
-        lab={lab}
-        open={viewerOpen}
-        onClose={() => setViewerOpen(false)}
-      />
     </div>
   );
 }
@@ -96,6 +80,8 @@ export function PlaygroundWorkspace() {
   const initial = getLab(params.get("lab") ?? "") ?? labs[0];
   const [selectedId, setSelectedId] = useState(initial.id);
   const [frameKey, setFrameKey] = useState(0);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [entered, setEntered] = useState(params.get("embed") === "1");
   const frameRef = useRef<HTMLDivElement>(null);
   const visited = useRef<Set<string>>(new Set());
 
@@ -108,6 +94,10 @@ export function PlaygroundWorkspace() {
     const fromQuery = getLab(params.get("lab") ?? "");
     if (fromQuery && fromQuery.id !== selectedId) {
       setSelectedId(fromQuery.id);
+    }
+    if (params.get("embed") === "1") {
+      setEntered(true);
+      setViewerOpen(false);
     }
   }, [params, selectedId]);
 
@@ -124,6 +114,8 @@ export function PlaygroundWorkspace() {
   const selectLab = useCallback(
     (id: string) => {
       setSelectedId(id);
+      setEntered(false);
+      setViewerOpen(true);
       setFrameKey((value) => value + 1);
       router.replace(`/playground?lab=${id}`, { scroll: false });
     },
@@ -131,9 +123,9 @@ export function PlaygroundWorkspace() {
   );
 
   const reload = useCallback(() => {
-    if (selected.type !== "embed") return;
+    if (!selected.url) return;
     setFrameKey((value) => value + 1);
-  }, [selected.type]);
+  }, [selected.url]);
 
   async function fullscreen() {
     try {
@@ -159,7 +151,6 @@ export function PlaygroundWorkspace() {
             <nav className="grid grid-cols-1 gap-1">
               {labs.map((lab) => {
                 const active = lab.id === selected.id;
-                const visitedLab = Boolean(progress[lab.id]);
                 return (
                   <button
                     key={lab.id}
@@ -193,26 +184,11 @@ export function PlaygroundWorkspace() {
                       </span>
                       <span
                         className={cn(
-                          "mt-0.5 flex items-center gap-1 text-[9px]",
+                          "mt-0.5 block truncate text-[9px]",
                           active ? "text-white/45" : "text-ink-muted/60",
                         )}
                       >
-                        {visitedLab ? (
-                          <>
-                            <CheckCircle2 className="h-2.5 w-2.5 text-emerald-400" />
-                            Visited
-                          </>
-                        ) : lab.embeddable ? (
-                          <>
-                            <Wifi className="h-2.5 w-2.5" />
-                            Embeddable
-                          </>
-                        ) : (
-                          <>
-                            <ExternalLink className="h-2.5 w-2.5" />
-                            External app
-                          </>
-                        )}
+                        {lab.tagline}
                       </span>
                     </span>
                     {active && (
@@ -284,7 +260,7 @@ export function PlaygroundWorkspace() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
-                {selected.type === "embed" && (
+                {entered && selected.url && (
                   <>
                     <button
                       onClick={reload}
@@ -308,7 +284,7 @@ export function PlaygroundWorkspace() {
             </div>
 
             <div ref={frameRef} className="mt-4">
-              {selected.type === "embed" ? (
+              {entered && selected.url ? (
                 <LabEmbed
                   key={frameKey}
                   url={selected.url}
@@ -316,7 +292,11 @@ export function PlaygroundWorkspace() {
                   description={selected.description}
                 />
               ) : (
-                <NativeLabPanel lab={selected} />
+                <LabShowcase
+                  lab={selected}
+                  onOpen3D={() => setViewerOpen(true)}
+                  onEnter={() => setEntered(true)}
+                />
               )}
             </div>
 
@@ -392,6 +372,12 @@ export function PlaygroundWorkspace() {
           </button>
         ))}
       </div>
+
+      <LabModelViewer
+        lab={selected}
+        open={viewerOpen}
+        onClose={() => setViewerOpen(false)}
+      />
     </div>
   );
 }

@@ -8,9 +8,7 @@ import {
   Code2,
   Cog,
   Cpu,
-  Crown,
   Network,
-  Puzzle,
   Shapes,
   Sparkles,
   Truck,
@@ -35,8 +33,6 @@ const labIcons: Record<LabIcon, LucideIcon> = {
   wheels: Cog,
   duck: Bird,
   code: Code2,
-  blocks: Puzzle,
-  chess: Crown,
 };
 
 export function LabGlyph({

@@ -11,9 +11,7 @@ export type LabIcon =
   | "boxes"
   | "wheels"
   | "duck"
-  | "code"
-  | "blocks"
-  | "chess";
+  | "code";
 
 export type LabType = "native" | "embed";
 
@@ -59,7 +57,7 @@ export const labsData: LabDefinition[] = [
       "Follow the wires, trace every connection and discover how real circuits are put together.",
     type: "embed",
     url: "https://how-its-wired.vercel.app/",
-    has3D: false,
+    has3D: true,
     tagline: "Trace real-world wiring",
     longDescription:
       "Explore wiring diagrams and connections in an interactive lab that shows how components talk to each other.",
@@ -75,7 +73,7 @@ export const labsData: LabDefinition[] = [
       "Combine a Raspberry Pi, camera and sensors to build vision-powered intelligent robots.",
     type: "embed",
     url: "https://robotics-lab-ten.vercel.app",
-    has3D: false,
+    has3D: true,
     tagline: "Raspberry Pi, AI & vision projects",
     longDescription:
       "Explore computer vision and AI on real hardware. Stream camera frames, run detection models and turn sensor input into intelligent robotic behaviour.",
@@ -144,7 +142,7 @@ export const labsData: LabDefinition[] = [
       "Simulate Arduino, ESP32 and electronic circuits online before you build them for real.",
     type: "embed",
     url: "https://wokwi.com/",
-    has3D: false,
+    has3D: true,
     tagline: "Online circuit simulation",
     longDescription:
       "Wokwi runs real microcontroller code with virtual components, LEDs, sensors and displays in the browser.",
@@ -181,7 +179,7 @@ export const labsData: LabDefinition[] = [
       "Turn a spark of an idea into a moving robot by connecting motors, wheels and control code.",
     type: "embed",
     url: "https://spark-to-wheels.vercel.app",
-    has3D: false,
+    has3D: true,
     tagline: "From idea to moving robot",
     longDescription:
       "Explore the journey from a first circuit spark to a wheeled robot that responds to code and sensors.",
@@ -197,7 +195,7 @@ export const labsData: LabDefinition[] = [
       "Meet MicroDuck, a tiny open-source robot duck you can simulate and program in your browser.",
     type: "embed",
     url: "https://huggingface.co/spaces/pollen-robotics/microduck-simulator",
-    has3D: false,
+    has3D: true,
     tagline: "Simulate a tiny robot duck",
     longDescription:
       "Pollen Robotics' MicroDuck simulator lets you explore a small walking robot and its playful behaviours.",
@@ -213,7 +211,7 @@ export const labsData: LabDefinition[] = [
       "Learn how algorithms think by watching step-by-step byte-sized sorting and searching demos.",
     type: "embed",
     url: "https://byte-sized-algorithms.vercel.app/",
-    has3D: false,
+    has3D: true,
     tagline: "Byte-sized algorithm demos",
     longDescription:
       "Visualise algorithms one step at a time and build intuition for how computer science solves problems.",
@@ -229,7 +227,7 @@ export const labsData: LabDefinition[] = [
       "See how big software systems are designed to scale using servers, queues and caches.",
     type: "embed",
     url: "https://designed-to-scale.vercel.app/",
-    has3D: false,
+    has3D: true,
     tagline: "Designed to scale",
     longDescription:
       "Explore the building blocks of scalable systems and how components work together under load.",
@@ -250,38 +248,6 @@ export const labsData: LabDefinition[] = [
     longDescription:
       "Visualise TCP, UDP, HTTP, DNS, MQTT and more. Follow packets between nodes, understand handshakes and build a mental model of how connected systems communicate.",
     skills: ["TCP / IP", "HTTP & DNS", "Packet flow", "Network models"],
-  },
-  {
-    id: "block-coding",
-    order: 14,
-    name: "Block Coding Lab",
-    icon: "blocks",
-    color: "#FFB300",
-    description:
-      "Snap blocks together to move a robot, use loops and logic, and light up LEDs — no typing required.",
-    type: "native",
-    url: "/labs/block-coding",
-    has3D: false,
-    tagline: "Drag, drop & make it move",
-    longDescription:
-      "A kid-friendly visual coding lab built with Blockly. Build programs from motion, loop, logic, light and wait blocks, then run them on a robot grid.",
-    skills: ["Block coding", "Loops", "Logic", "Sequencing"],
-  },
-  {
-    id: "chess",
-    order: 15,
-    name: "Chess Game Lab for Kids",
-    icon: "chess",
-    color: "#8D6E63",
-    description:
-      "Learn chess piece by piece with a friendly board, hints and a beginner computer opponent.",
-    type: "native",
-    url: "/labs/chess",
-    has3D: false,
-    tagline: "Play, learn & think ahead",
-    longDescription:
-      "A colourful, touch-friendly chess board for young players with legal move highlights, piece tips, hints, captured pieces and move history.",
-    skills: ["Chess basics", "Piece movement", "Strategy", "Concentration"],
   },
 ];
 

@@ -14,7 +14,7 @@ export function Logo({
   compact?: boolean;
   tone?: "light" | "dark";
   className?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
 }) {
   if (compact) {
     return (
@@ -59,7 +59,9 @@ export function Logo({
             "w-auto max-w-full object-contain",
             size === "lg"
               ? "h-10 sm:h-12 lg:h-14"
-              : "h-10 sm:h-12",
+              : size === "xs"
+                ? "h-7 sm:h-8"
+                : "h-10 sm:h-12",
           )}
         />
       </span>

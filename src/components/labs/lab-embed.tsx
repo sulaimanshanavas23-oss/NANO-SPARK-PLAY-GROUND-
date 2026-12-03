@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  ExternalLink,
-  Loader2,
-  MonitorPlay,
-  Play,
-  WifiOff,
-} from "lucide-react";
+import { Loader2, MonitorPlay, Play, WifiOff } from "lucide-react";
 
 type LoadState = "loading" | "ready" | "blocked";
 
@@ -54,14 +47,9 @@ export function LabEmbed({
             <p className="truncate font-display text-sm font-semibold">{name}</p>
           </div>
         </div>
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink/10 px-3 py-2 text-[10px] font-semibold text-ink transition-colors hover:border-spark-dark/40 hover:bg-warm"
-        >
-          Open in new tab <ExternalLink className="h-3 w-3" />
-        </a>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-[10px] font-semibold text-emerald-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live in site
+        </span>
       </div>
 
       <div className="relative min-h-0 flex-1 bg-[#f6f6f2]">
@@ -108,18 +96,16 @@ export function LabEmbed({
                 {description ??
                   "This lab works best in its own browser tab. Some sites block being embedded inside another page."}
               </p>
-              <a
-                href={url}
-                target="_blank"
-                rel="noreferrer noopener"
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
                 className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[12px] font-bold text-white transition-colors hover:bg-spark-dark"
               >
-                <Play className="h-3.5 w-3.5 fill-current" /> Launch Lab
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+                <Play className="h-3.5 w-3.5 fill-current" /> Try again
+              </button>
               <p className="mt-3 text-[10px] leading-relaxed text-ink-muted/70">
-                Tip: if the frame stays blank, the host has blocked embedding —
-                the new tab will always work.
+                This lab host has blocked embedding. Reload the page or check
+                back later.
               </p>
             </div>
           </div>

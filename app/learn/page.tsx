@@ -91,8 +91,8 @@ export default function LearnPage() {
             <Link href="/playground" className={buttonClass("primary")}>
               <Play className="h-4 w-4 fill-current" /> Enter the playground
             </Link>
-            <Link href="/projects" className={buttonClass("outline")}>
-              See student projects <ArrowRight className="h-4 w-4" />
+            <Link href="/explore" className={buttonClass("outline")}>
+              Explore the labs <ArrowRight className="h-4 w-4" />
             </Link>
           </>
         }
@@ -263,27 +263,16 @@ export default function LearnPage() {
                     ))}
                   </ul>
                   <span className="mt-auto flex items-center gap-1 pt-4 text-[10px] font-semibold text-spark-light">
-                    {lab.embeddable ? "Open lab" : "Open in new tab"}
+                    Open lab
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </>
               );
               return (
                 <Reveal key={lab.id} delay={index * 0.05}>
-                  {lab.embeddable ? (
-                    <Link href={`/playground?lab=${lab.id}`} className={cardClass}>
-                      {inner}
-                    </Link>
-                  ) : (
-                    <a
-                      href={lab.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className={cardClass}
-                    >
-                      {inner}
-                    </a>
-                  )}
+                  <Link href={`/playground?lab=${lab.id}&embed=1`} className={cardClass}>
+                    {inner}
+                  </Link>
                 </Reveal>
               );
             })}
@@ -325,7 +314,7 @@ export default function LearnPage() {
                 </h2>
                 <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink/65">
                   The fastest way to understand technology is to use it. All
-                  fifteen labs are live, and your progress is saved as you explore.
+                  Thirteen labs are live, and your progress is saved as you explore.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">

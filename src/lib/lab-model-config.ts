@@ -324,6 +324,258 @@ export const labModelConfigs: Record<string, LabModelConfig> = {
       },
     ],
   },
+  "how-its-wired": {
+    id: "how-its-wired",
+    modelPath: "/models/wiring/wiring-board.glb",
+    placeholder: true,
+    accent: "#FF8A3D",
+    rotation: [0.05, -0.18, 0],
+    idleRotation: 0.15,
+    hoverRotation: 0.5,
+    hoverScale: 1.25,
+    previewCamera: cameraPreview,
+    viewerCamera: cameraViewer,
+    hotspots: [
+      {
+        id: "board",
+        label: "Wiring board",
+        detail:
+          "A labelled base plate organises every connection so circuits can be traced without losing track.",
+        position: [0, 0.18, 0],
+      },
+      {
+        id: "cables",
+        label: "Colour-coded cables",
+        detail:
+          "Each wire colour carries a signal or power rail, making the whole circuit easy to follow.",
+        position: [-0.3, 0.28, 0],
+      },
+      {
+        id: "connector",
+        label: "Terminal connector",
+        detail:
+          "Screw terminals join wires securely so current can flow between modules.",
+        position: [-0.55, 0.24, 0.3],
+      },
+      {
+        id: "indicator",
+        label: "Status LEDs",
+        detail:
+          "Indicator LEDs confirm power and signal activity at a glance.",
+        position: [0.5, 0.28, 0.22],
+      },
+    ],
+  },
+  "wokwi-lab": {
+    id: "wokwi-lab",
+    modelPath: "/models/wokwi/simulator.glb",
+    placeholder: true,
+    accent: "#9C6ADE",
+    rotation: [0.04, 0.2, 0],
+    idleRotation: 0.14,
+    hoverRotation: 0.48,
+    hoverScale: 1.25,
+    previewCamera: cameraPreview,
+    viewerCamera: cameraViewer,
+    hotspots: [
+      {
+        id: "screen",
+        label: "Simulation canvas",
+        detail:
+          "The virtual breadboard renders components and live wiring exactly as they would behave in hardware.",
+        position: [0, 0.62, 0.08],
+      },
+      {
+        id: "code",
+        label: "Code editor",
+        detail:
+          "Write Arduino or ESP32 firmware and run it instantly against the simulated circuit.",
+        position: [-0.32, 0.62, 0.08],
+      },
+      {
+        id: "components",
+        label: "Virtual components",
+        detail:
+          "LEDs, sensors, displays and motors can be dropped in and wired without any hardware.",
+        position: [0.32, 0.62, 0.08],
+      },
+      {
+        id: "console",
+        label: "Serial console",
+        detail:
+          "The serial monitor prints sensor values and debug messages while the simulation runs.",
+        position: [0.5, 0.3, 0.08],
+      },
+    ],
+  },
+  "spark-to-wheels": {
+    id: "spark-to-wheels",
+    modelPath: "/models/wheels/motor-kart.glb",
+    placeholder: true,
+    accent: "#FF7043",
+    rotation: [0.05, 0.3, 0],
+    idleRotation: 0.17,
+    hoverRotation: 0.56,
+    hoverScale: 1.25,
+    previewCamera: cameraPreview,
+    viewerCamera: cameraViewer,
+    hotspots: [
+      {
+        id: "chassis",
+        label: "Kart chassis",
+        detail:
+          "A compact frame carries the battery, controller and motors for the first moving build.",
+        position: [0, 0.4, 0],
+      },
+      {
+        id: "motor",
+        label: "Drive motor",
+        detail:
+          "The geared motor converts electrical energy into wheel torque.",
+        position: [-0.16, 0.5, 0],
+      },
+      {
+        id: "wheels",
+        label: "Wheels",
+        detail:
+          "Rubber tyres and yellow hubs transfer motor torque to the ground.",
+        position: [0.36, 0.24, 0.38],
+      },
+      {
+        id: "sensor",
+        label: "Obstacle sensor",
+        detail:
+          "The sensor lets the kart react to objects before it hits them.",
+        position: [0.55, 0.4, 0],
+      },
+    ],
+  },
+  "microduck-simulator": {
+    id: "microduck-simulator",
+    modelPath: "/models/duck/microduck.glb",
+    placeholder: true,
+    accent: "#FFD54F",
+    rotation: [0.04, 0.35, 0],
+    idleRotation: 0.16,
+    hoverRotation: 0.52,
+    hoverScale: 1.25,
+    previewCamera: cameraPreview,
+    viewerCamera: cameraViewer,
+    hotspots: [
+      {
+        id: "body",
+        label: "Duck body",
+        detail:
+          "The rounded yellow body houses the tiny controller and battery.",
+        position: [0, 0.42, 0],
+      },
+      {
+        id: "head",
+        label: "Head & eyes",
+        detail:
+          "The head carries the sensors and status LEDs used by the simulator.",
+        position: [0.28, 0.78, 0],
+      },
+      {
+        id: "beak",
+        label: "Beak",
+        detail:
+          "The orange beak is the recognisable front of the MicroDuck.",
+        position: [0.52, 0.76, 0],
+      },
+      {
+        id: "feet",
+        label: "Feet",
+        detail:
+          "Two small feet anchor the duck and complete its walking gait.",
+        position: [0.02, 0.13, 0.18],
+      },
+    ],
+  },
+  "algorithm-lab": {
+    id: "algorithm-lab",
+    modelPath: "/models/algorithms/algorithm-graph.glb",
+    placeholder: true,
+    accent: "#4CAF50",
+    rotation: [0.04, -0.12, 0],
+    idleRotation: 0.13,
+    hoverRotation: 0.45,
+    hoverScale: 1.25,
+    previewCamera: cameraPreview,
+    viewerCamera: cameraViewer,
+    hotspots: [
+      {
+        id: "start",
+        label: "Start node",
+        detail:
+          "Every algorithm begins at a known input and moves through a predictable sequence.",
+        position: [-0.68, 0.38, 0.12],
+      },
+      {
+        id: "nodes",
+        label: "Steps",
+        detail:
+          "Each node represents one decision or operation in the algorithm.",
+        position: [-0.2, 0.62, -0.1],
+      },
+      {
+        id: "links",
+        label: "Connections",
+        detail:
+          "Golden links show how control flows from one step to the next.",
+        position: [0.06, 0.54, 0.04],
+      },
+      {
+        id: "result",
+        label: "Result",
+        detail:
+          "The final node highlights the answer produced by the algorithm.",
+        position: [0.66, 0.78, -0.12],
+      },
+    ],
+  },
+  "system-design-lab": {
+    id: "system-design-lab",
+    modelPath: "/models/systems/server-stack.glb",
+    placeholder: true,
+    accent: "#5C6BC0",
+    rotation: [0.04, 0.18, 0],
+    idleRotation: 0.13,
+    hoverRotation: 0.45,
+    hoverScale: 1.25,
+    previewCamera: cameraPreview,
+    viewerCamera: cameraViewer,
+    hotspots: [
+      {
+        id: "servers",
+        label: "Server stack",
+        detail:
+          "Three application servers share traffic so no single machine carries the whole load.",
+        position: [0, 0.5, 0],
+      },
+      {
+        id: "load-balancer",
+        label: "Load balancer",
+        detail:
+          "The ring at the top distributes requests across healthy servers.",
+        position: [0, 0.96, 0],
+      },
+      {
+        id: "cache",
+        label: "Cache",
+        detail:
+          "Fast memory stores hot data so repeated reads never reach the database.",
+        position: [-0.46, 0.4, 0],
+      },
+      {
+        id: "database",
+        label: "Database",
+        detail:
+          "Persistent storage keeps the source of truth for the whole system.",
+        position: [0.46, 0.4, 0],
+      },
+    ],
+  },
 };
 
 export function getLabModelConfig(id: string): LabModelConfig {

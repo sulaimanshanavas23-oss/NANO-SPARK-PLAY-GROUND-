@@ -101,7 +101,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.84 }}
             className="mx-auto mt-4 max-w-2xl text-pretty text-[clamp(0.875rem,0.25vw+0.8rem,1.05rem)] leading-relaxed text-ink-muted"
           >
-            One platform. Fifteen interactive labs. Endless learning. Explore
+            One platform. Thirteen interactive labs. Endless learning. Explore
             electronics, microcontrollers, networking, robotics, AI and
             real-world technology experiments.
           </motion.p>
@@ -135,7 +135,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 1.05 }}
             className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10.5px] text-ink-muted"
           >
-            {["15 labs live", "No setup required", "Official Nano Spark platform"].map(
+            {["13 labs live", "No setup required", "Official Nano Spark platform"].map(
               (item) => (
                 <span key={item} className="inline-flex items-center gap-1.5">
                   <Check className="h-3 w-3 text-spark-dark" />

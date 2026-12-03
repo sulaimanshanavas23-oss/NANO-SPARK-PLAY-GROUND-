@@ -5,8 +5,6 @@ export const navigation = [
   { label: "Tools & Platforms", href: "/tools" },
   { label: "Showrooms", href: "/showroom" },
   { label: "Learn", href: "/learn" },
-  { label: "Projects", href: "/projects" },
-  { label: "Community", href: "/community" },
   { label: "Quiz Generator", href: "/quiz" },
   { label: "About", href: "/about" },
   { label: "Feedback", href: "/feedback" },
@@ -19,12 +17,12 @@ export const site = {
   tagline: "Technology • Innovations • Solutions",
   message: "Small Ideas. Big Impact.",
   description:
-    "One platform. Fifteen interactive labs. Endless learning. Explore electronics, microcontrollers, networking, robotics, AI and real-world technology experiments.",
+    "One platform. Thirteen interactive labs. Endless learning. Explore electronics, microcontrollers, networking, robotics, AI and real-world technology experiments.",
   url: "https://nanoplayground.vercel.app",
 };
 
 export const stats = [
-  { value: "15", label: "Interactive labs" },
+  { value: "13", label: "Interactive labs" },
   { value: "16", label: "Tools & platforms" },
   { value: "03", label: "Learning stages" },
   { value: "∞", label: "Ideas to build" },
@@ -134,7 +132,7 @@ export const faqs = [
   {
     question: "What is Nano Playground?",
     answer:
-      "Nano Playground is the interactive learning campus from Nano Spark. It brings fifteen hands-on technology labs, the tools students use and their projects into one connected platform.",
+      "Nano Playground is the interactive learning campus from Nano Spark. It brings Thirteen hands-on technology labs, the tools students use and their projects into one connected platform.",
   },
   {
     question: "Do I need to own hardware to start?",

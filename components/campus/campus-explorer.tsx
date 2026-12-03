@@ -45,7 +45,7 @@ function SceneLoading({ height }: { height: string }) {
         </span>
         <p className="font-display text-sm font-semibold">Booting the 3D campus…</p>
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink-muted/70">
-          Fifteen stations · real-time WebGL
+          Thirteen stations · real-time WebGL
         </p>
       </div>
     </div>
@@ -62,7 +62,7 @@ export function CampusFallback({ height }: { height: string }) {
     >
       <Image
         src={assets.images.labsCampus}
-        alt="The fifteen Nano Spark interactive learning labs arranged on illuminated campus platforms"
+        alt="The Thirteen Nano Spark interactive learning labs arranged on illuminated campus platforms"
         fill
         sizes="(max-width: 1024px) 100vw, 1400px"
         className="object-cover"
@@ -176,7 +176,7 @@ export function CampusExplorer({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
-                3D Campus · 15 stations
+                3D Campus · 13 stations
               </span>
               <span className="hidden rounded-full border border-ink/10 bg-white/85 px-3 py-1.5 text-[10px] font-medium text-ink-muted shadow-sm backdrop-blur sm:inline-flex">
                 {exploded ? "Exploded view" : "Assembled"}
@@ -377,16 +377,12 @@ export function CampusExplorer({
                   >
                     Open in playground <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                  {selectedLab.url && (
-                    <a
-                      href={selectedLab.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-spark-dark/25 bg-spark-yellow/10 px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-spark-yellow/25"
-                    >
-                      Launch the app <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                  <Link
+                    href={`/playground?lab=${selectedLab.id}&embed=1`}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-spark-dark/25 bg-spark-yellow/10 px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-spark-yellow/25"
+                  >
+                    Enter lab <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             </motion.aside>

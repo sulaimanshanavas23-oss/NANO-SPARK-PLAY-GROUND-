@@ -238,7 +238,7 @@ export function DashboardView() {
                 Learning progress
               </p>
               <h2 className="mt-1 font-display text-xl font-semibold">
-                The fifteen labs
+                The Thirteen labs
               </h2>
             </div>
             <Link
@@ -469,10 +469,10 @@ export function DashboardView() {
                 : `${labs.length - explored} lab${labs.length - explored === 1 ? "" : "s"} left to explore.`}
             </p>
             <Link
-              href={explored === labs.length ? "/projects" : "/playground"}
+              href={explored === labs.length ? "/explore" : "/playground"}
               className="mt-3 inline-flex items-center gap-1 text-[10.5px] font-semibold text-ink hover:text-spark-dark"
             >
-              {explored === labs.length ? "Open project studio" : "Open playground"}
+              {explored === labs.length ? "Open the campus" : "Open playground"}
               <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
