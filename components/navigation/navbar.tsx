@@ -61,8 +61,8 @@ export function Navbar() {
           scrolled && "shadow-nav",
         )}
       >
-        <div className="container-wide flex h-16 items-center gap-2 sm:h-[68px] sm:gap-4">
-          <Logo size="xs" className="shrink-0" />
+        <div className="container-wide flex h-[68px] items-center gap-2 sm:h-[76px] sm:gap-4">
+          <Logo size="sm" className="shrink-0" />
 
           <nav
             aria-label="Primary"
@@ -76,7 +76,7 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group relative whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[13px] font-bold transition-colors duration-200 xl:px-3 xl:text-[14px]",
+                    "group relative whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[13.5px] font-bold transition-colors duration-200 xl:px-3 xl:text-[14.5px]",
                     active ? "text-ink" : "text-ink/85 hover:text-ink",
                   )}
                 >
@@ -205,3 +205,4 @@ export function Navbar() {
     </>
   );
 }
+

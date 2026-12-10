@@ -178,7 +178,7 @@ export function ShowroomExperience() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
-                Technology showroom · live 3D
+                Technology showroom - 3D
               </span>
             </div>
 
@@ -333,3 +333,5 @@ export function ShowroomExperience() {
     </div>
   );
 }
+
+

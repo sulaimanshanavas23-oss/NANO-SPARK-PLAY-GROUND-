@@ -3,10 +3,7 @@ import { Baloo_2, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/shared/providers";
-import { Navbar } from "@/components/navigation/navbar";
-import { Footer } from "@/components/shared/footer";
-import { BackToTop } from "@/components/shared/back-to-top";
-import { GlobalTextReveal } from "@/components/shared/global-text-reveal";
+import { SiteChrome } from "@/components/shared/site-chrome";
 import { assets } from "@/src/lib/assets";
 
 const baloo = Baloo_2({
@@ -88,11 +85,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <Navbar />
-          <main id="main">{children}</main>
-          <Footer />
-          <BackToTop />
-          <GlobalTextReveal />
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>
     </html>

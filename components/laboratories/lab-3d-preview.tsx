@@ -224,7 +224,7 @@ export function Lab3DPreview({
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={handlePointerLeave}
     >
-      <div className="absolute inset-0 overflow-hidden rounded-2xl border border-ink/[0.08] bg-gradient-to-br from-[#fcfaf4] via-[#f7f2e4] to-[#f0e2b4]">
+      <div className="absolute inset-0 overflow-hidden rounded-2xl border border-ink/[0.08] bg-gradient-to-br from-[#fcfaf4] via-[#f7f2e4] to-[#f0e2b4] [container-type:size]">
         <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" />
         <div
           className={cn(
@@ -237,7 +237,7 @@ export function Lab3DPreview({
       </div>
 
       {renderScene ? (
-        <div className="pointer-events-none absolute -inset-2 z-10 sm:-inset-3">
+        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
           <Canvas
             className="!absolute inset-0"
             shadows

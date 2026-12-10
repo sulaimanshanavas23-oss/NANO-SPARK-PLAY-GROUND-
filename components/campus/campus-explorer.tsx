@@ -45,7 +45,7 @@ function SceneLoading({ height }: { height: string }) {
         </span>
         <p className="font-display text-sm font-semibold">Booting the 3D campus…</p>
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink-muted/70">
-          Thirteen stations · real-time WebGL
+          Interactive 3D campus
         </p>
       </div>
     </div>
@@ -176,7 +176,7 @@ export function CampusExplorer({
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
-                3D Campus · 13 stations
+                3D Campus
               </span>
               <span className="hidden rounded-full border border-ink/10 bg-white/85 px-3 py-1.5 text-[10px] font-medium text-ink-muted shadow-sm backdrop-blur sm:inline-flex">
                 {exploded ? "Exploded view" : "Assembled"}
@@ -404,7 +404,7 @@ export function CampusExplorer({
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-ink-muted">
         <p className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-spark-dark" />
-          Real-time Three.js campus · assembled and exploded states
+          Three.js campus - assembled and exploded states
         </p>
         <Link
           href="/explore"
@@ -416,3 +416,7 @@ export function CampusExplorer({
     </div>
   );
 }
+
+
+
+

@@ -58,13 +58,14 @@ export function Logo({
           className={cn(
             "w-auto max-w-full object-contain",
             size === "lg"
-              ? "h-10 sm:h-12 lg:h-14"
+              ? "h-11 sm:h-[52px] lg:h-16"
               : size === "xs"
-                ? "h-9 sm:h-11"
-                : "h-10 sm:h-12",
+                ? "h-10 sm:h-[52px]"
+                : "h-11 sm:h-[56px]",
           )}
         />
       </span>
     </Link>
   );
 }
+

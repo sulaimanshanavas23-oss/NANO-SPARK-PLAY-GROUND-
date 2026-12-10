@@ -18,15 +18,15 @@ export default function PlaygroundPage() {
     <>
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="pointer-events-none absolute inset-0 dark-circuit opacity-90" />
-        <div className="container-wide relative py-10 sm:py-14">
+        <div className="container-wide relative py-12 sm:py-16">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow text-spark-light/80">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-spark-yellow" />
                 Playground · live lab workspace
               </p>
-              <h1 className="mt-4 text-balance text-[2.4rem] leading-[1.03] sm:text-[3.2rem]">
-                Thirteen labs.{" "}
+              <h1 className="mt-3 text-balance text-[2.7rem] leading-[1.03] sm:text-[3.6rem]">
+                Every lab.{" "}
                 <span className="text-spark-yellow">One workspace.</span>
               </h1>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/55">
@@ -37,7 +37,7 @@ export default function PlaygroundPage() {
               <div className="mt-6 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-semibold text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  13 verified live labs
+                  All labs live
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[10px] text-white/60">
                   <ShieldCheck className="h-3 w-3" /> Secure cross-origin frames
@@ -150,3 +150,4 @@ export default function PlaygroundPage() {
     </>
   );
 }
+

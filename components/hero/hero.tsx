@@ -161,7 +161,7 @@ export function Hero() {
               </span>
             </div>
             <span className="text-[10px] uppercase tracking-[0.18em] text-ink-muted/60">
-              Isometric · Real-time 3D
+              Isometric - 3D campus
             </span>
           </div>
           <CampusExplorer />
@@ -170,3 +170,5 @@ export function Hero() {
     </section>
   );
 }
+
+

@@ -44,7 +44,7 @@ export function ModelHoverController({
     const hover = hoverAmount.current;
 
     const spinSpeed = idleRotation + hoverRotation * hover;
-    spin.current += delta * spinSpeed;
+    spin.current += delta * spinSpeed * 1.9;
 
     const float = reducedMotion
       ? 0

@@ -31,7 +31,7 @@ export default function ExplorePage() {
   return (
     <>
       <PageHero
-        eyebrow="Explore labs · 13 interactive stations"
+        eyebrow="Explore labs - interactive campus"
         title={
           <>
             One campus. Thirteen ways to{" "}
@@ -83,10 +83,10 @@ export default function ExplorePage() {
             action={
               <div className="flex flex-wrap gap-2">
                 <span className="chip">
-                  <Boxes className="h-3.5 w-3.5" /> 13 stations
+                  <Boxes className="h-3.5 w-3.5" /> Interactive campus
                 </span>
                 <span className="chip">
-                  <Sparkles className="h-3.5 w-3.5" /> Real-time WebGL
+                  <Sparkles className="h-3.5 w-3.5" /> Rendered in 3D
                 </span>
               </div>
             }
@@ -223,3 +223,7 @@ export default function ExplorePage() {
     </>
   );
 }
+
+
+
+
