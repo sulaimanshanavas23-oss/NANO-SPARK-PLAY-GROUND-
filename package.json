@@ -8,12 +8,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "hash:password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.119.0",
+    "bcryptjs": "^3.0.3",
     "blockly": "^13.5.0",
     "chess.js": "^1.4.0",
     "framer-motion": "^12.23.12",

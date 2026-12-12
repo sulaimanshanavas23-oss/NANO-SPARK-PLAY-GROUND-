@@ -964,6 +964,111 @@ function SystemDesignModel({ children }: { children?: ReactNode }) {
   );
 }
 
+function NanoBotModel({ children }: { children?: ReactNode }) {
+  const head = useRef<THREE.Group>(null);
+  const visor = useRef<THREE.MeshStandardMaterial>(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    if (head.current) head.current.rotation.y = Math.sin(t * 0.8) * 0.2;
+    if (visor.current) visor.current.emissiveIntensity = 2.2 + Math.sin(t * 3) * 0.9;
+  });
+
+  return (
+    <group scale={0.9} rotation={[0, 0.28, 0]}>
+      {children}
+
+      {[-0.43, 0.43].map((x) => (
+        <group key={x} position={[x, 0.2, 0]}>
+          <RoundedBox args={[0.26, 0.3, 0.74]} radius={0.12} smoothness={3}>
+            <meshStandardMaterial color="#141414" metalness={0.55} roughness={0.45} />
+          </RoundedBox>
+          {[-0.25, 0, 0.25].map((z) => (
+            <mesh key={z} position={[0, 0, z]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.11, 0.11, 0.3, 18]} />
+              <meshStandardMaterial color="#FFC107" metalness={0.45} roughness={0.36} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+
+      <RoundedBox
+        args={[0.9, 0.36, 0.54]}
+        radius={0.1}
+        smoothness={3}
+        position={[0, 0.46, 0]}
+      >
+        <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.32} />
+      </RoundedBox>
+      <mesh position={[0, 0.44, 0.28]}>
+        <planeGeometry args={[0.32, 0.17]} />
+        <meshStandardMaterial color="#0b0b0b" emissive="#FFC107" emissiveIntensity={0.6} />
+      </mesh>
+      <mesh position={[0, 0.44, 0.285]}>
+        <planeGeometry args={[0.2, 0.05]} />
+        <meshBasicMaterial color="#FFE082" toneMapped={false} />
+      </mesh>
+
+      <group ref={head} position={[0, 0.8, 0]}>
+        <RoundedBox args={[0.66, 0.42, 0.48]} radius={0.15} smoothness={4}>
+          <meshStandardMaterial color="#131313" metalness={0.5} roughness={0.4} />
+        </RoundedBox>
+        <mesh position={[0, 0.02, 0.25]}>
+          <planeGeometry args={[0.46, 0.16]} />
+          <meshStandardMaterial
+            ref={visor}
+            color="#FFD54F"
+            emissive="#FFC107"
+            emissiveIntensity={2.4}
+            toneMapped={false}
+          />
+        </mesh>
+        {[-0.11, 0.11].map((x) => (
+          <mesh key={x} position={[x, 0.02, 0.255]}>
+            <circleGeometry args={[0.035, 16]} />
+            <meshBasicMaterial color="#fff7d6" toneMapped={false} />
+          </mesh>
+        ))}
+        {[-0.36, 0.36].map((x) => (
+          <mesh key={x} position={[x, 0.02, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.08, 0.08, 0.08, 14]} />
+            <meshStandardMaterial color="#FFC107" metalness={0.6} roughness={0.3} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0.32, 0]}>
+          <cylinderGeometry args={[0.012, 0.012, 0.24, 6]} />
+          <meshStandardMaterial color="#9a9a9a" metalness={0.9} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, 0.46, 0]}>
+          <sphereGeometry args={[0.052, 14, 14]} />
+          <meshStandardMaterial
+            color="#FFD54F"
+            emissive="#FFC107"
+            emissiveIntensity={2.6}
+            toneMapped={false}
+          />
+        </mesh>
+        <Led color="#39ff14" position={[0, -0.02, -0.26]} size={0.02} />
+      </group>
+
+      {[-1, 1].map((side) => (
+        <group key={side} position={[side * 0.51, 0.48, 0]}>
+          <mesh rotation={[0, 0, side * 0.35]}>
+            <capsuleGeometry args={[0.05, 0.2, 6, 12]} />
+            <meshStandardMaterial color="#2a2a2a" metalness={0.6} roughness={0.35} />
+          </mesh>
+          <mesh position={[side * 0.11, -0.16, 0]}>
+            <sphereGeometry args={[0.07, 14, 12]} />
+            <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.4} />
+          </mesh>
+        </group>
+      ))}
+
+      <Led color="#00e5ff" position={[0.28, 0.34, 0.28]} size={0.018} offset={1.2} />
+    </group>
+  );
+}
+
 export function LabModel({
   id,
   children,
@@ -976,6 +1081,8 @@ export function LabModel({
   switch (id) {
     case "arduino-lab":
       return <ArduinoModel>{children}</ArduinoModel>;
+    case "nano-lab":
+      return <NanoBotModel>{children}</NanoBotModel>;
     case "esp32-lab":
       return <Esp32Model>{children}</Esp32Model>;
     case "protocol-explorer":

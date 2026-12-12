@@ -5,6 +5,8 @@ import { ArrowRight, GraduationCap, Layers, Loader2, Play, ShieldCheck } from "l
 import { PlaygroundWorkspace } from "@/components/workspace/playground-workspace";
 import { SevenLabsSection } from "@/components/laboratories/seven-labs-section";
 import { buttonClass } from "@/components/shared/button";
+import { AdminLogoutButton } from "@/components/admin/admin-logout-button";
+import { requireAdminSession } from "@/src/server/require-admin";
 import { labs } from "@/src/lib/labs";
 
 export const metadata: Metadata = {
@@ -13,7 +15,9 @@ export const metadata: Metadata = {
     "One workspace for all Thirteen Nano Spark interactive labs — electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, micro:bit, algorithms, system design, protocols.",
 };
 
-export default function PlaygroundPage() {
+export default async function PlaygroundPage() {
+  await requireAdminSession();
+
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-white">
@@ -58,6 +62,7 @@ export default function PlaygroundPage() {
                 <Play className="h-4 w-4 fill-current" /> Learning paths
                 <ArrowRight className="h-4 w-4" />
               </Link>
+              <AdminLogoutButton />
             </div>
           </div>
 

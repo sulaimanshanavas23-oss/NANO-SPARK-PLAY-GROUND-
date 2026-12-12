@@ -41,10 +41,11 @@ import { cn } from "@/src/lib/utils";
 
 const RING_RADIUS = 8.1;
 const PLATFORM_RADIUS = 1.08;
-const LABEL_RADIUS = RING_RADIUS + 1.9;
+const LABEL_OFFSET = 3.5;
+const LABEL_RADIUS = RING_RADIUS + LABEL_OFFSET;
 const CAMERA_FOV = 30;
 const CAMERA_AZIMUTH = Math.PI / 4;
-const CAMERA_ELEVATION = THREE.MathUtils.degToRad(40);
+const CAMERA_ELEVATION = Math.atan(1 / Math.SQRT2);
 const CAMERA_DIRECTION = new THREE.Vector3(
   Math.cos(CAMERA_AZIMUTH) * Math.cos(CAMERA_ELEVATION),
   Math.sin(CAMERA_ELEVATION),
@@ -73,9 +74,9 @@ const STATIONS: StationConfig[] = labs.map((lab, index) => {
     angle,
     position: [x, 0, z],
     labelPosition: [
-      Math.cos(angle) * (LABEL_RADIUS - RING_RADIUS),
-      0.62,
-      Math.sin(angle) * (LABEL_RADIUS - RING_RADIUS),
+      Math.cos(angle) * LABEL_OFFSET,
+      0.68,
+      Math.sin(angle) * LABEL_OFFSET,
     ],
   };
 });
@@ -102,13 +103,22 @@ const OUTER_RING_POINTS = Array.from({ length: 180 }, (_, index) => {
   ] as [number, number, number];
 });
 
+const HUB_RING_POINTS = Array.from({ length: 140 }, (_, index) => {
+  const angle = (index / 140) * Math.PI * 2;
+  return [
+    Math.cos(angle) * 2.72,
+    0,
+    Math.sin(angle) * 2.72,
+  ] as [number, number, number];
+});
+
 function getFitDistance(size: { width: number; height: number }) {
   const aspect = Math.max(size.width / Math.max(size.height, 1), 0.32);
   const verticalFov = THREE.MathUtils.degToRad(CAMERA_FOV);
   const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect);
   const limitingFov = Math.min(verticalFov, horizontalFov);
-  const radius = LABEL_RADIUS + 1.1;
-  return (radius * 1.16) / Math.sin(limitingFov / 2);
+  const radius = LABEL_RADIUS + 1.05;
+  return (radius * 1.19) / Math.sin(limitingFov / 2);
 }
 
 type ControlsLike = {
@@ -239,6 +249,7 @@ function CentralHub({
   const logoGroup = useRef<THREE.Group>(null);
   const logoMaterial = useRef<THREE.MeshBasicMaterial>(null);
   const glowMaterial = useRef<THREE.MeshBasicMaterial>(null);
+  const halo = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
   useCursor(hovered);
 
@@ -285,6 +296,9 @@ function CentralHub({
         3,
         delta,
       );
+    }
+    if (halo.current && !reduceMotion) {
+      halo.current.rotation.y = t * 0.14;
     }
   });
 
@@ -334,6 +348,19 @@ function CentralHub({
           toneMapped={false}
         />
       </mesh>
+
+      <group ref={halo} position={[0, 0.372, 0]}>
+        <Line
+          points={HUB_RING_POINTS}
+          color="#FFC107"
+          lineWidth={0.65}
+          dashed
+          dashSize={0.16}
+          gapSize={0.2}
+          transparent
+          opacity={0.34}
+        />
+      </group>
 
       <group ref={logoGroup} position={[0, 1.36, 0]}>
         <BillboardLogo>
@@ -430,7 +457,7 @@ function StationLabel({
     <Html
       center
       position={station.labelPosition}
-      zIndexRange={[32, 8]}
+      zIndexRange={[18, 4]}
       style={{ pointerEvents: "auto" }}
     >
       <button
@@ -447,7 +474,7 @@ function StationLabel({
         aria-pressed={selected}
         title={`Lab ${lab.number}: ${lab.name}`}
         className={cn(
-          "flex h-7 w-7 flex-col items-center justify-center rounded-full border font-mono text-[9px] font-bold shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors xl:hidden",
+          "flex h-7 w-7 flex-col items-center justify-center rounded-full border font-mono text-[9px] font-bold shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors lg:hidden",
           selected
             ? "border-spark-yellow bg-spark-yellow text-ink"
             : "border-spark-yellow/40 bg-[#08080a]/92 text-spark-yellow hover:border-spark-yellow",
@@ -474,10 +501,10 @@ function StationLabel({
         onFocus={() => onHover(true)}
         onBlur={() => onHover(false)}
         className={cn(
-          "group/label w-[96px] rounded-lg border px-1.5 py-1.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors sm:w-[116px] sm:rounded-xl sm:px-2.5 sm:py-2",
+          "group/label w-[84px] rounded-lg border px-1.5 py-1.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors xl:w-[104px] xl:rounded-xl xl:px-2.5 xl:py-2",
           selected || hovered
-            ? "border-spark-yellow/70 bg-[#111]/98"
-            : "hidden border-white/10 bg-[#08080a]/92 hover:border-spark-yellow/45 xl:block",
+            ? "border-spark-yellow/70 bg-[#111]/98 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
+            : "hidden border-white/10 bg-[#08080a]/92 hover:border-spark-yellow/45 lg:block",
         )}
         aria-label={`Select ${lab.name}`}
         aria-pressed={selected}
@@ -646,6 +673,40 @@ function LabStation({
           opacity={0.1}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+      <Line
+        points={[
+          [
+            Math.cos(station.angle) * (PLATFORM_RADIUS + 0.04),
+            0.26,
+            Math.sin(station.angle) * (PLATFORM_RADIUS + 0.04),
+          ],
+          [
+            Math.cos(station.angle) * (LABEL_OFFSET * 0.9),
+            0.48,
+            Math.sin(station.angle) * (LABEL_OFFSET * 0.9),
+          ],
+        ]}
+        color="#FFC107"
+        lineWidth={0.7}
+        transparent
+        opacity={active ? 0.5 : 0.18}
+      />
+      <mesh
+        position={[
+          Math.cos(station.angle) * (PLATFORM_RADIUS + 0.04),
+          0.26,
+          Math.sin(station.angle) * (PLATFORM_RADIUS + 0.04),
+        ]}
+      >
+        <sphereGeometry args={[0.035, 10, 10]} />
+        <meshBasicMaterial
+          color="#FFD54F"
+          transparent
+          opacity={active ? 0.95 : 0.5}
           toneMapped={false}
         />
       </mesh>
@@ -861,7 +922,8 @@ function Scene({
 
       <OrbitControls
         makeDefault
-        enabled={rotateMode}
+        enabled
+        enableRotate={rotateMode}
         enableDamping
         dampingFactor={0.07}
         enablePan={false}
@@ -1096,10 +1158,35 @@ export function LabUniverseStage({ className }: { className?: string }) {
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
           <span className="text-[7.5px] font-semibold uppercase tracking-[0.16em] text-white/65 sm:text-[8.5px]">
-            13 labs online
+            13 labs available
           </span>
         </div>
       </div>
+
+      <AnimatePresence>
+        {!selectedLab && (
+          <motion.div
+            key="universe-copy"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{
+              delay: 0.45,
+              duration: 0.6,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="pointer-events-none absolute left-3 top-[68px] z-20 max-w-[228px] sm:left-4 sm:top-[74px] sm:max-w-[286px]"
+          >
+            <p className="font-mono text-[8.5px] font-bold uppercase tracking-[0.24em] text-spark-yellow/85 sm:text-[9.5px]">
+              Build. Experiment. Innovate.
+            </p>
+            <p className="mt-1.5 font-display text-[14px] font-semibold leading-snug text-white sm:text-[16px]">
+              13 interactive labs.{" "}
+              <span className="text-white/50">One engineering playground.</span>
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {selectedLab && (
@@ -1161,7 +1248,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
         )}
       </AnimatePresence>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 p-3 sm:p-4">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center p-3 sm:p-4">
         <div className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl border border-white/10 bg-black/70 p-1.5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl">
           <button
             type="button"
@@ -1240,10 +1327,11 @@ export function LabUniverseStage({ className }: { className?: string }) {
           </button>
         </div>
 
-        <div className="pointer-events-none hidden items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-3 py-1.5 text-[9px] text-white/45 backdrop-blur-md sm:flex">
-          <MousePointerClick className="h-3 w-3" />
-          Drag to rotate · Scroll to zoom · Click a lab
-        </div>
+      </div>
+
+      <div className="pointer-events-none absolute bottom-[74px] right-3 z-30 hidden items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-3 py-1.5 text-[9px] text-white/45 backdrop-blur-md sm:flex">
+        <MousePointerClick className="h-3 w-3" />
+        Drag to rotate · Scroll to zoom · Click a lab
       </div>
     </div>
   );
