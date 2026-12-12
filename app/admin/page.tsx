@@ -8,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  return <AdminLoginExperience />;
+  return (
+    <AdminLoginExperience
+      mockMode={process.env.ADMIN_MOCK_LOGIN === "true"}
+    />
+  );
 }

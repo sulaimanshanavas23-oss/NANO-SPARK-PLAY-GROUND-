@@ -40,7 +40,7 @@ import { cn } from "@/src/lib/utils";
 
 const RING_RADIUS = 8.1;
 const PLATFORM_RADIUS = 1.08;
-const LABEL_OFFSET = 3.5;
+const LABEL_OFFSET = 3.0;
 const LABEL_RADIUS = RING_RADIUS + LABEL_OFFSET;
 const CAMERA_FOV = 30;
 const CAMERA_AZIMUTH = Math.PI / 4;
@@ -116,7 +116,7 @@ function getFitDistance(size: { width: number; height: number }) {
   const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect);
   const limitingFov = Math.min(verticalFov, horizontalFov);
   const radius = LABEL_RADIUS + 1.05;
-  return (radius * 1.19) / Math.sin(limitingFov / 2);
+  return (radius * 1.3) / Math.sin(limitingFov / 2);
 }
 
 type ControlsLike = {

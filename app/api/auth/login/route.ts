@@ -42,24 +42,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const { email, password, remember } = body as {
+  const { email, password, remember, mock } = body as {
     email?: unknown;
     password?: unknown;
     remember?: unknown;
+    mock?: unknown;
   };
 
-  if (
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    email.length > 254 ||
-    password.length > 200 ||
-    !email.trim() ||
-    !password
-  ) {
-    return NextResponse.json(
-      { error: "Enter your admin email and password." },
-      { status: 400 },
-    );
+  const mockEnabled = process.env.ADMIN_MOCK_LOGIN === "true";
+  const mockSignIn = mockEnabled && mock === true;
+
+  if (!mockSignIn) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      email.length > 254 ||
+      password.length > 200 ||
+      !email.trim() ||
+      !password
+    ) {
+      return NextResponse.json(
+        { error: "Enter your admin email and password." },
+        { status: 400 },
+      );
+    }
   }
 
   const ip = getRequestIp(request);
@@ -74,7 +80,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const valid = await verifyAdminCredentials(email, password);
+  const valid = mockSignIn
+    ? true
+    : await verifyAdminCredentials(email as string, password as string);
 
   if (!valid) {
     recordFailure(ip);

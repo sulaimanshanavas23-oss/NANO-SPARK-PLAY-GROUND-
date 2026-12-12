@@ -30,7 +30,11 @@ type ForgotResult = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function AdminLoginForm() {
+export function AdminLoginForm({
+  mockMode = false,
+}: {
+  mockMode?: boolean;
+}) {
   const router = useRouter();
 
   const [session, setSession] = useState<SessionState>("checking");
@@ -85,13 +89,15 @@ export function AdminLoginForm() {
     setError(null);
 
     const cleanEmail = email.trim().toLowerCase();
-    if (!EMAIL_PATTERN.test(cleanEmail)) {
-      setError("Enter a valid admin email address.");
-      return;
-    }
-    if (!password) {
-      setError("Enter your admin password.");
-      return;
+    if (!mockMode) {
+      if (!EMAIL_PATTERN.test(cleanEmail)) {
+        setError("Enter a valid admin email address.");
+        return;
+      }
+      if (!password) {
+        setError("Enter your admin password.");
+        return;
+      }
     }
 
     setPending(true);
@@ -103,6 +109,7 @@ export function AdminLoginForm() {
           email: cleanEmail,
           password,
           remember,
+          mock: mockMode,
         }),
       });
       const data = (await response.json().catch(() => ({}))) as {
@@ -196,11 +203,11 @@ export function AdminLoginForm() {
             />
           </span>
           <span className="leading-none">
-            <span className="block font-display text-[21px] font-bold tracking-tight sm:text-[24px]">
-              Nano <span className="text-spark-dark">Spark</span>
+            <span className="block font-mono text-[12px] font-bold uppercase tracking-[0.24em] text-spark-dark sm:text-[14px]">
+              Nano Spark
             </span>
-            <span className="mt-1.5 block text-[9px] font-semibold uppercase tracking-[0.26em] text-ink-muted/65">
-              Admin console
+            <span className="mt-1 block text-[12px] font-semibold leading-tight text-ink sm:text-[14px]">
+              Laboratory universe
             </span>
           </span>
         </Link>
@@ -356,7 +363,6 @@ export function AdminLoginForm() {
                         type="email"
                         value={email}
                         onChange={(event) => setEmail(event.target.value)}
-                        required
                         autoComplete="email"
                         placeholder="Enter your admin email"
                         disabled={busy}
@@ -373,7 +379,6 @@ export function AdminLoginForm() {
                           type={showPassword ? "text" : "password"}
                           value={password}
                           onChange={(event) => setPassword(event.target.value)}
-                          required
                           autoComplete="current-password"
                           placeholder="Enter your password"
                           disabled={busy}
@@ -446,6 +451,13 @@ export function AdminLoginForm() {
                       {success ? "Entering Playground" : "Enter Playground"}
                       <ArrowRight className="h-4 w-4" />
                     </button>
+
+                    {mockMode && (
+                      <p className="admin-clay-inset rounded-xl px-3.5 py-2.5 text-[10.5px] font-medium text-spark-dark">
+                        Demo sign-in is enabled. Leave the fields empty and
+                        press Enter to open the playground.
+                      </p>
+                    )}
                   </form>
 
                   <p className="mt-4 flex items-start gap-2 text-[10px] leading-relaxed text-ink-muted/70">
