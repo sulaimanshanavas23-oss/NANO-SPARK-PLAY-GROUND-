@@ -17,7 +17,6 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  Compass,
   Minus,
   MousePointerClick,
   Plus,
@@ -53,8 +52,7 @@ const CAMERA_DIRECTION = new THREE.Vector3(
 ).normalize();
 
 const DEFAULT_ZOOM = 52;
-const MIN_ZOOM = 0;
-const MAX_ZOOM = 100;
+const DEFAULT_ROTATION = 55;
 
 type StationConfig = {
   id: string;
@@ -545,12 +543,14 @@ function LabStation({
   station,
   selected,
   reduceMotion,
+  rotationSpeed,
   onSelect,
 }: {
   lab: Lab;
   station: StationConfig;
   selected: boolean;
   reduceMotion: boolean;
+  rotationSpeed: number;
   onSelect: (id: string | null) => void;
 }) {
   const group = useRef<THREE.Group>(null);
@@ -592,9 +592,9 @@ function LabStation({
         4,
         delta,
       );
-      if (!reduceMotion) {
-        model.current.rotation.y += delta * (active ? 0.48 : 0.075);
-      }
+      const spinSpeed = (rotationSpeed / 100) * (active ? 1.1 : 0.55);
+      model.current.rotation.y =
+        (model.current.rotation.y + delta * spinSpeed) % (Math.PI * 2);
     }
 
     if (ring.current) {
@@ -824,7 +824,7 @@ function Scene({
   onReset,
   zoom,
   resetSignal,
-  explore,
+  rotationSpeed,
   rotateMode,
   reduceMotion,
   quality,
@@ -834,7 +834,7 @@ function Scene({
   onReset: () => void;
   zoom: number;
   resetSignal: number;
-  explore: boolean;
+  rotationSpeed: number;
   rotateMode: boolean;
   reduceMotion: boolean;
   quality: SceneQuality;
@@ -893,6 +893,7 @@ function Scene({
             station={station}
             selected={selectedId === station.id}
             reduceMotion={reduceMotion}
+            rotationSpeed={rotationSpeed}
             onSelect={onSelect}
           />
         );
@@ -933,8 +934,8 @@ function Scene({
         maxPolarAngle={1.24}
         rotateSpeed={0.62}
         zoomSpeed={0.7}
-        autoRotate={explore && !selectedId && !reduceMotion}
-        autoRotateSpeed={0.55}
+        autoRotate={!selectedId && !reduceMotion && rotationSpeed > 0}
+        autoRotateSpeed={0.2 + (rotationSpeed / 100) * 2.6}
         touches={{
           ONE: THREE.TOUCH.ROTATE,
           TWO: THREE.TOUCH.DOLLY_ROTATE,
@@ -1021,8 +1022,8 @@ function UniverseFallback({
 
 export function LabUniverseStage({ className }: { className?: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(DEFAULT_ZOOM);
-  const [explore, setExplore] = useState(false);
+  const zoom = DEFAULT_ZOOM;
+  const [rotationSpeed, setRotationSpeed] = useState(DEFAULT_ROTATION);
   const [rotateMode, setRotateMode] = useState(true);
   const [resetSignal, setResetSignal] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -1039,14 +1040,13 @@ export function LabUniverseStage({ className }: { className?: string }) {
 
   function reset() {
     setSelectedId(null);
-    setZoom(DEFAULT_ZOOM);
-    setExplore(false);
+    setRotationSpeed(DEFAULT_ROTATION);
     setRotateMode(true);
     setResetSignal((value) => value + 1);
   }
 
-  function setZoomSafe(value: number) {
-    setZoom(Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, value)));
+  function setRotationSpeedSafe(value: number) {
+    setRotationSpeed(Math.max(0, Math.min(100, value)));
   }
 
   return (
@@ -1102,7 +1102,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
                   onReset={reset}
                   zoom={zoom}
                   resetSignal={resetSignal}
-                  explore={explore}
+                  rotationSpeed={rotationSpeed}
                   rotateMode={rotateMode}
                   reduceMotion={reduceMotion}
                   quality={quality}
@@ -1132,21 +1132,21 @@ export function LabUniverseStage({ className }: { className?: string }) {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-4 lg:p-5">
-        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-2.5 py-1.5 shadow-lg backdrop-blur-xl sm:gap-2.5 sm:px-3">
-          <span className="relative flex h-6 w-6 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-white/5 sm:h-7 sm:w-7">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/12 bg-black/60 px-3 py-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:gap-3.5 sm:px-4 sm:py-3">
+          <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-spark-yellow/25 bg-white/10 sm:h-12 sm:w-12">
             <Image
-              src={assets.branding.mark}
-              alt=""
+              src={assets.branding.favicon}
+              alt="Nano Spark"
               fill
-              sizes="28px"
+              sizes="48px"
               className="object-contain p-1"
             />
           </span>
           <span>
-            <span className="block font-mono text-[7px] font-bold uppercase tracking-[0.22em] text-spark-yellow sm:text-[8px]">
+            <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.24em] text-spark-yellow sm:text-[11px]">
               Nano Spark
             </span>
-            <span className="block text-[8.5px] font-semibold leading-tight text-white/80 sm:text-[10px]">
+            <span className="mt-0.5 block text-[11px] font-semibold leading-tight text-white sm:text-[14px]">
               Laboratory universe
             </span>
           </span>
@@ -1175,7 +1175,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
               duration: 0.6,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="pointer-events-none absolute left-3 top-[68px] z-20 max-w-[228px] sm:left-4 sm:top-[74px] sm:max-w-[286px]"
+            className="pointer-events-none absolute left-3 top-[92px] z-20 max-w-[228px] sm:left-4 sm:top-[104px] sm:max-w-[286px]"
           >
             <p className="font-mono text-[8.5px] font-bold uppercase tracking-[0.24em] text-spark-yellow/85 sm:text-[9.5px]">
               Build. Experiment. Innovate.
@@ -1196,7 +1196,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: -12, y: 8 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-3 top-16 z-30 w-[min(272px,calc(100%-1.5rem))] rounded-2xl border border-spark-yellow/25 bg-[#0a0a0c]/92 p-3.5 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:left-4 sm:top-[72px] sm:p-4"
+            className="absolute left-3 top-[92px] z-30 w-[min(272px,calc(100%-1.5rem))] rounded-2xl border border-spark-yellow/25 bg-[#0a0a0c]/92 p-3.5 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:left-4 sm:top-[104px] sm:p-4"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-start gap-2.5">
@@ -1252,22 +1252,6 @@ export function LabUniverseStage({ className }: { className?: string }) {
         <div className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl border border-white/10 bg-black/70 p-1.5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl">
           <button
             type="button"
-            onClick={() => setExplore((value) => !value)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-xl px-2 py-2 text-[9px] font-semibold transition-colors sm:px-2.5 sm:text-[10px]",
-              explore
-                ? "bg-spark-yellow text-ink"
-                : "text-white/60 hover:bg-white/10 hover:text-white",
-            )}
-            aria-pressed={explore}
-            title="Explore mode"
-          >
-            <Compass className="h-3.5 w-3.5" />
-            <span className="hidden xs:inline">Explore</span>
-          </button>
-          <span className="h-4 w-px bg-white/10" />
-          <button
-            type="button"
             onClick={reset}
             className="flex h-8 w-8 items-center justify-center rounded-xl text-white/60 transition-colors hover:bg-white/10 hover:text-white"
             aria-label="Reset camera"
@@ -1293,35 +1277,37 @@ export function LabUniverseStage({ className }: { className?: string }) {
           <span className="h-4 w-px bg-white/10" />
           <button
             type="button"
-            onClick={() => setZoomSafe(zoom - 10)}
-            disabled={zoom <= MIN_ZOOM}
+            onClick={() => setRotationSpeedSafe(rotationSpeed - 10)}
+            disabled={rotationSpeed <= 0}
             className="flex h-8 w-8 items-center justify-center rounded-xl text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30"
-            aria-label="Zoom out"
-            title="Zoom out"
+            aria-label="Slower rotation"
+            title="Slower rotation"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
           <input
             type="range"
-            min={MIN_ZOOM}
-            max={MAX_ZOOM}
+            min={0}
+            max={100}
             step={1}
-            value={zoom}
-            onChange={(event) => setZoomSafe(Number(event.target.value))}
+            value={rotationSpeed}
+            onChange={(event) =>
+              setRotationSpeedSafe(Number(event.target.value))
+            }
             className="w-14 accent-[#FFC107] sm:w-24"
-            aria-label="Camera zoom"
-            title="Camera zoom"
+            aria-label="Rotation speed"
+            title="Rotation speed"
           />
           <span className="w-8 text-center text-[9px] font-semibold tabular-nums text-white/50">
-            {Math.round(zoom)}%
+            {Math.round(rotationSpeed)}%
           </span>
           <button
             type="button"
-            onClick={() => setZoomSafe(zoom + 10)}
-            disabled={zoom >= MAX_ZOOM}
+            onClick={() => setRotationSpeedSafe(rotationSpeed + 10)}
+            disabled={rotationSpeed >= 100}
             className="flex h-8 w-8 items-center justify-center rounded-xl text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30"
-            aria-label="Zoom in"
-            title="Zoom in"
+            aria-label="Faster rotation"
+            title="Faster rotation"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>

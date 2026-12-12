@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -179,28 +178,28 @@ export function AdminLoginForm() {
   const busy = pending || success;
 
   return (
-    <div className="relative flex min-h-full flex-col overflow-hidden bg-[#fbfaf7] text-ink">
-      <div className="pointer-events-none absolute inset-0 dot-grid opacity-[0.28]" />
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-spark-yellow/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-spark-yellow/10 blur-3xl" />
+    <div className="admin-clay-bg relative flex min-h-full flex-col overflow-hidden text-ink">
+      <div className="pointer-events-none absolute inset-0 dot-grid opacity-[0.18]" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/50 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-spark-yellow/20 blur-3xl" />
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-6 pt-6 sm:px-10 lg:px-12">
-        <Link href="/" className="group flex items-center gap-3" aria-label="Nano Spark home">
-          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-white shadow-sm">
+        <Link href="/" className="group flex items-center gap-3.5" aria-label="Nano Spark home">
+          <span className="admin-clay-logo relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl sm:h-16 sm:w-16">
             <Image
-              src={assets.branding.mark}
+              src={assets.branding.favicon}
               alt="Nano Spark"
               fill
-              sizes="40px"
-              className="object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              sizes="64px"
+              className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
               priority
             />
           </span>
           <span className="leading-none">
-            <span className="block font-display text-[17px] font-bold tracking-tight">
+            <span className="block font-display text-[21px] font-bold tracking-tight sm:text-[24px]">
               Nano <span className="text-spark-dark">Spark</span>
             </span>
-            <span className="mt-1 block text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ink-muted/60">
+            <span className="mt-1.5 block text-[9px] font-semibold uppercase tracking-[0.26em] text-ink-muted/65">
               Admin console
             </span>
           </span>
@@ -229,12 +228,12 @@ export function AdminLoginForm() {
           </p>
 
           {session === "checking" ? (
-            <div className="mt-8 flex min-h-[290px] flex-col items-center justify-center gap-3 rounded-3xl border border-ink/[0.08] bg-white shadow-[0_24px_70px_-55px_rgba(17,17,17,0.5)]">
+            <div className="mt-8 flex min-h-[290px] flex-col items-center justify-center gap-3 admin-clay-card rounded-[30px]">
               <Loader2 className="h-5 w-5 animate-spin text-spark-dark" />
               <p className="text-[11px] text-ink-muted">Checking your session…</p>
             </div>
           ) : session === "authed" ? (
-            <div className="mt-8 rounded-3xl border border-ink/[0.08] bg-white p-6 shadow-[0_24px_70px_-55px_rgba(17,17,17,0.5)] sm:p-7">
+            <div className="mt-8 admin-clay-card rounded-[30px] p-6 sm:p-7">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-700">
                 <CheckCircle2 className="h-3 w-3" /> Authorized
               </span>
@@ -258,7 +257,7 @@ export function AdminLoginForm() {
               </div>
             </div>
           ) : (
-            <div className="mt-8 rounded-3xl border border-ink/[0.08] bg-white p-5 shadow-[0_24px_70px_-55px_rgba(17,17,17,0.5)] sm:p-7">
+            <div className="mt-8 admin-clay-card rounded-[30px] p-5 sm:p-7">
               {forgotOpen ? (
                 <div>
                   <button
@@ -287,24 +286,10 @@ export function AdminLoginForm() {
                       <p className="flex items-start gap-2 rounded-xl border border-spark-yellow/40 bg-spark-yellow/10 px-3 py-2.5 text-[11px] leading-relaxed text-ink">
                         <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-spark-dark" />
                         <span>
-                          {forgotResult.delivery === "email"
-                            ? "If this email belongs to the Nano Spark administrator, a reset link has been sent."
-                            : "If this email belongs to the administrator, a reset link was created — but email delivery is not configured on this deployment."}
+                          If this email belongs to the administrator, a reset
+                          link has been sent.
                         </span>
                       </p>
-                      {forgotResult.delivery === "unconfigured" && (
-                        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[10.5px] leading-relaxed text-amber-800">
-                          The site owner must configure RESEND_API_KEY and
-                          PASSWORD_RESET_FROM for reset emails.
-                        </p>
-                      )}
-                      {forgotResult.storage === "unavailable" && (
-                        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[10.5px] leading-relaxed text-amber-800">
-                          Persistent reset storage is not configured. Add the
-                          Upstash/Vercel KV environment variables to enable
-                          password resets in production.
-                        </p>
-                      )}
                       {forgotResult.devResetUrl && (
                         <Link
                           href={forgotResult.devResetUrl.replace(/^https?:\/\/[^/]+/, "")}
@@ -335,13 +320,12 @@ export function AdminLoginForm() {
                           required
                           autoComplete="email"
                           placeholder="Enter your admin email"
-                          className="w-full rounded-xl border border-ink/10 bg-warm/40 px-3.5 py-3 text-[12.5px] outline-none transition-colors placeholder:text-ink-muted/40 focus:border-spark-dark focus:bg-white"
+                          className="w-full admin-clay-inset rounded-xl px-3.5 py-3 text-[12.5px] outline-none transition-colors placeholder:text-ink-muted/40 focus:border-spark-dark focus:bg-white"
                         />
                       </label>
 
                       {forgotError && (
-                        <p className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-[11px] text-red-700">
-                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        <p className="admin-clay-inset rounded-xl px-3.5 py-2.5 text-[11px] font-medium text-rose-600">
                           {forgotError}
                         </p>
                       )}
@@ -376,7 +360,7 @@ export function AdminLoginForm() {
                         autoComplete="email"
                         placeholder="Enter your admin email"
                         disabled={busy}
-                        className="w-full rounded-xl border border-ink/10 bg-warm/40 px-3.5 py-3 text-[12.5px] outline-none transition-colors placeholder:text-ink-muted/40 focus:border-spark-dark focus:bg-white disabled:opacity-60"
+                        className="w-full admin-clay-inset rounded-xl px-3.5 py-3 text-[12.5px] outline-none transition-colors placeholder:text-ink-muted/40 focus:border-spark-dark focus:bg-white disabled:opacity-60"
                       />
                     </label>
 
@@ -393,7 +377,7 @@ export function AdminLoginForm() {
                           autoComplete="current-password"
                           placeholder="Enter your password"
                           disabled={busy}
-                          className="w-full rounded-xl border border-ink/10 bg-warm/40 px-3.5 py-3 pr-11 text-[12.5px] outline-none transition-colors placeholder:text-ink-muted/40 focus:border-spark-dark focus:bg-white disabled:opacity-60"
+                          className="w-full admin-clay-inset rounded-xl px-3.5 py-3 pr-11 text-[12.5px] outline-none transition-colors placeholder:text-ink-muted/40 focus:border-spark-dark focus:bg-white disabled:opacity-60"
                         />
                         <button
                           type="button"
@@ -433,9 +417,8 @@ export function AdminLoginForm() {
                     {error && (
                       <p
                         role="alert"
-                        className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-[11px] text-red-700"
+                        className="admin-clay-inset rounded-xl px-3.5 py-2.5 text-[11px] font-medium text-rose-600"
                       >
-                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         {error}
                       </p>
                     )}

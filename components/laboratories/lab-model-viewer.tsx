@@ -171,6 +171,7 @@ export function LabModelViewer({
   const [mounted, setMounted] = useState(false);
   const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
   const [autoRotate, setAutoRotate] = useState(true);
+  const [rotationSpeed, setRotationSpeed] = useState(55);
   const [explode, setExplode] = useState(0);
   const [focusTarget, setFocusTarget] = useState<
     [number, number, number] | null
@@ -214,6 +215,7 @@ export function LabModelViewer({
     if (!open) return;
     setActiveHotspot(null);
     setAutoRotate(true);
+    setRotationSpeed(55);
     setExplode(0);
     setFocusTarget(null);
     setMobilePanel(null);
@@ -411,6 +413,34 @@ export function LabModelViewer({
               </div>
             </div>
 
+            <div className="flex items-center gap-2 border-b border-white/10 bg-black/30 px-4 py-2 sm:px-6">
+              <Rotate3D className="h-3.5 w-3.5 shrink-0 text-spark-yellow/80" />
+              <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                Rotation speed
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={rotationSpeed}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  setRotationSpeed(value);
+                  setAutoRotate(value > 0);
+                }}
+                className="h-1.5 w-24 cursor-pointer accent-[#FFC107] sm:w-36"
+                aria-label="Rotation speed"
+                title="Rotation speed"
+              />
+              <span className="w-8 text-right text-[10px] font-semibold tabular-nums text-white/55">
+                {rotationSpeed}%
+              </span>
+              <span className="ml-auto hidden items-center gap-1.5 text-[9px] text-white/35 lg:flex">
+                <Move3D className="h-3 w-3" /> Drag to rotate · scroll to zoom
+              </span>
+            </div>
+
             <div className="relative flex min-h-0 flex-1 overflow-hidden">
               <div className="relative min-w-0 flex-1 overflow-hidden bg-[#1b1a16]">
                 <div className="pointer-events-none absolute inset-0 dot-grid opacity-[0.06]" />
@@ -456,8 +486,8 @@ export function LabModelViewer({
                     dampingFactor={0.08}
                     enablePan
                     enableZoom
-                    autoRotate={autoRotate && !selectedHotspot}
-                    autoRotateSpeed={1.4}
+                    autoRotate={autoRotate && !selectedHotspot && rotationSpeed > 0}
+                    autoRotateSpeed={0.15 + (rotationSpeed / 100) * 3}
                     minDistance={2.2}
                     maxDistance={9}
                     minPolarAngle={0.35}

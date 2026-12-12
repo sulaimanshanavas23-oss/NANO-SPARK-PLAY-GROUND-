@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Boxes,
   Check,
   Layers,
   Sparkles,
@@ -43,9 +41,6 @@ export default function ToolsPage() {
           <>
             <Link href="#tool-library" className={buttonClass("primary")}>
               <Layers className="h-4 w-4" /> Browse the tool library
-            </Link>
-            <Link href="/showroom" className={buttonClass("outline")}>
-              <Boxes className="h-4 w-4" /> 3D technology showroom
             </Link>
           </>
         }
@@ -123,9 +118,6 @@ export default function ToolsPage() {
               needed to take an idea from simulation to a working device.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/showroom" className={buttonClass("primary")}>
-                Enter technology showroom
-              </Link>
               <Link
                 href="/explore"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
@@ -156,31 +148,6 @@ export default function ToolsPage() {
             className="mb-9"
           />
           <LearningPathway />
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-warm py-14">
-        <div className="container-wide flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-spark-yellow">
-              <Boxes className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-spark-dark">
-                Immersive showroom
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
-                Walk the floor. Inspect every podium.
-              </h2>
-              <p className="mt-1 max-w-xl text-[12.5px] text-ink-muted">
-                A real 3D showroom presents the tools as physical exhibits —
-                laptops, boards, circuits, IoT nodes and AI objects.
-              </p>
-            </div>
-          </div>
-          <Link href="/showroom" className={buttonClass("dark", "lg")}>
-            Enter showroom <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
     </>

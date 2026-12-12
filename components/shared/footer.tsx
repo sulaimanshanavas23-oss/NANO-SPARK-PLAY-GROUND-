@@ -43,14 +43,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/showroom"
-                  className="text-sm text-white/50 transition-colors hover:text-spark-light"
-                >
-                  Technology Showroom
-                </Link>
-              </li>
             </ul>
           </div>
 

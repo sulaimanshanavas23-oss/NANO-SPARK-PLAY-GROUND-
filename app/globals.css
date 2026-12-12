@@ -833,3 +833,39 @@ body {
     animation: none !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Admin login claymorphism                                            */
+/* ------------------------------------------------------------------ */
+.admin-clay-bg {
+  background:
+    radial-gradient(900px 520px at 100% 0%, rgba(255, 213, 74, 0.35), transparent 62%),
+    radial-gradient(700px 480px at 0% 100%, rgba(255, 193, 7, 0.18), transparent 58%),
+    linear-gradient(150deg, #f9f4ea 0%, #efe5d5 100%);
+}
+
+.admin-clay-card {
+  background: linear-gradient(150deg, #fffdf9 0%, #f2e9dc 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    18px 18px 42px rgba(156, 128, 74, 0.22),
+    -16px -16px 40px rgba(255, 255, 255, 0.95),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.9),
+    inset -5px -5px 12px rgba(156, 128, 74, 0.1);
+}
+
+.admin-clay-inset {
+  background: #f2ebdf;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 6px 6px 14px rgba(156, 128, 74, 0.18),
+    inset -6px -6px 14px rgba(255, 255, 255, 0.95);
+}
+
+.admin-clay-logo {
+  background: linear-gradient(150deg, #ffffff 0%, #efe5d6 100%);
+  box-shadow:
+    8px 8px 18px rgba(156, 128, 74, 0.24),
+    -8px -8px 18px rgba(255, 255, 255, 0.98),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.95);
+}
