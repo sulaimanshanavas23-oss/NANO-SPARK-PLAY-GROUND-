@@ -286,6 +286,27 @@ export const labsData: LabDefinition[] = [
       "Engineering systems",
     ],
   },
+  {
+    id: "chip-depth-explorer",
+    order: 16,
+    name: "Chip Depth Explorer",
+    icon: "chip",
+    color: "#4D7A8B",
+    description:
+      "Explore the inner workings of a microprocessor from package to FinFET gate — rotate, section and inspect transistor scales in 3D.",
+    type: "embed",
+    url: "https://eshaanjain26.github.io/interactive-3d-lab/chip-depth-explorer/",
+    has3D: true,
+    tagline: "Microprocessor scales",
+    longDescription:
+      "Open Chip Depth Explorer right inside the playground. Inspect microprocessor architecture at multiple scales — from the package level down to individual transistors and fins. Rotate, section, and observe electron flow across six scale levels: package, dielectric insulation, silicon substrate, transistors (fins, gates, source/drain), metal routing layers, and PCB. Interactive controls let you zoom, toggle layers, and switch between automatic clock-driven mode and manual inspection.",
+    skills: [
+      "3D inspection",
+      "Microprocessor architecture",
+      "Transistor scales",
+      "FinFET technology",
+    ],
+  },
 ];
 
 export const getLabDefinition = (id: string) =>

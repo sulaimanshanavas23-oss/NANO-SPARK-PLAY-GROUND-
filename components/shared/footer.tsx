@@ -125,7 +125,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <nav
+          aria-label="Legal"
+          className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-[11px] text-white/45"
+        >
+          <Link
+            href="/terms"
+            className="transition-colors hover:text-spark-light"
+          >
+            Terms &amp; Conditions
+          </Link>
+          <Link
+            href="/cookies"
+            className="transition-colors hover:text-spark-light"
+          >
+            Cookie Policy
+          </Link>
+        </nav>
+
+        <div className="mt-4 flex flex-col gap-4 border-t border-white/10 pt-6 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Nano Spark. All rights reserved. Nano
             Playground is an interactive learning experience.

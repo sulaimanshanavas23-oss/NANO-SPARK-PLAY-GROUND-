@@ -35,26 +35,27 @@ function labEmbedUrl(lab: Lab) {
 }
 
 function LabStage({
-  lab,
-  frameKey,
+  active,
+  mounted,
+  tokens,
+  loaded,
+  onLoaded,
   onReload,
 }: {
-  lab: Lab;
-  frameKey: number;
+  active: Lab;
+  mounted: Lab[];
+  tokens: Record<string, number>;
+  loaded: Record<string, boolean>;
+  onLoaded: (id: string) => void;
   onReload: () => void;
 }) {
-  const [loading, setLoading] = useState(true);
   const frameRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setLoading(true);
-    const timer = window.setTimeout(() => setLoading(false), 12000);
-    return () => window.clearTimeout(timer);
-  }, [frameKey, lab.id]);
 
   async function fullscreen() {
     const target =
-      frameRef.current?.querySelector("iframe") ?? frameRef.current;
+      frameRef.current?.querySelector<HTMLIFrameElement>(
+        '[data-active="true"] iframe',
+      ) ?? frameRef.current;
     try {
       await target?.requestFullscreen();
     } catch {
@@ -69,14 +70,14 @@ function LabStage({
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-ink/10 px-3 py-2.5 sm:px-4">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink text-spark-yellow">
-          <LabGlyph icon={lab.icon} className="h-4 w-4" />
+          <LabGlyph icon={active.icon} className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-ink-muted/60">
-            Live lab · {lab.number}
+            Live lab · {active.number}
           </p>
           <p className="truncate font-display text-[13px] font-semibold leading-tight">
-            {lab.name}
+            {active.name}
           </p>
         </div>
         <button
@@ -103,20 +104,33 @@ function LabStage({
         ref={frameRef}
         className="relative h-[62vh] min-h-[420px] w-full bg-white sm:h-[66vh] sm:min-h-[520px] lg:h-[72vh] lg:min-h-[600px] xl:h-[78vh]"
       >
-        {loading && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white">
-            <Loader2 className="h-6 w-6 animate-spin text-spark-dark" />
-            <p className="px-4 text-center text-[11px] text-ink-muted">
-              Loading {lab.name}…
-            </p>
-          </div>
-        )}
-        <LabEmbed
-          key={frameKey}
-          url={labEmbedUrl(lab)}
-          name={lab.name}
-          onLoad={() => setLoading(false)}
-        />
+        {mounted.map((lab) => {
+          const isActive = lab.id === active.id;
+          const isLoaded = Boolean(loaded[lab.id]);
+          return (
+            <div
+              key={lab.id}
+              data-active={isActive ? "true" : undefined}
+              className={isActive ? "absolute inset-0" : "hidden"}
+              aria-hidden={!isActive}
+            >
+              {isActive && !isLoaded && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white">
+                  <Loader2 className="h-6 w-6 animate-spin text-spark-dark" />
+                  <p className="px-4 text-center text-[11px] text-ink-muted">
+                    Loading {lab.name}…
+                  </p>
+                </div>
+              )}
+              <LabEmbed
+                key={`${lab.id}:${tokens[lab.id] ?? 0}`}
+                url={labEmbedUrl(lab)}
+                name={lab.name}
+                onLoad={() => onLoaded(lab.id)}
+              />
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -178,7 +192,11 @@ export function PlaygroundWorkspace() {
   const { recordLabVisit, progress, favorites } = useApp();
   const initial = getLab(params.get("lab") ?? "") ?? labs[0];
   const [selectedId, setSelectedId] = useState(initial.id);
-  const [frameKey, setFrameKey] = useState(0);
+  // Keep every visited lab mounted so switching back is instant (no reload).
+  const [mountedIds, setMountedIds] = useState<string[]>(() => [initial.id]);
+  // Per-lab reload token: bumping it remounts only that lab's iframe.
+  const [tokens, setTokens] = useState<Record<string, number>>({});
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   const visited = useRef<Set<string>>(new Set());
 
   const selected = useMemo(
@@ -186,11 +204,23 @@ export function PlaygroundWorkspace() {
     [selectedId],
   );
 
+  const mounted = useMemo(
+    () =>
+      mountedIds
+        .map((id) => getLab(id))
+        .filter((lab): lab is Lab => Boolean(lab)),
+    [mountedIds],
+  );
+
   useEffect(() => {
     const fromQuery = getLab(params.get("lab") ?? "");
-    if (fromQuery && fromQuery.id !== selectedId) {
+    if (!fromQuery) return;
+    if (fromQuery.id !== selectedId) {
       setSelectedId(fromQuery.id);
     }
+    setMountedIds((prev) =>
+      prev.includes(fromQuery.id) ? prev : [...prev, fromQuery.id],
+    );
   }, [params, selectedId]);
 
   useEffect(() => {
@@ -199,23 +229,66 @@ export function PlaygroundWorkspace() {
     recordLabVisit(selected.id);
   }, [selected.id, recordLabVisit]);
 
+  // Warm up: prefetch proxied lab HTML and preconnect to lab origins so the
+  // first open of every lab is as fast as possible.
   useEffect(() => {
-    setFrameKey((value) => value + 1);
-  }, [selected.id]);
+    const origins = Array.from(
+      new Set(
+        labs
+          .filter((lab) => lab.url && !PROXIED_LABS.has(lab.id))
+          .map((lab) => {
+            try {
+              return new URL(lab.url).origin;
+            } catch {
+              return null;
+            }
+          })
+          .filter((origin): origin is string => Boolean(origin)),
+      ),
+    );
+    const links = origins.map((origin) => {
+      const link = document.createElement("link");
+      link.rel = "preconnect";
+      link.href = origin;
+      document.head.appendChild(link);
+      return link;
+    });
+
+    const timer = window.setTimeout(() => {
+      labs.forEach((lab) => {
+        if (PROXIED_LABS.has(lab.id) && lab.url) {
+          fetch(labEmbedUrl(lab), { cache: "force-cache" }).catch(() => {});
+        }
+      });
+    }, 1200);
+
+    return () => {
+      window.clearTimeout(timer);
+      links.forEach((link) => link.remove());
+    };
+  }, []);
 
   const selectLab = useCallback(
     (id: string) => {
       setSelectedId(id);
-      setFrameKey((value) => value + 1);
+      setMountedIds((prev) =>
+        prev.includes(id) ? prev : [...prev, id],
+      );
       router.replace(`/playground?lab=${id}`, { scroll: false });
     },
     [router],
   );
 
+  const markLoaded = useCallback((id: string) => {
+    setLoaded((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  }, []);
+
   const reload = useCallback(() => {
+    const id = selected.id;
     if (!selected.url) return;
-    setFrameKey((value) => value + 1);
-  }, [selected.url]);
+    setLoaded((prev) => ({ ...prev, [id]: false }));
+    setTokens((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
+  }, [selected.id, selected.url]);
 
   const launchInline = useCallback(() => {
     reload();
@@ -391,8 +464,11 @@ export function PlaygroundWorkspace() {
           </div>
 
           <LabStage
-            lab={selected}
-            frameKey={frameKey}
+            active={selected}
+            mounted={mounted}
+            tokens={tokens}
+            loaded={loaded}
+            onLoaded={markLoaded}
             onReload={reload}
           />
 

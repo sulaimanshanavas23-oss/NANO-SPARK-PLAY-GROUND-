@@ -20,6 +20,20 @@ const ALLOWED_HOSTS = new Set([
   "engx3d.com",
 ]);
 
+// Cache proxied HTML in-process so switching labs / revisiting is instant
+// instead of re-fetching the upstream site on every iframe load.
+const HTML_CACHE_TTL_MS = 5 * 60 * 1000;
+const htmlCache = new Map<string, { html: string; expires: number }>();
+
+const RESPONSE_HEADERS = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+  // Explicitly allow same-origin framing. CSP `frame-ancestors` takes
+  // precedence over any `X-Frame-Options: DENY` a host/CDN may inject,
+  // so the proxied lab can always render inside our own iframe.
+  "Content-Security-Policy": "frame-ancestors 'self'",
+};
+
 function stripBlockingMeta(html: string) {
   return html
     .replace(
@@ -48,6 +62,12 @@ export async function GET(request: Request) {
 
   if (targetUrl.protocol !== "https:" || !ALLOWED_HOSTS.has(targetUrl.hostname)) {
     return NextResponse.json({ error: "Host not allowed" }, { status: 403 });
+  }
+
+  const cacheKey = targetUrl.toString();
+  const cached = htmlCache.get(cacheKey);
+  if (cached && cached.expires > Date.now()) {
+    return new NextResponse(cached.html, { status: 200, headers: RESPONSE_HEADERS });
   }
 
   let upstream: Response;
@@ -93,15 +113,7 @@ export async function GET(request: Request) {
     html = `${baseTag}\n${html}`;
   }
 
-  return new NextResponse(html, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store",
-      // Explicitly allow same-origin framing. CSP `frame-ancestors` takes
-      // precedence over any `X-Frame-Options: DENY` a host/CDN may inject,
-      // so the proxied lab can always render inside our own iframe.
-      "Content-Security-Policy": "frame-ancestors 'self'",
-    },
-  });
+  htmlCache.set(cacheKey, { html, expires: Date.now() + HTML_CACHE_TTL_MS });
+
+  return new NextResponse(html, { status: 200, headers: RESPONSE_HEADERS });
 }

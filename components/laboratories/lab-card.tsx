@@ -34,7 +34,7 @@ export function LabCard({
       return;
     }
     setEntering(true);
-    window.setTimeout(() => router.push(detailHref), 720);
+    window.setTimeout(() => router.push(detailHref), 240);
   }
 
   return (

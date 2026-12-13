@@ -1107,6 +1107,8 @@ export function LabModel({
       return <VehicleModel explode={explode}>{children}</VehicleModel>;
     case "engx3d-lab":
       return <VehicleModel explode={explode}>{children}</VehicleModel>;
+    case "chip-depth-explorer":
+      return <VehicleModel explode={explode}>{children}</VehicleModel>;
     case "robotics-lab":
       return <RoboticsModel>{children}</RoboticsModel>;
     default:
