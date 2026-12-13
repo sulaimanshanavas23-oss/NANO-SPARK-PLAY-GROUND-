@@ -1,16 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
   Loader2,
   Maximize2,
-  Play,
   RefreshCw,
   Sparkles,
 } from "lucide-react";
@@ -18,41 +15,33 @@ import { labs, getLab, type Lab } from "@/src/lib/labs";
 import { LabGlyph } from "@/components/shared/icons";
 import { LabEmbed } from "@/src/components/labs/lab-embed";
 import { useApp } from "@/src/lib/store/app-provider";
-import { assets } from "@/src/lib/assets";
 import { cn } from "@/src/lib/utils";
-
-const FRAME_BLOCKED = new Set(["system-design-lab", "protocol-explorer"]);
-
-function isFrameBlocked(lab: Lab) {
-  return FRAME_BLOCKED.has(lab.id);
-}
 
 function LabStage({
   lab,
   frameKey,
   onReload,
-  onFullscreen,
-  onExternal,
 }: {
   lab: Lab;
   frameKey: number;
   onReload: () => void;
-  onFullscreen: () => void;
-  onExternal: () => void;
 }) {
   const [loading, setLoading] = useState(true);
   const frameRef = useRef<HTMLDivElement>(null);
-  const blocked = isFrameBlocked(lab);
 
   useEffect(() => {
     setLoading(true);
+    const timer = window.setTimeout(() => setLoading(false), 12000);
+    return () => window.clearTimeout(timer);
   }, [frameKey, lab.id]);
 
   async function fullscreen() {
+    const target =
+      frameRef.current?.querySelector("iframe") ?? frameRef.current;
     try {
-      await frameRef.current?.requestFullscreen();
+      await target?.requestFullscreen();
     } catch {
-      onFullscreen();
+      /* fullscreen may be blocked by the browser */
     }
   }
 
@@ -78,6 +67,7 @@ function LabStage({
           onClick={onReload}
           className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
           aria-label="Reload lab"
+          title="Reload lab"
         >
           <RefreshCw className="h-3.5 w-3.5" />
         </button>
@@ -86,69 +76,31 @@ function LabStage({
           onClick={fullscreen}
           className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
           aria-label="Fullscreen lab"
+          title="Fullscreen lab"
         >
           <Maximize2 className="h-3.5 w-3.5" />
         </button>
-        <button
-          type="button"
-          onClick={onExternal}
-          className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-3 py-2 text-[10px] font-semibold text-ink-muted transition-colors hover:border-spark-dark/40 hover:text-ink"
-        >
-          <ExternalLink className="h-3 w-3" /> New tab
-        </button>
       </div>
 
-      {blocked ? (
-        <div className="flex min-h-[420px] flex-col items-center justify-center gap-4 bg-warm/60 p-6 text-center sm:min-h-[520px]">
-          <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-ink text-spark-yellow shadow-card">
-            <LabGlyph icon={lab.icon} className="h-7 w-7" />
-          </span>
-          <div className="max-w-md">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-spark-dark">
-              Secure lab launch
-            </p>
-            <h3 className="mt-2 font-display text-2xl font-semibold">
-              {lab.name}
-            </h3>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-ink-muted">
-              This lab&apos;s host blocks embedding for security, so it opens in a
-              new tab without an error.
+      <div
+        ref={frameRef}
+        className="relative h-[62vh] min-h-[420px] w-full bg-white sm:h-[66vh] sm:min-h-[520px] lg:h-[72vh] lg:min-h-[600px] xl:h-[78vh]"
+      >
+        {loading && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white">
+            <Loader2 className="h-6 w-6 animate-spin text-spark-dark" />
+            <p className="px-4 text-center text-[11px] text-ink-muted">
+              Loading {lab.name}…
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onExternal}
-            className="inline-flex items-center gap-2 rounded-full bg-spark-yellow px-6 py-3 text-[12px] font-bold text-ink shadow-[0_14px_30px_-14px_rgba(247,181,0,0.9)] transition-transform hover:-translate-y-0.5"
-          >
-            <Play className="h-3.5 w-3.5 fill-current" /> Open {lab.shortName}
-            <ExternalLink className="h-3.5 w-3.5" />
-          </button>
-          <div className="relative mt-2 h-32 w-full max-w-md overflow-hidden rounded-2xl border border-ink/[0.08]">
-            <Image
-              src={assets.images.labsCampus}
-              alt={`${lab.name} campus station`}
-              fill
-              sizes="420px"
-              className="object-cover opacity-70"
-            />
-          </div>
-        </div>
-      ) : (
-        <div
-          ref={frameRef}
-          className="relative min-h-[480px] bg-white sm:min-h-[620px]"
-        >
-          {loading && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white">
-              <Loader2 className="h-6 w-6 animate-spin text-spark-dark" />
-              <p className="text-[11px] text-ink-muted">
-                Loading {lab.name}…
-              </p>
-            </div>
-          )}
-          <LabEmbed key={frameKey} url={lab.url} name={lab.name} />
-        </div>
-      )}
+        )}
+        <LabEmbed
+          key={frameKey}
+          url={lab.url}
+          name={lab.name}
+          onLoad={() => setLoading(false)}
+        />
+      </div>
     </div>
   );
 }
@@ -187,7 +139,7 @@ function LabBrief({ lab }: { lab: Lab }) {
             Mode
           </p>
           <p className="mt-1 text-[12px] font-semibold text-ink">
-            {isFrameBlocked(lab) ? "Secure new tab" : "In-site iframe"}
+            In-site iframe
           </p>
         </div>
         <div className="rounded-2xl border border-ink/[0.07] bg-warm/60 p-3">
@@ -248,26 +200,18 @@ export function PlaygroundWorkspace() {
     setFrameKey((value) => value + 1);
   }, [selected.url]);
 
-  const openExternal = useCallback(() => {
-    if (!selected.url) return;
-    window.open(selected.url, "_blank", "noopener,noreferrer");
-  }, [selected.url]);
-
   const launchInline = useCallback(() => {
-    if (isFrameBlocked(selected)) {
-      openExternal();
-      return;
-    }
+    reload();
     document
       .getElementById("live-lab")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [selected, openExternal]);
+  }, [reload]);
 
   const completed = Object.keys(progress).length;
 
   return (
     <div className="container-wide">
-      <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-3xl border border-ink/[0.08] bg-white p-3 shadow-[0_20px_60px_-45px_rgba(17,17,17,0.4)]">
             <div className="flex items-center justify-between px-2 pb-2 pt-1">
@@ -278,7 +222,7 @@ export function PlaygroundWorkspace() {
                 {labs.length} live
               </span>
             </div>
-            <nav className="grid grid-cols-1 gap-1">
+            <nav className="grid max-h-[46vh] grid-cols-1 gap-1 overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible">
               {labs.map((lab) => {
                 const active = lab.id === selected.id;
                 return (
@@ -347,7 +291,7 @@ export function PlaygroundWorkspace() {
                           onClick={launchInline}
                           className="mt-2.5 w-full rounded-lg bg-spark-yellow px-2 py-1.5 text-[9.5px] font-semibold text-ink transition-colors hover:bg-spark-gold"
                         >
-                          {isFrameBlocked(lab) ? "Open in new tab" : "Launch lab"}
+                          Launch lab
                         </button>
                       </div>
                     )}
@@ -433,8 +377,6 @@ export function PlaygroundWorkspace() {
             lab={selected}
             frameKey={frameKey}
             onReload={reload}
-            onFullscreen={launchInline}
-            onExternal={openExternal}
           />
 
           <LabBrief lab={selected} />
