@@ -8,13 +8,18 @@ import {
   verifySessionToken,
   type AdminSessionPayload,
 } from "@/src/lib/auth/session";
+import { verifyMockSession } from "@/src/lib/auth/mock-session";
 
 export async function getAdminSession(): Promise<AdminSessionPayload | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
+
+  const mockSession = await verifyMockSession(token);
+  if (mockSession) return mockSession;
+
   const config = getAdminConfig();
   if (!config.configured) return null;
 
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return null;
 
   const session = await verifySessionToken(token, config.secret);

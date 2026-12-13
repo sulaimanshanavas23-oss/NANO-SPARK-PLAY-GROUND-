@@ -623,7 +623,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Feedback page — marquee + animated circuit traces                  */
+/* Feedback page ï¿½ marquee + animated circuit traces                  */
 /* ------------------------------------------------------------------ */
 @keyframes ns-marquee {
   from {
@@ -868,4 +868,40 @@ body {
     8px 8px 18px rgba(156, 128, 74, 0.24),
     -8px -8px 18px rgba(255, 255, 255, 0.98),
     inset 1px 1px 3px rgba(255, 255, 255, 0.95);
+}
+
+/* Dark claymorphism â€” laboratory universe side of the admin login */
+.admin-clay-dark-bg {
+  background:
+    radial-gradient(760px 500px at 16% 0%, rgba(255, 193, 7, 0.11), transparent 62%),
+    radial-gradient(680px 460px at 92% 100%, rgba(255, 193, 7, 0.07), transparent 60%),
+    linear-gradient(150deg, #191a1e 0%, #09090b 100%);
+}
+
+.admin-clay-dark-panel {
+  background: linear-gradient(155deg, #17171c 0%, #0b0b0e 58%, #08080a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    22px 22px 58px rgba(0, 0, 0, 0.75),
+    -18px -18px 50px rgba(255, 255, 255, 0.035),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.07),
+    inset -8px -8px 24px rgba(0, 0, 0, 0.68);
+}
+
+.admin-clay-dark-chip {
+  background: linear-gradient(150deg, #1e1e24 0%, #101014 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    12px 12px 30px rgba(0, 0, 0, 0.6),
+    -9px -9px 24px rgba(255, 255, 255, 0.035),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.09),
+    inset -3px -3px 9px rgba(0, 0, 0, 0.55);
+}
+
+.admin-clay-dark-inset {
+  background: linear-gradient(150deg, #0b0b0e 0%, #141419 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.72),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.035);
 }

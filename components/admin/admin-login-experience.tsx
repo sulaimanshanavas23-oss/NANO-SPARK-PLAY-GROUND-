@@ -41,8 +41,10 @@ export function AdminLoginExperience({
   return (
     <section className="relative min-h-screen bg-[#050506] lg:h-screen lg:overflow-hidden">
       <div className="grid min-h-screen lg:h-full lg:grid-cols-[58fr_42fr] xl:grid-cols-[59fr_41fr]">
-        <div className="relative h-[420px] sm:h-[500px] lg:h-full">
-          <LabUniverseStage />
+        <div className="admin-clay-dark-bg relative h-[420px] p-3 sm:h-[500px] sm:p-4 lg:h-full lg:p-5">
+          <div className="admin-clay-dark-panel relative h-full w-full overflow-hidden rounded-[26px] sm:rounded-[32px]">
+            <LabUniverseStage />
+          </div>
         </div>
         <div className="relative min-h-0 bg-white lg:h-full lg:overflow-y-auto">
           <AdminLoginForm mockMode={mockMode} />

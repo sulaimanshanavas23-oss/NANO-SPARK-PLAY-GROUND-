@@ -115,8 +115,10 @@ function getFitDistance(size: { width: number; height: number }) {
   const verticalFov = THREE.MathUtils.degToRad(CAMERA_FOV);
   const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * aspect);
   const limitingFov = Math.min(verticalFov, horizontalFov);
-  const radius = LABEL_RADIUS + 1.05;
-  return (radius * 1.3) / Math.sin(limitingFov / 2);
+  // Far-side labels sit high in frame (Lab 01 is at the back of the ring), so
+  // pad the fitted radius to keep every label inside the viewport.
+  const radius = LABEL_RADIUS + 2.6;
+  return (radius * 1.75) / Math.sin(limitingFov / 2);
 }
 
 type ControlsLike = {
@@ -1132,8 +1134,8 @@ export function LabUniverseStage({ className }: { className?: string }) {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-3 sm:p-4 lg:p-5">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/12 bg-black/60 px-3 py-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:gap-3.5 sm:px-4 sm:py-3">
-          <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-spark-yellow/25 bg-white/10 sm:h-12 sm:w-12">
+        <div className="admin-clay-dark-chip pointer-events-auto flex items-center gap-3 rounded-2xl px-3 py-2.5 backdrop-blur-xl sm:gap-3.5 sm:px-4 sm:py-3">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_1px_1px_2px_rgba(255,255,255,0.9)] ring-1 ring-white/70 sm:h-12 sm:w-12">
             <Image
               src={assets.branding.favicon}
               alt="Nano Spark"
@@ -1152,7 +1154,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
           </span>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/10 bg-black/55 px-2.5 py-1.5 shadow-lg backdrop-blur-xl sm:gap-2 sm:px-3">
+        <div className="admin-clay-dark-chip pointer-events-auto flex items-center gap-1.5 rounded-full px-2.5 py-1.5 backdrop-blur-xl sm:gap-2 sm:px-3">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -1196,7 +1198,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: -12, y: 8 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-3 top-[92px] z-30 w-[min(272px,calc(100%-1.5rem))] rounded-2xl border border-spark-yellow/25 bg-[#0a0a0c]/92 p-3.5 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:left-4 sm:top-[104px] sm:p-4"
+            className="admin-clay-dark-chip absolute left-3 top-[92px] z-30 w-[min(272px,calc(100%-1.5rem))] rounded-2xl p-3.5 backdrop-blur-xl sm:left-4 sm:top-[104px] sm:p-4"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-start gap-2.5">
@@ -1249,7 +1251,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
       </AnimatePresence>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center p-3 sm:p-4">
-        <div className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl border border-white/10 bg-black/70 p-1.5 shadow-[0_20px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+        <div className="admin-clay-dark-chip pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl p-1.5 backdrop-blur-xl">
           <button
             type="button"
             onClick={reset}
@@ -1315,7 +1317,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
 
       </div>
 
-      <div className="pointer-events-none absolute bottom-[74px] right-3 z-30 hidden items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-3 py-1.5 text-[9px] text-white/45 backdrop-blur-md sm:flex">
+      <div className="admin-clay-dark-chip pointer-events-none absolute bottom-[74px] right-3 z-30 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[9px] text-white/45 backdrop-blur-md sm:flex">
         <MousePointerClick className="h-3 w-3" />
         Drag to rotate · Scroll to zoom · Click a lab
       </div>

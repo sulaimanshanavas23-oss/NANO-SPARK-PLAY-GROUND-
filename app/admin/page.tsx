@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminLoginExperience } from "@/components/admin/admin-login-experience";
+import { isMockLoginEnabled } from "@/src/lib/auth/mock-session";
 
 export const metadata: Metadata = {
   title: "Admin Login",
@@ -9,8 +10,6 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <AdminLoginExperience
-      mockMode={process.env.ADMIN_MOCK_LOGIN === "true"}
-    />
+    <AdminLoginExperience mockMode={isMockLoginEnabled()} />
   );
 }

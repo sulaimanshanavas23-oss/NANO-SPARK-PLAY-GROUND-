@@ -7,11 +7,26 @@ import {
   passwordVersion,
   verifySessionToken,
 } from "@/src/lib/auth/session";
+import { verifyMockSession } from "@/src/lib/auth/mock-session";
 
 export const runtime = "nodejs";
 
 export async function GET() {
   const config = getAdminConfig();
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
+
+  const mockSession = await verifyMockSession(token);
+  if (mockSession) {
+    return NextResponse.json({
+      authenticated: true,
+      configured: true,
+      email: mockSession.sub,
+      expiresAt: mockSession.exp,
+      mock: true,
+    });
+  }
+
   if (!config.configured) {
     return NextResponse.json(
       { authenticated: false, configured: false },
@@ -19,8 +34,6 @@ export async function GET() {
     );
   }
 
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE)?.value;
   const session = token
     ? await verifySessionToken(token, config.secret)
     : null;

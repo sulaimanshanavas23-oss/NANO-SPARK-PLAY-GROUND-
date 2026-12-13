@@ -13,6 +13,12 @@ import {
   createSessionToken,
   passwordVersion,
 } from "@/src/lib/auth/session";
+import {
+  MOCK_ADMIN_EMAIL,
+  MOCK_PASSWORD_VERSION,
+  MOCK_SESSION_SECRET,
+  isMockLoginEnabled,
+} from "@/src/lib/auth/mock-session";
 
 export const runtime = "nodejs";
 
@@ -20,16 +26,6 @@ const GENERIC_ERROR = "Invalid email or password.";
 
 export async function POST(request: Request) {
   const config = getAdminConfig();
-
-  if (!config.configured) {
-    return NextResponse.json(
-      {
-        error:
-          "Admin authentication is not configured on this server. Add the admin environment variables and try again.",
-      },
-      { status: 503 },
-    );
-  }
 
   let body: unknown;
   try {
@@ -49,8 +45,17 @@ export async function POST(request: Request) {
     mock?: unknown;
   };
 
-  const mockEnabled = process.env.ADMIN_MOCK_LOGIN === "true";
-  const mockSignIn = mockEnabled && mock === true;
+  const mockSignIn = isMockLoginEnabled() && mock === true;
+
+  if (!config.configured && !mockSignIn) {
+    return NextResponse.json(
+      {
+        error:
+          "Admin authentication is not configured on this server. Add the admin environment variables and try again.",
+      },
+      { status: 503 },
+    );
+  }
 
   if (!mockSignIn) {
     if (
@@ -91,31 +96,47 @@ export async function POST(request: Request) {
 
   clearFailures(ip);
 
-  const activeHash = await getActivePasswordHash();
-  if (!activeHash) {
-    return NextResponse.json(
-      { error: "Admin authentication is not configured on this server." },
-      { status: 503 },
-    );
+  let secret: string;
+  let subject: string;
+  let version: string;
+
+  if (mockSignIn) {
+    secret = MOCK_SESSION_SECRET;
+    subject = MOCK_ADMIN_EMAIL;
+    version = MOCK_PASSWORD_VERSION;
+  } else {
+    const activeHash = await getActivePasswordHash();
+    if (!activeHash) {
+      return NextResponse.json(
+        { error: "Admin authentication is not configured on this server." },
+        { status: 503 },
+      );
+    }
+    secret = config.secret;
+    subject = config.email;
+    version = await passwordVersion(activeHash, secret);
   }
 
-  const version = await passwordVersion(activeHash, config.secret);
   const maxAge =
     remember === true ? REMEMBER_DURATION_SECONDS : SESSION_DURATION_SECONDS;
   const issuedAt = Math.floor(Date.now() / 1000);
 
   const token = await createSessionToken(
     {
-      sub: config.email,
+      sub: subject,
       role: "admin",
       iat: issuedAt,
       exp: issuedAt + maxAge,
       pv: version,
     },
-    config.secret,
+    secret,
   );
 
-  const response = NextResponse.json({ ok: true, expiresIn: maxAge });
+  const response = NextResponse.json({
+    ok: true,
+    mock: mockSignIn,
+    expiresIn: maxAge,
+  });
   response.cookies.set({
     name: SESSION_COOKIE,
     value: token,
