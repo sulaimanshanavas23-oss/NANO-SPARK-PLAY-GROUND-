@@ -23,6 +23,7 @@ const PROXIED_LABS = new Set([
   "system-design-lab",
   "protocol-explorer",
   "test-3d-lab",
+  "engx3d-lab",
 ]);
 
 function labEmbedUrl(lab: Lab) {

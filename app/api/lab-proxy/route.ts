@@ -17,6 +17,7 @@ const ALLOWED_HOSTS = new Set([
   "designed-to-scale.vercel.app",
   "protocol-explorer-alpha.vercel.app",
   "testit3d.com",
+  "engx3d.com",
 ]);
 
 function stripBlockingMeta(html: string) {

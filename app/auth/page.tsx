@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const benefits = [
   "Save favourite labs and tools in one place",
   "Keep a record of every lab you explore",
-  "Track progress across the Fourteen live labs",
+  "Track progress across the Fifteen live labs",
   "Return to recent activity from any device",
 ];
 

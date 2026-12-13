@@ -142,7 +142,7 @@ export default function HomePage() {
                 {
                   icon: Boxes,
                   title: "Assembled",
-                  body: "Fourteen labs connected by illuminated golden pathways.",
+                  body: "Fifteen labs connected by illuminated golden pathways.",
                   active: true,
                 },
                 {
@@ -190,7 +190,7 @@ export default function HomePage() {
             eyebrow="Laboratory index"
             title={
               <>
-                Fourteen labs.{" "}
+                Fifteen labs.{" "}
                 <span className="text-spark-dark">Every one live.</span>
               </>
             }
@@ -326,7 +326,7 @@ export default function HomePage() {
                 Ready to build something that matters?
               </h2>
               <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-ink/70">
-                Fourteen labs, sixteen tools and one campus. Pick a station and
+                Fifteen labs, sixteen tools and one campus. Pick a station and
                 start experimenting — or sign in to save your progress.
               </p>
             </div>

@@ -5,7 +5,7 @@ import { isMockLoginEnabled } from "@/src/lib/auth/mock-session";
 export const metadata: Metadata = {
   title: "Admin Login",
   description:
-    "Sign in to the Nano Spark admin console to manage the fourteen interactive laboratories, live quizzes and the learning campus.",
+    "Sign in to the Nano Spark admin console to manage the Fifteen interactive laboratories, live quizzes and the learning campus.",
 };
 
 export default function AdminPage() {

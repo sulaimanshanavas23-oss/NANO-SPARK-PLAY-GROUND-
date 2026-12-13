@@ -314,7 +314,7 @@ export default function LearnPage() {
                 </h2>
                 <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink/65">
                   The fastest way to understand technology is to use it. All
-                  Fourteen labs are live, and your progress is saved as you explore.
+                  Fifteen labs are live, and your progress is saved as you explore.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">

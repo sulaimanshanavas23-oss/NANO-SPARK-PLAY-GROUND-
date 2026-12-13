@@ -542,6 +542,12 @@ labModelConfigs["test-3d-lab"] = {
   accent: "#0EA5E9",
 };
 
+labModelConfigs["engx3d-lab"] = {
+  ...labModelConfigs["3d-explore"],
+  id: "engx3d-lab",
+  accent: "#14B8A6",
+};
+
 export function getLabModelConfig(id: string): LabModelConfig {
   return labModelConfigs[id] ?? labModelConfigs["arduino-lab"];
 }

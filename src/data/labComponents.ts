@@ -1164,6 +1164,13 @@ labComponents["test-3d-lab"] = {
   labNumber: "14",
 };
 
+labComponents["engx3d-lab"] = {
+  ...labComponents["3d-explore"],
+  id: "engx3d-lab",
+  title: "Engine-X",
+  labNumber: "15",
+};
+
 export function getLabComponents(id: string): LabComponentConfig {
   return labComponents[id] ?? labComponents["arduino-lab"];
 }

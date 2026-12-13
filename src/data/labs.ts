@@ -265,6 +265,27 @@ export const labsData: LabDefinition[] = [
       "Open TestIt3D right inside the playground. Interactive 3D models show how engines and everyday machines work from the inside, with controls to rotate, slow down and step through each mechanism.",
     skills: ["3D inspection", "Mechanisms", "Engines", "Interactive models"],
   },
+  {
+    id: "engx3d-lab",
+    order: 15,
+    name: "Engine-X Lab",
+    icon: "boxes",
+    color: "#14B8A6",
+    description:
+      "Explore Engine-X, a free interactive 3D atlas of real machines — rotate, explode, section and run them in true motion.",
+    type: "embed",
+    url: "https://engx3d.com/",
+    has3D: true,
+    tagline: "Interactive 3D machine atlas",
+    longDescription:
+      "Open Engine-X right inside the playground. Rotate machines, explode them into parts, cut them in section, switch on X-ray mode and watch real kinematic motion for turbochargers, gearboxes, engines, pumps and valves — no install needed.",
+    skills: [
+      "3D inspection",
+      "Machine anatomy",
+      "Kinematics",
+      "Engineering systems",
+    ],
+  },
 ];
 
 export const getLabDefinition = (id: string) =>
