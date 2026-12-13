@@ -14,8 +14,10 @@ import { Marquee } from "@/components/shared/marquee";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 import { LearningPathway } from "@/components/learning-journey/learning-pathway";
+import { LabCard } from "@/components/laboratories/lab-card";
 import { buttonClass } from "@/components/shared/button";
 import { assets } from "@/src/lib/assets";
+import { labs } from "@/src/lib/labs";
 import { stats } from "@/src/lib/site";
 import { cn } from "@/src/lib/utils";
 
@@ -178,6 +180,64 @@ export default function HomePage() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="labs" className="section-pad scroll-mt-24">
+        <div className="container-wide">
+          <SectionHeading
+            eyebrow="Laboratory index"
+            title={
+              <>
+                Thirteen labs.{" "}
+                <span className="text-spark-dark">Every one live.</span>
+              </>
+            }
+            description="Each card opens the lab inside the Playground workspace, where you can inspect its 3D model and run the application right here on the site."
+            action={
+              <Link href="/playground" className={buttonClass("outline")}>
+                Open the workspace <ArrowRight className="h-4 w-4" />
+              </Link>
+            }
+          />
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+            {labs.map((lab, index) => (
+              <Reveal key={lab.id} delay={(index % 3) * 0.05}>
+                <LabCard lab={lab} />
+              </Reveal>
+            ))}
+            <Reveal delay={0.1}>
+              <div className="flex h-full flex-col justify-between rounded-3xl border border-ink/10 bg-white p-6">
+                <div>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-spark-yellow text-ink">
+                    <Lightbulb className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl font-semibold">
+                    Every lab includes
+                  </h3>
+                  <ul className="mt-4 space-y-2.5 text-[12.5px] text-ink-muted">
+                    {[
+                      "A dedicated 3D campus station",
+                      "Skills and concepts covered",
+                      "Embedded or external launch",
+                      "Favorites and recent activity",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-spark-dark" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Link
+                  href="/dashboard"
+                  className="mt-6 inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink hover:text-spark-dark"
+                >
+                  See your progress <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

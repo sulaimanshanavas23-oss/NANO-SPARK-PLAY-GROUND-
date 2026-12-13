@@ -7,20 +7,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Boxes,
-  ChevronLeft,
   ExternalLink,
   Loader2,
   Maximize2,
   Play,
   RefreshCw,
   Sparkles,
-  X,
 } from "lucide-react";
 import { labs, getLab, type Lab } from "@/src/lib/labs";
 import { LabGlyph } from "@/components/shared/icons";
-import { Lab3DPreview } from "@/components/laboratories/lab-3d-preview";
-import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
 import { LabEmbed } from "@/src/components/labs/lab-embed";
 import { useApp } from "@/src/lib/store/app-provider";
 import { assets } from "@/src/lib/assets";
@@ -30,87 +25,6 @@ const FRAME_BLOCKED = new Set(["system-design-lab", "protocol-explorer"]);
 
 function isFrameBlocked(lab: Lab) {
   return FRAME_BLOCKED.has(lab.id);
-}
-
-function LabShowcase({
-  lab,
-  onOpen3D,
-  onEnter,
-}: {
-  lab: Lab;
-  onOpen3D: () => void;
-  onEnter: () => void;
-}) {
-  return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
-      <div className="lg:sticky lg:top-24">
-        <div className="mx-auto aspect-[4/3] w-full max-w-[520px]">
-          <Lab3DPreview
-            lab={lab}
-            onExpand={onOpen3D}
-            className="h-full w-full"
-          />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onOpen3D}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-spark-dark"
-          >
-            <Boxes className="h-3.5 w-3.5" /> Full 3D explorer
-          </button>
-          <button
-            type="button"
-            onClick={onEnter}
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-4 py-2.5 text-[11px] font-semibold text-ink-muted transition-colors hover:border-spark-dark/40 hover:text-ink"
-          >
-            <Play className="h-3 w-3 fill-current" /> Launch lab
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-spark-yellow">
-          <LabGlyph icon={lab.icon} className="h-5 w-5" />
-        </span>
-        <h3 className="mt-4 font-display text-xl font-semibold">{lab.name}</h3>
-        <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-spark-dark">
-          {lab.tagline}
-        </p>
-        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">
-          {lab.longDescription}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {lab.skills.slice(0, 5).map((skill) => (
-            <span
-              key={skill}
-              className="rounded-full border border-ink/[0.08] bg-warm px-2.5 py-1 text-[10px] text-ink-muted"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <div className="rounded-2xl border border-ink/[0.07] bg-warm/60 p-3">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted/60">
-              Mode
-            </p>
-            <p className="mt-1 text-[12px] font-semibold text-ink">
-              {isFrameBlocked(lab) ? "Secure new tab" : "In-site iframe"}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-ink/[0.07] bg-warm/60 p-3">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted/60">
-              Skills
-            </p>
-            <p className="mt-1 text-[12px] font-semibold text-ink">
-              {lab.skills.length} mapped
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 function LabStage({
@@ -143,7 +57,10 @@ function LabStage({
   }
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-ink/[0.08] bg-white shadow-[0_20px_60px_-45px_rgba(17,17,17,0.35)]">
+    <div
+      id="live-lab"
+      className="scroll-mt-24 overflow-hidden rounded-3xl border border-ink/[0.08] bg-white shadow-[0_20px_60px_-45px_rgba(17,17,17,0.35)]"
+    >
       <div className="flex flex-wrap items-center gap-2 border-b border-ink/10 px-3 py-2.5 sm:px-4">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink text-spark-yellow">
           <LabGlyph icon={lab.icon} className="h-4 w-4" />
@@ -195,8 +112,7 @@ function LabStage({
             </h3>
             <p className="mt-2 text-[12.5px] leading-relaxed text-ink-muted">
               This lab&apos;s host blocks embedding for security, so it opens in a
-              new tab without an error. The full 3D preview above stays
-              interactive inside the playground.
+              new tab without an error.
             </p>
           </div>
           <button
@@ -237,6 +153,56 @@ function LabStage({
   );
 }
 
+function LabBrief({ lab }: { lab: Lab }) {
+  return (
+    <div className="rounded-3xl border border-ink/[0.08] bg-white p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-spark-dark">
+            About this lab
+          </p>
+          <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+            {lab.longDescription}
+          </p>
+        </div>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-spark-yellow">
+          <LabGlyph icon={lab.icon} className="h-5 w-5" />
+        </span>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {lab.skills.slice(0, 5).map((skill) => (
+          <span
+            key={skill}
+            className="rounded-full border border-ink/[0.08] bg-warm px-2.5 py-1 text-[10px] text-ink-muted"
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="rounded-2xl border border-ink/[0.07] bg-warm/60 p-3">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted/60">
+            Mode
+          </p>
+          <p className="mt-1 text-[12px] font-semibold text-ink">
+            {isFrameBlocked(lab) ? "Secure new tab" : "In-site iframe"}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-ink/[0.07] bg-warm/60 p-3">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted/60">
+            Skills
+          </p>
+          <p className="mt-1 text-[12px] font-semibold text-ink">
+            {lab.skills.length} mapped
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PlaygroundWorkspace() {
   const params = useSearchParams();
   const router = useRouter();
@@ -244,9 +210,6 @@ export function PlaygroundWorkspace() {
   const initial = getLab(params.get("lab") ?? "") ?? labs[0];
   const [selectedId, setSelectedId] = useState(initial.id);
   const [frameKey, setFrameKey] = useState(0);
-  const [viewerOpen, setViewerOpen] = useState(false);
-  const [entered, setEntered] = useState(false);
-  const frameRef = useRef<HTMLDivElement>(null);
   const visited = useRef<Set<string>>(new Set());
 
   const selected = useMemo(
@@ -258,9 +221,6 @@ export function PlaygroundWorkspace() {
     const fromQuery = getLab(params.get("lab") ?? "");
     if (fromQuery && fromQuery.id !== selectedId) {
       setSelectedId(fromQuery.id);
-    }
-    if (params.get("embed") === "1") {
-      setEntered(true);
     }
   }, [params, selectedId]);
 
@@ -274,19 +234,9 @@ export function PlaygroundWorkspace() {
     setFrameKey((value) => value + 1);
   }, [selected.id]);
 
-  useEffect(() => {
-    if (!entered) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [entered]);
-
   const selectLab = useCallback(
     (id: string) => {
       setSelectedId(id);
-      setViewerOpen(false);
       setFrameKey((value) => value + 1);
       router.replace(`/playground?lab=${id}`, { scroll: false });
     },
@@ -303,21 +253,15 @@ export function PlaygroundWorkspace() {
     window.open(selected.url, "_blank", "noopener,noreferrer");
   }, [selected.url]);
 
-  const launchLab = useCallback(() => {
+  const launchInline = useCallback(() => {
     if (isFrameBlocked(selected)) {
       openExternal();
       return;
     }
-    setEntered(true);
+    document
+      .getElementById("live-lab")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [selected, openExternal]);
-
-  async function fullscreen() {
-    try {
-      await frameRef.current?.requestFullscreen();
-    } catch {
-      /* progressive enhancement */
-    }
-  }
 
   const completed = Object.keys(progress).length;
 
@@ -398,22 +342,13 @@ export function PlaygroundWorkspace() {
                             </span>
                           ))}
                         </div>
-                        <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setViewerOpen(true)}
-                            className="rounded-lg bg-ink px-2 py-1.5 text-[9.5px] font-semibold text-white transition-colors hover:bg-spark-dark"
-                          >
-                            3D view
-                          </button>
-                          <button
-                            type="button"
-                            onClick={launchLab}
-                            className="rounded-lg bg-spark-yellow px-2 py-1.5 text-[9.5px] font-semibold text-ink transition-colors hover:bg-spark-gold"
-                          >
-                            {isFrameBlocked(lab) ? "New tab" : "Launch"}
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={launchInline}
+                          className="mt-2.5 w-full rounded-lg bg-spark-yellow px-2 py-1.5 text-[9.5px] font-semibold text-ink transition-colors hover:bg-spark-gold"
+                        >
+                          {isFrameBlocked(lab) ? "Open in new tab" : "Launch lab"}
+                        </button>
                       </div>
                     )}
                   </div>
@@ -492,69 +427,17 @@ export function PlaygroundWorkspace() {
                 </span>
               </div>
             </div>
-
-            <div className="mt-5">
-              <LabShowcase
-                lab={selected}
-                onOpen3D={() => setViewerOpen(true)}
-                onEnter={launchLab}
-              />
-            </div>
           </div>
 
           <LabStage
             lab={selected}
             frameKey={frameKey}
             onReload={reload}
-            onFullscreen={() => setEntered(true)}
+            onFullscreen={launchInline}
             onExternal={openExternal}
           />
 
-          <section className="rounded-3xl border border-ink/[0.08] bg-white p-4 sm:p-5">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-spark-dark">
-                  Laboratory index
-                </p>
-                <h3 className="mt-1 font-display text-xl font-semibold">
-                  All {labs.length} labs in this workspace
-                </h3>
-              </div>
-              <Link
-                href="/explore"
-                className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-ink transition-colors hover:text-spark-dark"
-              >
-                Campus view <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-            <div className="mt-4 grid grid-cols-1 gap-2 xs:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
-              {labs.map((lab) => (
-                <button
-                  key={lab.id}
-                  onClick={() => selectLab(lab.id)}
-                  className={cn(
-                    "group flex items-center gap-2.5 rounded-2xl border p-2.5 text-left transition-colors",
-                    lab.id === selected.id
-                      ? "border-spark-dark/40 bg-spark-yellow/10"
-                      : "border-ink/[0.07] bg-white hover:border-spark-dark/40 hover:bg-warm/60",
-                  )}
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink text-spark-yellow">
-                    <LabGlyph icon={lab.icon} className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[8px] font-semibold uppercase tracking-[0.14em] text-ink-muted/50">
-                      Lab {lab.number}
-                    </span>
-                    <span className="block truncate text-[11px] font-semibold">
-                      {lab.name}
-                    </span>
-                  </span>
-                  <Play className="ml-auto h-3 w-3 shrink-0 fill-current text-ink-muted/30 group-hover:text-spark-dark" />
-                </button>
-              ))}
-            </div>
-          </section>
+          <LabBrief lab={selected} />
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-ink/[0.07] bg-white p-4">
@@ -589,94 +472,6 @@ export function PlaygroundWorkspace() {
           </div>
         </div>
       </div>
-
-      <LabModelViewer
-        lab={selected}
-        open={viewerOpen}
-        onClose={() => setViewerOpen(false)}
-      />
-
-      {entered && selected.url && !isFrameBlocked(selected) && (
-        <div className="fixed inset-0 z-[150] flex flex-col bg-white">
-          <div className="flex items-center gap-2 border-b border-ink/10 bg-white px-2 py-2 sm:px-4">
-            <button
-              type="button"
-              onClick={() => setEntered(false)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-              aria-label="Back to playground"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink text-spark-yellow">
-              <LabGlyph icon={selected.icon} className="h-4 w-4" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-ink-muted/60">
-                Lab {selected.number}
-              </p>
-              <p className="truncate font-display text-[13px] font-semibold leading-tight">
-                {selected.name}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={reload}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-              aria-label="Reload lab"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={fullscreen}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-              aria-label="Fullscreen lab"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={openExternal}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-              aria-label="Open lab in new tab"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setEntered(false)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:bg-warm hover:text-ink"
-              aria-label="Close lab"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          <div className="flex gap-1 overflow-x-auto border-b border-ink/10 bg-white px-2 py-1.5 sm:px-3">
-            {labs.map((lab) => (
-              <button
-                key={lab.id}
-                type="button"
-                onClick={() => selectLab(lab.id)}
-                className={cn(
-                  "flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold transition-colors",
-                  lab.id === selected.id
-                    ? "border-ink bg-ink text-white"
-                    : "border-ink/10 text-ink-muted hover:border-spark-dark/40 hover:text-ink",
-                )}
-                aria-current={lab.id === selected.id ? "page" : undefined}
-              >
-                <span className="opacity-50">{lab.number}</span>
-                {lab.shortName}
-              </button>
-            ))}
-          </div>
-
-          <div ref={frameRef} className="relative min-h-0 flex-1 bg-white">
-            <LabEmbed key={frameKey} url={selected.url} name={selected.name} />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

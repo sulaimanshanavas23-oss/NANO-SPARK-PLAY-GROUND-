@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/shared/footer";
-import { BackToTop } from "@/components/shared/back-to-top";
+import { FloatingContact } from "@/components/shared/floating-contact";
 import { GlobalTextReveal } from "@/components/shared/global-text-reveal";
 
 export function SiteChrome({ children }: { children: ReactNode }) {
@@ -24,7 +24,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <Navbar />
       <main id="main">{children}</main>
       <Footer />
-      <BackToTop />
+      <FloatingContact />
       <GlobalTextReveal />
     </>
   );
