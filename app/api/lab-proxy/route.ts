@@ -97,6 +97,10 @@ export async function GET(request: Request) {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
+      // Explicitly allow same-origin framing. CSP `frame-ancestors` takes
+      // precedence over any `X-Frame-Options: DENY` a host/CDN may inject,
+      // so the proxied lab can always render inside our own iframe.
+      "Content-Security-Policy": "frame-ancestors 'self'",
     },
   });
 }
