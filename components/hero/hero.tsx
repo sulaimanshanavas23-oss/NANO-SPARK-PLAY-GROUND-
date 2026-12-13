@@ -101,7 +101,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.84 }}
             className="mx-auto mt-4 max-w-2xl text-pretty text-[clamp(0.875rem,0.25vw+0.8rem,1.05rem)] leading-relaxed text-ink-muted"
           >
-            One platform. Fifteen interactive labs. Endless learning. Explore
+            One platform. Sixteen interactive labs. Endless learning. Explore
             electronics, microcontrollers, networking, robotics, AI and
             real-world technology experiments.
           </motion.p>

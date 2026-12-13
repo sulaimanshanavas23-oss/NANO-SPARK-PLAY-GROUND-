@@ -238,7 +238,7 @@ export function DashboardView() {
                 Learning progress
               </p>
               <h2 className="mt-1 font-display text-xl font-semibold">
-                The Fifteen labs
+                The Sixteen labs
               </h2>
             </div>
             <Link

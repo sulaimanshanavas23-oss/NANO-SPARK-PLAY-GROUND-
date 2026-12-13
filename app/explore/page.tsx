@@ -24,7 +24,7 @@ import { labs } from "@/src/lib/labs";
 export const metadata: Metadata = {
   title: "Explore the Labs",
   description:
-    "Explore the Fifteen interactive Nano Playground labs: electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, micro:bit, algorithms, system design, protocols.",
+    "Explore the Sixteen interactive Nano Playground labs: electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, micro:bit, algorithms, system design, protocols.",
 };
 
 export default function ExplorePage() {
@@ -34,13 +34,13 @@ export default function ExplorePage() {
         eyebrow="Explore labs - interactive campus"
         title={
           <>
-            One campus. Fifteen ways to{" "}
+            One campus. Sixteen ways to{" "}
             <span className="text-spark-dark">start building.</span>
           </>
         }
         description="Every Nano Spark laboratory is a real working application with a dedicated station on the 3D campus. Inspect the stations, open the exploded view and step into any lab."
         image={assets.images.labsCampus}
-        imageAlt="The Nano Spark Interactive Learning Labs campus with Fifteen illuminated laboratory platforms"
+        imageAlt="The Nano Spark Interactive Learning Labs campus with Sixteen illuminated laboratory platforms"
         actions={
           <>
             <Link href="#campus" className={buttonClass("primary")}>
@@ -103,7 +103,7 @@ export default function ExplorePage() {
             eyebrow="Laboratory index"
             title={
               <>
-                Fifteen labs.{" "}
+                Sixteen labs.{" "}
                 <span className="text-spark-dark">Every one live.</span>
               </>
             }
@@ -156,7 +156,7 @@ export default function ExplorePage() {
             <div className="relative overflow-hidden rounded-[28px] border border-ink/10">
               <Image
                 src={assets.images.labsCampus}
-                alt="Overhead view of the Fifteen Nano Spark lab stations"
+                alt="Overhead view of the Sixteen Nano Spark lab stations"
                 width={1256}
                 height={1256}
                 sizes="(max-width: 1024px) 100vw, 45vw"
