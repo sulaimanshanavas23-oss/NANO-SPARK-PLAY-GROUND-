@@ -1157,6 +1157,13 @@ export const labComponents: Record<string, LabComponentConfig> = {
   },
 };
 
+labComponents["test-3d-lab"] = {
+  ...labComponents["3d-explore"],
+  id: "test-3d-lab",
+  title: "Test 3D",
+  labNumber: "14",
+};
+
 export function getLabComponents(id: string): LabComponentConfig {
   return labComponents[id] ?? labComponents["arduino-lab"];
 }

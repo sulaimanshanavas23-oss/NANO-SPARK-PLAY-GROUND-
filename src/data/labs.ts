@@ -249,6 +249,22 @@ export const labsData: LabDefinition[] = [
       "Visualise TCP, UDP, HTTP, DNS, MQTT and more. Follow packets between nodes, understand handshakes and build a mental model of how connected systems communicate.",
     skills: ["TCP / IP", "HTTP & DNS", "Packet flow", "Network models"],
   },
+  {
+    id: "test-3d-lab",
+    order: 14,
+    name: "Test 3D Lab",
+    icon: "boxes",
+    color: "#0EA5E9",
+    description:
+      "Explore interactive 3D engines and machines in TestIt3D — rotate, slow down and step through real mechanisms.",
+    type: "embed",
+    url: "https://testit3d.com/",
+    has3D: true,
+    tagline: "Interactive 3D engines & machines",
+    longDescription:
+      "Open TestIt3D right inside the playground. Interactive 3D models show how engines and everyday machines work from the inside, with controls to rotate, slow down and step through each mechanism.",
+    skills: ["3D inspection", "Mechanisms", "Engines", "Interactive models"],
+  },
 ];
 
 export const getLabDefinition = (id: string) =>

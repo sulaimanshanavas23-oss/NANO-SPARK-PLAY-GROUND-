@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Nano Playground",
   },
   description:
-    "Nano Playground by Nano Spark: Thirteen interactive technology labs, a 3D campus, a tools and platforms showroom, real student projects and a hands-on learning ecosystem.",
+    "Nano Playground by Nano Spark: Fourteen interactive technology labs, a 3D campus, a tools and platforms showroom, real student projects and a hands-on learning ecosystem.",
   keywords: [
     "Nano Spark",
     "Nano Playground",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nano Playground — Small Ideas. Big Impact.",
     description:
-      "One platform. Thirteen interactive labs. Endless learning. Explore the Nano Spark 3D technology campus.",
+      "One platform. Fourteen interactive labs. Endless learning. Explore the Nano Spark 3D technology campus.",
     type: "website",
     images: [{ url: assets.images.labsCampus, width: 1256, height: 1256 }],
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nano Playground — Nano Spark",
     description:
-      "Learn. Build. Experiment. Debug. Innovate. Solve. Thirteen interactive labs in one 3D campus.",
+      "Learn. Build. Experiment. Debug. Innovate. Solve. Fourteen interactive labs in one 3D campus.",
     images: [assets.images.labsCampus],
   },
 };

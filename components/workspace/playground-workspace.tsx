@@ -17,6 +17,22 @@ import { LabEmbed } from "@/src/components/labs/lab-embed";
 import { useApp } from "@/src/lib/store/app-provider";
 import { cn } from "@/src/lib/utils";
 
+// These deployments block iframe embedding with X-Frame-Options, so their
+// pages are served through a same-origin proxy that strips the blocking meta.
+const PROXIED_LABS = new Set([
+  "system-design-lab",
+  "protocol-explorer",
+  "test-3d-lab",
+]);
+
+function labEmbedUrl(lab: Lab) {
+  if (!lab.url) return lab.url;
+  if (PROXIED_LABS.has(lab.id)) {
+    return `/api/lab-proxy?url=${encodeURIComponent(lab.url)}`;
+  }
+  return lab.url;
+}
+
 function LabStage({
   lab,
   frameKey,
@@ -96,7 +112,7 @@ function LabStage({
         )}
         <LabEmbed
           key={frameKey}
-          url={lab.url}
+          url={labEmbedUrl(lab)}
           name={lab.name}
           onLoad={() => setLoading(false)}
         />

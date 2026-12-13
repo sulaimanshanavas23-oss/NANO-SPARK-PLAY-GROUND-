@@ -536,6 +536,12 @@ export const labModelConfigs: Record<string, LabModelConfig> = {
   },
 };
 
+labModelConfigs["test-3d-lab"] = {
+  ...labModelConfigs["3d-explore"],
+  id: "test-3d-lab",
+  accent: "#0EA5E9",
+};
+
 export function getLabModelConfig(id: string): LabModelConfig {
   return labModelConfigs[id] ?? labModelConfigs["arduino-lab"];
 }

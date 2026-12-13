@@ -14,7 +14,7 @@ export function Footer() {
           <div>
             <Logo tone="dark" size="md" />
             <p className="mt-6 max-w-sm text-pretty text-sm leading-relaxed text-white/55">
-              The interactive learning campus from Nano Spark. Thirteen labs,
+              The interactive learning campus from Nano Spark. Fourteen labs,
               real tools and a generation of students turning small ideas into
               big impact.
             </p>
@@ -67,7 +67,7 @@ export function Footer() {
                   href="/explore"
                   className="inline-flex items-center gap-1 text-sm font-medium text-spark-yellow transition-colors hover:text-spark-light"
                 >
-                  All Thirteen labs <ArrowUpRight className="h-3.5 w-3.5" />
+                  All Fourteen labs <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </li>
             </ul>
@@ -135,7 +135,7 @@ export function Footer() {
             <span className="hidden h-3 w-px bg-white/15 sm:block" />
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-spark-yellow" />
-              Thirteen labs online
+              Fourteen labs online
             </span>
           </div>
         </div>

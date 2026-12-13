@@ -62,7 +62,7 @@ export function CampusFallback({ height }: { height: string }) {
     >
       <Image
         src={assets.images.labsCampus}
-        alt="The Thirteen Nano Spark interactive learning labs arranged on illuminated campus platforms"
+        alt="The Fourteen Nano Spark interactive learning labs arranged on illuminated campus platforms"
         fill
         sizes="(max-width: 1024px) 100vw, 1400px"
         className="object-cover"

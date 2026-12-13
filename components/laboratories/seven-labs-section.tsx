@@ -25,7 +25,7 @@ export function SevenLabsSection() {
           eyebrow="Playground labs"
           title={
             <>
-              Thirteen labs.{" "}
+              Fourteen labs.{" "}
               <span className="text-spark-dark">One connected campus.</span>
             </>
           }

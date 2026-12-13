@@ -24,7 +24,7 @@ const LabUniverseStage = dynamic(
               Booting the lab universe…
             </p>
             <p className="mt-1 inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.22em] text-white/35">
-              <Loader2 className="h-3 w-3 animate-spin" /> Thirteen labs
+              <Loader2 className="h-3 w-3 animate-spin" /> Fourteen labs
             </p>
           </div>
         </div>

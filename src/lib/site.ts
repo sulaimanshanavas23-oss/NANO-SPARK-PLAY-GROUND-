@@ -15,12 +15,12 @@ export const site = {
   tagline: "Technology • Innovations • Solutions",
   message: "Small Ideas. Big Impact.",
   description:
-    "One platform. Thirteen interactive labs. Endless learning. Explore electronics, microcontrollers, networking, robotics, AI and real-world technology experiments.",
+    "One platform. Fourteen interactive labs. Endless learning. Explore electronics, microcontrollers, networking, robotics, AI and real-world technology experiments.",
   url: "https://nanoplayground.vercel.app",
 };
 
 export const stats = [
-  { value: "13", label: "Interactive labs" },
+  { value: "14", label: "Interactive labs" },
   { value: "16", label: "Tools & platforms" },
   { value: "03", label: "Learning stages" },
   { value: "∞", label: "Ideas to build" },
@@ -130,7 +130,7 @@ export const faqs = [
   {
     question: "What is Nano Playground?",
     answer:
-      "Nano Playground is the interactive learning campus from Nano Spark. It brings Thirteen hands-on technology labs, the tools students use and their projects into one connected platform.",
+      "Nano Playground is the interactive learning campus from Nano Spark. It brings Fourteen hands-on technology labs, the tools students use and their projects into one connected platform.",
   },
   {
     question: "Do I need to own hardware to start?",
