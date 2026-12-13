@@ -148,14 +148,13 @@ export function Footer() {
             © {new Date().getFullYear()} Nano Spark. All rights reserved. Nano
             Playground is an interactive learning experience.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <span>Built with Three.js · React Three Fiber · Next.js</span>
-            <span className="hidden h-3 w-px bg-white/15 sm:block" />
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-spark-yellow" />
-              Fifteen labs online
-            </span>
-          </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="hidden h-3 w-px bg-white/15 sm:block" />
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-spark-yellow" />
+  Sixteen labs online
+              </span>
+            </div>
         </div>
       </div>
       <div className="relative h-1 w-full bg-[linear-gradient(90deg,#FFC107,#F7B500,#FFC107)]" />
