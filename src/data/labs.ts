@@ -315,8 +315,8 @@ export const labsData: LabDefinition[] = [
     color: "#A855F7",
     description:
       "Build and program your own robot from the ground up — assemble mechanics, wire electronics, and write code that brings it to life.",
-    type: "native",
-    url: "https://bobot-build.vercel.app/",
+    type: "embed",
+    url: "https://robot-build-lab.space.fast/",
     has3D: true,
     tagline: "Build your own robot",
     longDescription:
