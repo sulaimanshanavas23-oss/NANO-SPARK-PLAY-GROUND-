@@ -1111,6 +1111,8 @@ export function LabModel({
       return <VehicleModel explode={explode}>{children}</VehicleModel>;
     case "robotics-lab":
       return <RoboticsModel>{children}</RoboticsModel>;
+    case "bobot-build-lab":
+      return <ArduinoModel>{children}</ArduinoModel>;
     default:
       return <ArduinoModel>{children}</ArduinoModel>;
   }

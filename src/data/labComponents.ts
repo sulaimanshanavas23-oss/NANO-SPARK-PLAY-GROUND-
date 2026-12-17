@@ -1178,6 +1178,17 @@ labComponents["chip-depth-explorer"] = {
   labNumber: "16",
 };
 
+labComponents["bobot-build-lab"] = {
+  id: "bobot-build-lab",
+  title: "Bobot Build",
+  labNumber: "17",
+  model: null,
+  cameraStart: [2.85, 2.05, 3.45],
+  cameraFov: 36,
+  kind: "rover",
+  hotspots: [],
+};
+
 export function getLabComponents(id: string): LabComponentConfig {
   return labComponents[id] ?? labComponents["arduino-lab"];
 }

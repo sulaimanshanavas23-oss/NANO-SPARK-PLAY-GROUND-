@@ -103,7 +103,7 @@ export default function ExplorePage() {
             eyebrow="Laboratory index"
             title={
               <>
-                Sixteen labs.{" "}
+                Seventeen labs.{" "}
                 <span className="text-spark-dark">Every one live.</span>
               </>
             }

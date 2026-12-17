@@ -1127,7 +1127,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
               Booting the lab universe…
             </p>
             <p className="text-[9px] uppercase tracking-[0.24em] text-white/35">
-              Sixteen labs
+              Seventeen labs
             </p>
           </div>
         )}
@@ -1160,7 +1160,7 @@ export function LabUniverseStage({ className }: { className?: string }) {
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
           <span className="text-[7.5px] font-semibold uppercase tracking-[0.16em] text-white/65 sm:text-[8.5px]">
-            16 labs available
+            17 labs available
           </span>
         </div>
       </div>

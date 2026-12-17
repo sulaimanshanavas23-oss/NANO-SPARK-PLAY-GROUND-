@@ -307,7 +307,22 @@ export const labsData: LabDefinition[] = [
       "FinFET technology",
     ],
   },
+  {
+    id: "bobot-build-lab",
+    order: 17,
+    name: "Bobot Build Lab",
+    icon: "bot",
+    color: "#A855F7",
+    description:
+      "Build and program your own robot from the ground up — assemble mechanics, wire electronics, and write code that brings it to life.",
+    type: "native",
+    url: "https://bobot-build.vercel.app/",
+    has3D: true,
+    tagline: "Build your own robot",
+    longDescription:
+      "From chassis design to motor control and autonomous behaviour, this lab walks you through building a complete robot. Learn mechanics, electronics and programming in one hands-on experience.",
+    skills: ["Robotics", "Mechanics", "Electronics", "Programming"],
+  },
 ];
-
 export const getLabDefinition = (id: string) =>
   labsData.find((lab) => lab.id === id);
