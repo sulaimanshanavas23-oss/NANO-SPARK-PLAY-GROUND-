@@ -310,7 +310,7 @@ export const labsData: LabDefinition[] = [
   {
     id: "bobot-build-lab",
     order: 17,
-    name: "Bobot Build Lab",
+    name: "ROBOT BUILD LAB",
     icon: "bot",
     color: "#A855F7",
     description:

@@ -1180,7 +1180,7 @@ labComponents["chip-depth-explorer"] = {
 
 labComponents["bobot-build-lab"] = {
   id: "bobot-build-lab",
-  title: "Bobot Build",
+  title: "ROBOT BUILD",
   labNumber: "17",
   model: null,
   cameraStart: [2.85, 2.05, 3.45],
