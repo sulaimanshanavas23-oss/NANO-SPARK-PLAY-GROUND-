@@ -11,9 +11,16 @@ export type LabIcon =
   | "boxes"
   | "wheels"
   | "duck"
-  | "code";
+  | "code"
+  | "brain"
+  | "tree"
+  | "shield"
+  | "monitor"
+  | "database";
 
 export type LabType = "native" | "embed";
+
+export type LabCategory = "hardware" | "software";
 
 export type LabDefinition = {
   id: string;
@@ -21,6 +28,7 @@ export type LabDefinition = {
   name: string;
   icon: LabIcon;
   color: string;
+  category: LabCategory;
   description: string;
   type: LabType;
   url?: string;
@@ -37,6 +45,7 @@ export const labsData: LabDefinition[] = [
     name: "Electronics 101 Lab",
     icon: "circuit",
     color: "#FFC107",
+    category: "hardware",
     description:
       "From breadboards to voltage dividers — build a fearless foundation in real electronics.",
     type: "native",
@@ -53,6 +62,7 @@ export const labsData: LabDefinition[] = [
     name: "How It's Wired Lab",
     icon: "cable",
     color: "#FF8A3D",
+    category: "hardware",
     description:
       "Follow the wires, trace every connection and discover how real circuits are put together.",
     type: "embed",
@@ -69,6 +79,7 @@ export const labsData: LabDefinition[] = [
     name: "NANO Lab",
     icon: "bot",
     color: "#FFB900",
+    category: "hardware",
     description:
       "Explore the NANO Lab robotics workspace — assemble, wire and program a real robot step by step.",
     type: "embed",
@@ -85,6 +96,7 @@ export const labsData: LabDefinition[] = [
     name: "Robotics Lab",
     icon: "bot",
     color: "#4DD0E1",
+    category: "hardware",
     description:
       "Combine a Raspberry Pi, camera and sensors to build vision-powered intelligent robots.",
     type: "embed",
@@ -101,6 +113,7 @@ export const labsData: LabDefinition[] = [
     name: "Arduino Lab",
     icon: "cpu",
     color: "#FFB300",
+    category: "hardware",
     description:
       "Program the Arduino UNO, wire real components and watch your code light up the physical world.",
     type: "native",
@@ -117,6 +130,7 @@ export const labsData: LabDefinition[] = [
     name: "ESP32 Lab",
     icon: "wifi",
     color: "#FFD54F",
+    category: "hardware",
     description:
       "Connect devices to the internet with Wi-Fi, Bluetooth and a full IoT toolchain on the ESP32.",
     type: "native",
@@ -133,6 +147,7 @@ export const labsData: LabDefinition[] = [
     name: "RoverKit Lab",
     icon: "rover",
     color: "#FFC107",
+    category: "hardware",
     description:
       "Assemble a yellow-and-black smart rover, then teach it to sense, steer and avoid obstacles.",
     type: "native",
@@ -154,6 +169,7 @@ export const labsData: LabDefinition[] = [
     name: "Wokwi Lab",
     icon: "chip",
     color: "#9C6ADE",
+    category: "hardware",
     description:
       "Simulate Arduino, ESP32 and electronic circuits online before you build them for real.",
     type: "embed",
@@ -170,6 +186,7 @@ export const labsData: LabDefinition[] = [
     name: "3D Explore Lab",
     icon: "boxes",
     color: "#FFB900",
+    category: "hardware",
     description:
       "Rotate, explode and inspect a six-wheel exploration vehicle down to its mechanical systems.",
     type: "native",
@@ -191,6 +208,7 @@ export const labsData: LabDefinition[] = [
     name: "Spark to Wheels Lab",
     icon: "wheels",
     color: "#FF7043",
+    category: "hardware",
     description:
       "Turn a spark of an idea into a moving robot by connecting motors, wheels and control code.",
     type: "embed",
@@ -207,6 +225,7 @@ export const labsData: LabDefinition[] = [
     name: "Algorithm Lab",
     icon: "code",
     color: "#4CAF50",
+    category: "software",
     description:
       "Learn how algorithms think by watching step-by-step byte-sized sorting and searching demos.",
     type: "embed",
@@ -223,6 +242,7 @@ export const labsData: LabDefinition[] = [
     name: "System Design Lab",
     icon: "network",
     color: "#5C6BC0",
+    category: "software",
     description:
       "See how big software systems are designed to scale using servers, queues and caches.",
     type: "embed",
@@ -239,6 +259,7 @@ export const labsData: LabDefinition[] = [
     name: "Protocol Explorer Lab",
     icon: "network",
     color: "#FFB900",
+    category: "software",
     description:
       "See how data actually travels. Trace packets across networks and understand the protocols behind the internet.",
     type: "native",
@@ -255,6 +276,7 @@ export const labsData: LabDefinition[] = [
     name: "Test 3D Lab",
     icon: "boxes",
     color: "#0EA5E9",
+    category: "hardware",
     description:
       "Explore interactive 3D engines and machines in TestIt3D — rotate, slow down and step through real mechanisms.",
     type: "embed",
@@ -271,6 +293,7 @@ export const labsData: LabDefinition[] = [
     name: "Engine-X Lab",
     icon: "boxes",
     color: "#14B8A6",
+    category: "hardware",
     description:
       "Explore Engine-X, a free interactive 3D atlas of real machines — rotate, explode, section and run them in true motion.",
     type: "embed",
@@ -292,6 +315,7 @@ export const labsData: LabDefinition[] = [
     name: "Chip Depth Explorer",
     icon: "chip",
     color: "#4D7A8B",
+    category: "hardware",
     description:
       "Explore the inner workings of a microprocessor from package to FinFET gate — rotate, section and inspect transistor scales in 3D.",
     type: "embed",
@@ -313,6 +337,7 @@ export const labsData: LabDefinition[] = [
     name: "ROBOT BUILD LAB",
     icon: "bot",
     color: "#A855F7",
+    category: "hardware",
     description:
       "Build and program your own robot from the ground up — assemble mechanics, wire electronics, and write code that brings it to life.",
     type: "embed",
@@ -322,6 +347,91 @@ export const labsData: LabDefinition[] = [
     longDescription:
       "From chassis design to motor control and autonomous behaviour, this lab walks you through building a complete robot. Learn mechanics, electronics and programming in one hands-on experience.",
     skills: ["Robotics", "Mechanics", "Electronics", "Programming"],
+  },
+  {
+    id: "mlcrunch-lab",
+    order: 18,
+    name: "MLCrunch Lab",
+    icon: "brain",
+    color: "#7C3AED",
+    category: "software",
+    description:
+      "Master every AI and ML concept in five minutes or less — byte-sized animated lessons from classical ML to LLMs.",
+    type: "embed",
+    url: "https://mlcrunch.app",
+    has3D: false,
+    tagline: "AI/ML concepts in 5 mins",
+    longDescription:
+      "Byte-sized, animated lessons that take you from machine learning basics to deep learning, LLMs, RAG, RLHF and ML system design — with interview angles and real numbers throughout.",
+    skills: ["Machine Learning", "Deep Learning", "LLMs", "ML system design"],
+  },
+  {
+    id: "christmas-electronics-lab",
+    order: 19,
+    name: "Christmas Electronics Lab",
+    icon: "tree",
+    color: "#DC2626",
+    category: "hardware",
+    description:
+      "Build festive electronics projects — a secret knock gift box, musical lights, a sleigh-watching reindeer and a mini piano.",
+    type: "embed",
+    url: "https://christmas-electronics.vercel.app/",
+    has3D: true,
+    tagline: "Festive projects to build & light up",
+    longDescription:
+      "A festive electronics workshop with step-by-step builds. Wire sensors, lights and sound to make a secret knock gift box, musical lights, a sleigh-watching reindeer and a mini piano.",
+    skills: ["Circuits", "Sensors", "Sound & light", "Festive builds"],
+  },
+  {
+    id: "well-kept-secrets-lab",
+    order: 20,
+    name: "Well-Kept Secrets Lab",
+    icon: "shield",
+    color: "#0F766E",
+    category: "software",
+    description:
+      "A visual explainer of how the world's systems are kept secure — from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers.",
+    type: "embed",
+    url: "https://well-kept-secrets.vercel.app/",
+    has3D: false,
+    tagline: "How security systems hold — and break",
+    longDescription:
+      "Step through animated diagrams that show how secrets are protected across the world's systems: the first secret codes, HTTPS, Bitcoin, power grids, AI and quantum computers — and what could break them.",
+    skills: ["Cryptography", "Cybersecurity", "HTTPS", "Blockchain"],
+  },
+  {
+    id: "os-visualized-lab",
+    order: 21,
+    name: "OS Visualized Lab",
+    icon: "monitor",
+    color: "#2563EB",
+    category: "software",
+    description:
+      "See operating system concepts come alive — processes, scheduling, memory, files and concurrency through interactive visualizations.",
+    type: "embed",
+    url: "https://os-visualized.vercel.app/",
+    has3D: false,
+    tagline: "Operating system concepts, visualized",
+    longDescription:
+      "Explore how an operating system manages processes, schedules CPU time, allocates memory and stores files, with interactive diagrams and animations that make each concept concrete.",
+    skills: ["Operating systems", "Scheduling", "Memory", "Concurrency"],
+  },
+  {
+    id: "well-structured-queries-lab",
+    order: 22,
+    name: "Well-Structured Queries Lab",
+    icon: "database",
+    color: "#0891B2",
+    category: "software",
+    description:
+      "Learn SQL by watching it run — an interactive course covering queries, joins, windows and real data problems step by step.",
+    type: "embed",
+    url: "https://well-structured-queries.vercel.app/",
+    has3D: false,
+    tagline: "Learn SQL by watching it run",
+    longDescription:
+      "An interactive SQL course that shows each query executing step by step. Build confidence with SELECT, joins, aggregations, window functions and harder retention and streak problems.",
+    skills: ["SQL", "Joins", "Window functions", "Data analysis"],
   },
 ];
 export const getLabDefinition = (id: string) =>

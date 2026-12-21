@@ -1,11 +1,17 @@
 import {
   labsData,
+  type LabCategory,
   type LabDefinition,
   type LabIcon,
   type LabType,
 } from "@/src/data/labs";
 
-export type { LabIcon, LabType, LabDefinition } from "@/src/data/labs";
+export type {
+  LabCategory,
+  LabIcon,
+  LabType,
+  LabDefinition,
+} from "@/src/data/labs";
 
 export type Lab = {
   id: string;
@@ -22,6 +28,7 @@ export type Lab = {
   embeddable: boolean;
   accent: string;
   type: LabType;
+  category: LabCategory;
   has3D: boolean;
 };
 
@@ -40,6 +47,7 @@ const toLab = (lab: LabDefinition): Lab => ({
   embeddable: lab.type === "embed",
   accent: lab.color,
   type: lab.type,
+  category: lab.category,
   has3D: lab.has3D,
 });
 

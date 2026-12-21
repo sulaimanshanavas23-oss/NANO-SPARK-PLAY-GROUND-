@@ -99,7 +99,7 @@ export default function LearnPage() {
       >
         <div className="grid max-w-lg grid-cols-3 gap-3">
           {[
-            { value: "15", label: "Live labs" },
+            { value: "22", label: "Live labs" },
             { value: "03", label: "Stages" },
             { value: "16", label: "Tools" },
           ].map((stat) => (
@@ -314,7 +314,7 @@ export default function LearnPage() {
                 </h2>
                 <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink/65">
                   The fastest way to understand technology is to use it. All
-                  Seventeen labs are live, and your progress is saved as you explore.
+                  Twenty-two labs are live, and your progress is saved as you explore.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">

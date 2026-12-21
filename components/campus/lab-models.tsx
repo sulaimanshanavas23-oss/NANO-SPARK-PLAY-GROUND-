@@ -1113,6 +1113,16 @@ export function LabModel({
       return <RoboticsModel>{children}</RoboticsModel>;
     case "bobot-build-lab":
       return <ArduinoModel>{children}</ArduinoModel>;
+    case "mlcrunch-lab":
+      return <AlgorithmModel>{children}</AlgorithmModel>;
+    case "christmas-electronics-lab":
+      return <ElectronicsModel>{children}</ElectronicsModel>;
+    case "well-kept-secrets-lab":
+      return <SystemDesignModel>{children}</SystemDesignModel>;
+    case "os-visualized-lab":
+      return <SystemDesignModel>{children}</SystemDesignModel>;
+    case "well-structured-queries-lab":
+      return <AlgorithmModel>{children}</AlgorithmModel>;
     default:
       return <ArduinoModel>{children}</ArduinoModel>;
   }

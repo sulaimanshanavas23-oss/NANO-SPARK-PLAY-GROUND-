@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
  * so the app's assets keep loading from the original origin (those assets
  * already allow cross-origin requests).
  *
- * Only the two known labs are proxied — the host allowlist prevents this from
+ * Only known labs are proxied — the host allowlist prevents this from
  * becoming an open proxy.
  */
 const ALLOWED_HOSTS = new Set([
@@ -18,6 +18,8 @@ const ALLOWED_HOSTS = new Set([
   "protocol-explorer-alpha.vercel.app",
   "testit3d.com",
   "engx3d.com",
+  "well-kept-secrets.vercel.app",
+  "well-structured-queries.vercel.app",
 ]);
 
 // Cache proxied HTML in-process so switching labs / revisiting is instant

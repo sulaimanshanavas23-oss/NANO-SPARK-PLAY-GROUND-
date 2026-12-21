@@ -554,6 +554,36 @@ labModelConfigs["chip-depth-explorer"] = {
   accent: "#4D7A8B",
 };
 
+labModelConfigs["mlcrunch-lab"] = {
+  ...labModelConfigs["algorithm-lab"],
+  id: "mlcrunch-lab",
+  accent: "#7C3AED",
+};
+
+labModelConfigs["christmas-electronics-lab"] = {
+  ...labModelConfigs["electronics-101"],
+  id: "christmas-electronics-lab",
+  accent: "#DC2626",
+};
+
+labModelConfigs["well-kept-secrets-lab"] = {
+  ...labModelConfigs["system-design-lab"],
+  id: "well-kept-secrets-lab",
+  accent: "#0F766E",
+};
+
+labModelConfigs["os-visualized-lab"] = {
+  ...labModelConfigs["system-design-lab"],
+  id: "os-visualized-lab",
+  accent: "#2563EB",
+};
+
+labModelConfigs["well-structured-queries-lab"] = {
+  ...labModelConfigs["algorithm-lab"],
+  id: "well-structured-queries-lab",
+  accent: "#0891B2",
+};
+
 export function getLabModelConfig(id: string): LabModelConfig {
   return labModelConfigs[id] ?? labModelConfigs["arduino-lab"];
 }

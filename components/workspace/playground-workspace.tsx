@@ -6,12 +6,20 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  Code2,
+  Cpu,
+  LayoutGrid,
   Loader2,
   Maximize2,
   RefreshCw,
   Sparkles,
 } from "lucide-react";
-import { labs, getLab, type Lab } from "@/src/lib/labs";
+import {
+  labs,
+  getLab,
+  type Lab,
+  type LabCategory,
+} from "@/src/lib/labs";
 import { LabGlyph } from "@/components/shared/icons";
 import { LabEmbed } from "@/src/components/labs/lab-embed";
 import { useApp } from "@/src/lib/store/app-provider";
@@ -24,7 +32,21 @@ const PROXIED_LABS = new Set([
   "protocol-explorer",
   "test-3d-lab",
   "engx3d-lab",
+  "well-kept-secrets-lab",
+  "well-structured-queries-lab",
 ]);
+
+type LabCategoryFilter = "all" | LabCategory;
+
+const CATEGORY_TABS: {
+  id: LabCategoryFilter;
+  label: string;
+  icon: typeof LayoutGrid;
+}[] = [
+  { id: "all", label: "All Labs", icon: LayoutGrid },
+  { id: "hardware", label: "Hardware Labs", icon: Cpu },
+  { id: "software", label: "Software Labs", icon: Code2 },
+];
 
 function labEmbedUrl(lab: Lab) {
   if (!lab.url) return lab.url;
@@ -197,11 +219,20 @@ export function PlaygroundWorkspace() {
   // Per-lab reload token: bumping it remounts only that lab's iframe.
   const [tokens, setTokens] = useState<Record<string, number>>({});
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
+  const [category, setCategory] = useState<LabCategoryFilter>("all");
   const visited = useRef<Set<string>>(new Set());
 
   const selected = useMemo(
     () => getLab(selectedId) ?? labs[0],
     [selectedId],
+  );
+
+  const visibleLabs = useMemo(
+    () =>
+      category === "all"
+        ? labs
+        : labs.filter((lab) => lab.category === category),
+    [category],
   );
 
   const mounted = useMemo(
@@ -279,6 +310,24 @@ export function PlaygroundWorkspace() {
     [router],
   );
 
+  const selectCategory = useCallback(
+    (next: LabCategoryFilter) => {
+      setCategory(next);
+      const pool =
+        next === "all"
+          ? labs
+          : labs.filter((lab) => lab.category === next);
+      if (pool.length === 0 || pool.some((lab) => lab.id === selectedId)) return;
+      const first = pool[0];
+      setSelectedId(first.id);
+      setMountedIds((prev) =>
+        prev.includes(first.id) ? prev : [...prev, first.id],
+      );
+      router.replace(`/playground?lab=${first.id}`, { scroll: false });
+    },
+    [router, selectedId],
+  );
+
   const markLoaded = useCallback((id: string) => {
     setLoaded((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
   }, []);
@@ -301,6 +350,53 @@ export function PlaygroundWorkspace() {
 
   return (
     <div className="container-wide">
+      <div
+        className="mb-4 flex flex-wrap items-center gap-1 rounded-2xl border border-ink/[0.08] bg-white p-1.5 shadow-[0_20px_60px_-50px_rgba(17,17,17,0.4)]"
+        role="tablist"
+        aria-label="Filter laboratories by category"
+      >
+        {CATEGORY_TABS.map((tab) => {
+          const count =
+            tab.id === "all"
+              ? labs.length
+              : labs.filter((lab) => lab.category === tab.id).length;
+          const active = category === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => selectCategory(tab.id)}
+              className={cn(
+                "inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold transition-colors sm:flex-none",
+                active
+                  ? "bg-ink text-white"
+                  : "text-ink-muted hover:bg-warm hover:text-ink",
+              )}
+            >
+              <tab.icon
+                className={cn(
+                  "h-3.5 w-3.5",
+                  active ? "text-spark-yellow" : "text-ink-muted/70",
+                )}
+              />
+              {tab.label}
+              <span
+                className={cn(
+                  "rounded-full px-1.5 py-0.5 text-[9px] font-bold tabular-nums",
+                  active
+                    ? "bg-white/10 text-spark-light"
+                    : "bg-warm text-ink-muted",
+                )}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-3xl border border-ink/[0.08] bg-white p-3 shadow-[0_20px_60px_-45px_rgba(17,17,17,0.4)]">
@@ -313,7 +409,7 @@ export function PlaygroundWorkspace() {
               </span>
             </div>
             <nav className="grid max-h-[46vh] grid-cols-1 gap-1 overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible">
-              {labs.map((lab) => {
+              {visibleLabs.map((lab) => {
                 const active = lab.id === selected.id;
                 return (
                   <div key={lab.id}>
@@ -455,6 +551,16 @@ export function PlaygroundWorkspace() {
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   Lab live
                 </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-warm px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+                  {selected.category === "hardware" ? (
+                    <Cpu className="h-3 w-3 text-spark-dark" />
+                  ) : (
+                    <Code2 className="h-3 w-3 text-spark-dark" />
+                  )}
+                  {selected.category === "hardware"
+                    ? "Hardware lab"
+                    : "Software lab"}
+                </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-warm px-2.5 py-1.5 text-[9px] font-semibold text-ink-muted">
                   <Sparkles className="h-3 w-3 text-spark-dark" />
                   {progress[selected.id]?.percent ?? 0}% explored
@@ -494,8 +600,11 @@ export function PlaygroundWorkspace() {
               </div>
               <button
                 onClick={() => {
-                  const index = labs.findIndex((lab) => lab.id === selected.id);
-                  const next = labs[(index + 1) % labs.length];
+                  const pool = visibleLabs.some((lab) => lab.id === selected.id)
+                    ? visibleLabs
+                    : labs;
+                  const index = pool.findIndex((lab) => lab.id === selected.id);
+                  const next = pool[(index + 1) % pool.length];
                   selectLab(next.id);
                 }}
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-spark-yellow text-ink transition-transform hover:translate-x-0.5"

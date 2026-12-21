@@ -12,7 +12,7 @@ import { labs } from "@/src/lib/labs";
 export const metadata: Metadata = {
   title: "Playground Workspace",
   description:
-    "One workspace for all Sixteen Nano Spark interactive labs — electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, micro:bit, algorithms, system design, protocols.",
+    "One workspace for all Twenty-two Nano Spark interactive labs — electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, algorithms, system design, protocols, AI/ML, cybersecurity, operating systems and SQL.",
 };
 
 export default async function PlaygroundPage() {

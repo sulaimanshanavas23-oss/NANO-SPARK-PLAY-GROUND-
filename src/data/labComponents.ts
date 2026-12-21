@@ -1189,6 +1189,61 @@ labComponents["bobot-build-lab"] = {
   hotspots: [],
 };
 
+labComponents["mlcrunch-lab"] = {
+  id: "mlcrunch-lab",
+  title: "MLCrunch",
+  labNumber: "18",
+  model: null,
+  cameraStart: [2.85, 2.05, 3.45],
+  cameraFov: 36,
+  kind: "board",
+  hotspots: [],
+};
+
+labComponents["christmas-electronics-lab"] = {
+  id: "christmas-electronics-lab",
+  title: "Christmas Electronics",
+  labNumber: "19",
+  model: null,
+  cameraStart: [2.85, 2.05, 3.45],
+  cameraFov: 36,
+  kind: "board",
+  hotspots: [],
+};
+
+labComponents["well-kept-secrets-lab"] = {
+  id: "well-kept-secrets-lab",
+  title: "Well-Kept Secrets",
+  labNumber: "20",
+  model: null,
+  cameraStart: [2.85, 2.05, 3.45],
+  cameraFov: 36,
+  kind: "board",
+  hotspots: [],
+};
+
+labComponents["os-visualized-lab"] = {
+  id: "os-visualized-lab",
+  title: "OS Visualized",
+  labNumber: "21",
+  model: null,
+  cameraStart: [2.85, 2.05, 3.45],
+  cameraFov: 36,
+  kind: "board",
+  hotspots: [],
+};
+
+labComponents["well-structured-queries-lab"] = {
+  id: "well-structured-queries-lab",
+  title: "Well-Structured Queries",
+  labNumber: "22",
+  model: null,
+  cameraStart: [2.85, 2.05, 3.45],
+  cameraFov: 36,
+  kind: "board",
+  hotspots: [],
+};
+
 export function getLabComponents(id: string): LabComponentConfig {
   return labComponents[id] ?? labComponents["arduino-lab"];
 }
