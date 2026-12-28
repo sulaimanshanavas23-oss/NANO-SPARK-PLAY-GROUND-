@@ -16,6 +16,13 @@ import {
   X,
 } from "lucide-react";
 import {
+  Button,
+  ButtonLink,
+  CopyButton,
+  LikeButton,
+  ShareButton,
+} from "@/components/shared/action-button";
+import {
   toolCategories,
   tools,
   type Tool,
@@ -80,6 +87,20 @@ export function ToolsExplorer() {
   );
 
   const activeTool = tools.find((tool) => tool.id === activeId) ?? null;
+
+  useEffect(() => {
+    if (!activeTool) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [activeTool]);
 
   function openTool(tool: Tool) {
     setActiveId(tool.id);
@@ -194,27 +215,14 @@ export function ToolsExplorer() {
                               Popular
                             </span>
                           )}
-                          <button
-                            onClick={() => toggleFavorite("tool", tool.id)}
-                            className={cn(
-                              "flex h-8 w-8 items-center justify-center rounded-full transition-colors",
-                              favorite
-                                ? "bg-spark-yellow/15 text-spark-dark"
-                                : "text-ink-muted/40 hover:bg-ink/[0.04] hover:text-spark-dark",
-                            )}
-                            aria-label={
-                              favorite
-                                ? "Remove tool from favorites"
-                                : "Add tool to favorites"
-                            }
-                          >
-                            <Star
-                              className={cn(
-                                "h-3.5 w-3.5",
-                                favorite && "fill-current",
-                              )}
-                            />
-                          </button>
+                          <LikeButton
+                            active={favorite}
+                            onToggle={() => toggleFavorite("tool", tool.id)}
+                            label="Add tool to favorites"
+                            activeLabel="Remove tool from favorites"
+                            size="icon"
+                            className="h-8 w-8"
+                          />
                         </div>
                       </div>
 
@@ -237,13 +245,17 @@ export function ToolsExplorer() {
                         </p>
                       </div>
 
-                      <div className="mt-auto flex items-center justify-between pt-4">
-                        <button
+                      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          arrow
                           onClick={() => openTool(tool)}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink transition-colors hover:text-spark-dark"
+                          tooltip="Open tool details"
+                          className="px-2 text-ink"
                         >
-                          Explore tool <ArrowRight className="h-3.5 w-3.5" />
-                        </button>
+                          Explore tool
+                        </Button>
                         {tool.url && (
                           <a
                             href={tool.url}
@@ -369,38 +381,77 @@ export function ToolsExplorer() {
 
                 <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                   {activeTool.url ? (
-                    <a
+                    <ButtonLink
                       href={activeTool.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className={cn(buttonClass("primary"), "flex-1")}
+                      external
+                      variant="primary"
+                      size="md"
+                      icon={
+                        <ArrowUpRight className="h-4 w-4" />
+                      }
+                      tooltip="Opens the official website in a new tab"
+                      className="flex-1"
                     >
-                      Open official tool <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                      Open official tool
+                    </ButtonLink>
                   ) : (
                     <div className="flex flex-1 items-center justify-center rounded-full border border-ink/10 bg-warm px-5 py-3.5 text-center text-[11px] text-ink-muted">
                       Available inside Nano Playground learning activities
                     </div>
                   )}
-                  <button
+                  <Button
+                    variant={
+                      isFavorite("tool", activeTool.id)
+                        ? "secondary"
+                        : "outline"
+                    }
+                    size="md"
+                    icon={
+                      isFavorite("tool", activeTool.id) ? (
+                        <Check className="h-4 w-4" />
+                      ) : (
+                        <Star className="h-4 w-4" />
+                      )
+                    }
                     onClick={() => toggleFavorite("tool", activeTool.id)}
+                    aria-pressed={isFavorite("tool", activeTool.id)}
+                    tooltip={
+                      isFavorite("tool", activeTool.id)
+                        ? "Remove from favorites"
+                        : "Save to favorites"
+                    }
                     className={cn(
-                      buttonClass("outline"),
                       "sm:w-auto",
                       isFavorite("tool", activeTool.id) &&
                         "border-spark-dark/40 bg-spark-yellow/10",
                     )}
                   >
-                    {isFavorite("tool", activeTool.id) ? (
-                      <>
-                        <Check className="h-4 w-4" /> Saved
-                      </>
-                    ) : (
-                      <>
-                        <Star className="h-4 w-4" /> Save tool
-                      </>
-                    )}
-                  </button>
+                    {isFavorite("tool", activeTool.id) ? "Saved" : "Save tool"}
+                  </Button>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <CopyButton
+                    value={
+                      typeof window !== "undefined"
+                        ? `${window.location.origin}/tools?tool=${activeTool.id}`
+                        : `/tools?tool=${activeTool.id}`
+                    }
+                    label="Copy link"
+                    tooltip="Copy tool link"
+                    variant="outline"
+                  />
+                  <ShareButton
+                    url={
+                      typeof window !== "undefined"
+                        ? `${window.location.origin}/tools?tool=${activeTool.id}`
+                        : `/tools?tool=${activeTool.id}`
+                    }
+                    title={`${activeTool.name} · Nano Spark Playground`}
+                    text={`${activeTool.name} — ${activeTool.description}`}
+                    label="Share"
+                    tooltip="Share this tool"
+                    variant="outline"
+                  />
                 </div>
                 <p className="mt-3 text-[9.5px] text-ink-muted/60">
                   Official links open the tool&apos;s public website. Tools

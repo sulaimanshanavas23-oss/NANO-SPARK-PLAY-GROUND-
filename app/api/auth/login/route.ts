@@ -16,7 +16,7 @@ import {
 import {
   MOCK_ADMIN_EMAIL,
   MOCK_PASSWORD_VERSION,
-  MOCK_SESSION_SECRET,
+  getMockSessionSecret,
   isMockLoginEnabled,
 } from "@/src/lib/auth/mock-session";
 
@@ -101,7 +101,7 @@ export async function POST(request: Request) {
   let version: string;
 
   if (mockSignIn) {
-    secret = MOCK_SESSION_SECRET;
+    secret = await getMockSessionSecret();
     subject = MOCK_ADMIN_EMAIL;
     version = MOCK_PASSWORD_VERSION;
   } else {

@@ -14,26 +14,43 @@ import { cn } from "@/src/lib/utils";
 export function SearchDialog({
   open,
   onClose,
+  initialQuery = "",
 }: {
   open: boolean;
   onClose: () => void;
+  initialQuery?: string;
 }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const onCloseRef = useRef(onClose);
   const router = useRouter();
 
   useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
     if (!open) return;
-    setQuery("");
+    setQuery(initialQuery);
     const timer = window.setTimeout(() => inputRef.current?.focus(), 80);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       window.clearTimeout(timer);
       document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, initialQuery]);
 
   const normalized = query.trim().toLowerCase();
 

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { AlertCircle, Check, Loader2, Send } from "lucide-react";
+import { AlertCircle, Check, Send } from "lucide-react";
+import { Confetti } from "@/components/feedback/confetti";
+import { Button } from "@/components/shared/action-button";
 
 const CONTACT_EMAIL = "nanospark46@gmail.com";
 const MAX = { name: 100, email: 200, school: 150, message: 1000 } as const;
@@ -14,13 +15,17 @@ function clean(value: string, max: number) {
 type Status = "idle" | "sending" | "success";
 
 export function ContactForm() {
-  const reduceMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [school, setSchool] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  const [confetti, setConfetti] = useState(false);
+
+  function flagError(message: string) {
+    setError(message);
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,11 +38,11 @@ export function ContactForm() {
     };
 
     if (!payload.name) {
-      setError("Please add your name.");
+      flagError("Please add your name.");
       return;
     }
     if (!payload.message) {
-      setError("Please tell us a little about what you need.");
+      flagError("Please tell us a little about what you need.");
       return;
     }
 
@@ -65,6 +70,7 @@ export function ContactForm() {
       );
 
       if (!response.ok) throw new Error("Form service unavailable");
+      setConfetti(true);
       setStatus("success");
     } catch {
       const body = [
@@ -89,6 +95,7 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-soft sm:p-8">
+        {confetti && <Confetti onDone={() => setConfetti(false)} />}
         <div className="flex flex-col items-center py-8 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-spark-yellow">
             <Check className="h-8 w-8 text-ink" strokeWidth={3} />
@@ -99,8 +106,11 @@ export function ContactForm() {
           <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-ink-muted">
             Thanks for reaching out. We&apos;ll reply within a day.
           </p>
-          <button
+          <Button
             type="button"
+            variant="dark"
+            size="md"
+            className="mt-5 rounded-xl"
             onClick={() => {
               setName("");
               setEmail("");
@@ -108,10 +118,9 @@ export function ContactForm() {
               setMessage("");
               setStatus("idle");
             }}
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-ink px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-spark-yellow hover:text-ink"
           >
             Send another
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -189,30 +198,25 @@ export function ContactForm() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-[12.5px] font-medium text-red-600"
+            className="ui-shake flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-[12.5px] font-medium text-red-600"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        <motion.button
+        <Button
           type="submit"
-          disabled={status === "sending"}
-          whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-spark-yellow px-6 py-3.5 font-display text-sm font-bold text-ink shadow-soft transition-colors hover:bg-ink hover:text-spark-yellow disabled:cursor-not-allowed disabled:opacity-60"
+          variant="primary"
+          size="lg"
+          fullWidth
+          loading={status === "sending"}
+          error={Boolean(error)}
+          icon={<Send className="h-4 w-4" />}
+          className="rounded-xl font-display text-sm"
         >
-          {status === "sending" ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" /> Sending…
-            </>
-          ) : (
-            <>
-              Send Message <Send className="h-4 w-4" />
-            </>
-          )}
-        </motion.button>
+          {status === "sending" ? "Sending…" : "Send Message"}
+        </Button>
       </form>
     </div>
   );

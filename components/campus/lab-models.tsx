@@ -5,6 +5,15 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
+export type LabSimulation = {
+  drive?: number;
+  steering?: number;
+  headlights?: boolean;
+  sensors?: boolean;
+  ledRed?: boolean;
+  ledYellow?: boolean;
+};
+
 function Led({
   color = "#ffd54f",
   position = [0, 0, 0],
@@ -70,13 +79,18 @@ function Pins({
   );
 }
 
-function SignalWaves() {
+function SignalWaves({ active = true }: { active?: boolean }) {
   const group = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (group.current) group.current.rotation.y = clock.elapsedTime * 0.5;
   });
   return (
-    <group ref={group} position={[0.38, 0.45, 0]} rotation={[0, 0, -0.25]}>
+    <group
+      ref={group}
+      position={[0.38, 0.45, 0]}
+      rotation={[0, 0, -0.25]}
+      visible={active}
+    >
       {[0, 1, 2].map((index) => (
         <mesh key={index} rotation={[0, 0, Math.PI / 2]}>
           <torusGeometry args={[0.14 + index * 0.09, 0.008, 8, 32, Math.PI]} />
@@ -145,7 +159,13 @@ function ArduinoModel({ children }: { children?: ReactNode }) {
   );
 }
 
-function Esp32Model({ children }: { children?: ReactNode }) {
+function Esp32Model({
+  children,
+  simulation,
+}: {
+  children?: ReactNode;
+  simulation?: LabSimulation;
+}) {
   return (
     <group scale={0.84} rotation={[0, -0.2, 0]}>
       {children}
@@ -186,7 +206,7 @@ function Esp32Model({ children }: { children?: ReactNode }) {
         <boxGeometry args={[0.22, 0.03, 0.1]} />
         <meshStandardMaterial color="#8a8a8a" metalness={0.8} roughness={0.25} />
       </mesh>
-      <SignalWaves />
+      <SignalWaves active={simulation?.sensors ?? true} />
     </group>
   );
 }
@@ -406,7 +426,79 @@ function Resistor({
   );
 }
 
-function ElectronicsModel({ children }: { children?: ReactNode }) {
+function FlowWire({
+  points,
+  color,
+  active,
+  phase = 0,
+}: {
+  points: [number, number, number][];
+  color: string;
+  active: boolean;
+  phase?: number;
+}) {
+  const material = useRef<THREE.MeshStandardMaterial>(null);
+  const curve = useMemo(
+    () =>
+      new THREE.CatmullRomCurve3(
+        points.map((point) => new THREE.Vector3(...point)),
+      ),
+    [points],
+  );
+  useFrame(({ clock }) => {
+    if (!material.current) return;
+    material.current.emissiveIntensity = active
+      ? 0.5 + 0.4 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 4.5 - phase))
+      : 0.02;
+  });
+  return (
+    <mesh>
+      <tubeGeometry args={[curve, 24, 0.012, 8, false]} />
+      <meshStandardMaterial
+        ref={material}
+        color={color}
+        emissive={color}
+        emissiveIntensity={active ? 0.6 : 0.02}
+        roughness={0.45}
+      />
+    </mesh>
+  );
+}
+
+const ELECTRONICS_WIRES: {
+  points: [number, number, number][];
+  color: string;
+  key: "ledRed" | "ledYellow";
+}[] = [
+  {
+    key: "ledRed",
+    points: [
+      [-0.58, 0.26, 0.08],
+      [-0.1, 0.42, 0.12],
+      [0.35, 0.26, 0.12],
+    ],
+    color: "#ff3b30",
+  },
+  {
+    key: "ledYellow",
+    points: [
+      [0.38, 0.26, 0.26],
+      [0.1, 0.4, 0.3],
+      [-0.2, 0.26, 0.26],
+    ],
+    color: "#1d4ed8",
+  },
+];
+
+function ElectronicsModel({
+  children,
+  simulation,
+}: {
+  children?: ReactNode;
+  simulation?: LabSimulation;
+}) {
+  const ledRed = simulation?.ledRed ?? true;
+  const ledYellow = simulation?.ledYellow ?? true;
   const holes = useMemo(() => {
     const list: [number, number, number][] = [];
     for (let row = 0; row < 5; row += 1) {
@@ -446,20 +538,28 @@ function ElectronicsModel({ children }: { children?: ReactNode }) {
       <group position={[-0.62, 0.27, 0.2]}>
         <mesh>
           <cylinderGeometry args={[0.075, 0.075, 0.06, 18]} />
-          <meshStandardMaterial color="#ff3b30" emissive="#ff2d20" emissiveIntensity={0.8} />
+          <meshStandardMaterial
+            color={ledRed ? "#ff3b30" : "#5a2522"}
+            emissive="#ff2d20"
+            emissiveIntensity={ledRed ? 0.8 : 0.03}
+          />
         </mesh>
         <mesh position={[0, 0.09, 0]}>
           <sphereGeometry args={[0.075, 18, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
           <meshStandardMaterial
-            color="#ff5b50"
+            color={ledRed ? "#ff5b50" : "#6b2c28"}
             emissive="#ff3b30"
-            emissiveIntensity={2.4}
+            emissiveIntensity={ledRed ? 2.4 : 0.03}
             transparent
-            opacity={0.92}
+            opacity={ledRed ? 0.92 : 0.6}
             toneMapped={false}
           />
         </mesh>
-        <pointLight color="#ff4438" intensity={2.2} distance={1.2} />
+        <pointLight
+          color="#ff4438"
+          intensity={ledRed ? 2.2 : 0}
+          distance={1.2}
+        />
         <mesh position={[0, -0.08, 0]}>
           <cylinderGeometry args={[0.008, 0.008, 0.2, 6]} />
           <meshStandardMaterial color="#b8b8b8" metalness={0.9} roughness={0.25} />
@@ -468,39 +568,37 @@ function ElectronicsModel({ children }: { children?: ReactNode }) {
       <group position={[0.8, 0.24, 0.22]}>
         <mesh>
           <cylinderGeometry args={[0.06, 0.06, 0.05, 16]} />
-          <meshStandardMaterial color="#ffd60a" emissive="#ffd60a" emissiveIntensity={0.8} />
+          <meshStandardMaterial
+            color={ledYellow ? "#ffd60a" : "#665416"}
+            emissive="#ffd60a"
+            emissiveIntensity={ledYellow ? 0.8 : 0.03}
+          />
         </mesh>
         <mesh position={[0, 0.07, 0]}>
           <sphereGeometry args={[0.06, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
           <meshStandardMaterial
-            color="#ffe066"
+            color={ledYellow ? "#ffe066" : "#6f6024"}
             emissive="#ffd60a"
-            emissiveIntensity={2.2}
+            emissiveIntensity={ledYellow ? 2.2 : 0.03}
             transparent
-            opacity={0.92}
+            opacity={ledYellow ? 0.92 : 0.6}
             toneMapped={false}
           />
         </mesh>
-        <pointLight color="#ffd60a" intensity={1.6} distance={1} />
+        <pointLight
+          color="#ffd60a"
+          intensity={ledYellow ? 1.6 : 0}
+          distance={1}
+        />
       </group>
-      {[
-        { points: [[-0.58, 0.26, 0.08], [-0.1, 0.42, 0.12], [0.35, 0.26, 0.12]], color: "#ff3b30" },
-        { points: [[0.38, 0.26, 0.26], [0.1, 0.4, 0.3], [-0.2, 0.26, 0.26]], color: "#1d4ed8" },
-      ].map((wire, index) => (
-        <mesh key={index}>
-          <tubeGeometry
-            args={[
-              new THREE.CatmullRomCurve3(
-                wire.points.map((point) => new THREE.Vector3(...(point as [number, number, number]))),
-              ),
-              24,
-              0.012,
-              8,
-              false,
-            ]}
-          />
-          <meshStandardMaterial color={wire.color} roughness={0.5} />
-        </mesh>
+      {ELECTRONICS_WIRES.map((wire, index) => (
+        <FlowWire
+          key={wire.key}
+          points={wire.points}
+          color={wire.color}
+          active={wire.key === "ledRed" ? ledRed : ledYellow}
+          phase={index * 1.4}
+        />
       ))}
     </group>
   );
@@ -539,10 +637,18 @@ function Wheel({
   );
 }
 
-function SensorWaves({ position }: { position: [number, number, number] }) {
+function SensorWaves({
+  position,
+  active = true,
+}: {
+  position: [number, number, number];
+  active?: boolean;
+}) {
   const group = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (!group.current) return;
+    group.current.visible = active;
+    if (!active) return;
     group.current.children.forEach((child, index) => {
       const mesh = child as THREE.Mesh;
       const material = mesh.material as THREE.MeshBasicMaterial;
@@ -552,7 +658,12 @@ function SensorWaves({ position }: { position: [number, number, number] }) {
     });
   });
   return (
-    <group ref={group} position={position} rotation={[0, Math.PI / 2, 0]}>
+    <group
+      ref={group}
+      position={position}
+      rotation={[0, Math.PI / 2, 0]}
+      visible={active}
+    >
       {[0, 1, 2].map((index) => (
         <mesh key={index}>
           <ringGeometry args={[0.1, 0.12, 36]} />
@@ -570,55 +681,131 @@ function SensorWaves({ position }: { position: [number, number, number] }) {
   );
 }
 
-function RoverModel({ children }: { children?: ReactNode }) {
+function RoverModel({
+  children,
+  simulation,
+}: {
+  children?: ReactNode;
+  simulation?: LabSimulation;
+}) {
+  const body = useRef<THREE.Group>(null);
+  const travel = useRef(0);
+  const heading = useRef(0);
+  const interactive = Boolean(simulation);
+  const drive = simulation?.drive ?? 0;
+  const steering = simulation?.steering ?? 0;
+  const headlights = simulation?.headlights ?? true;
+  const sensors = simulation?.sensors ?? true;
+  const wheelSpin = interactive ? drive * 3.4 : undefined;
+
+  useFrame((_, delta) => {
+    const group = body.current;
+    if (!group || !interactive) return;
+    const d = Math.min(delta, 0.05);
+    travel.current = THREE.MathUtils.clamp(
+      travel.current + drive * d * 0.3,
+      -0.16,
+      0.16,
+    );
+    const ease = 1 - Math.exp(-d * 9);
+    group.position.z = THREE.MathUtils.lerp(
+      group.position.z,
+      travel.current,
+      ease,
+    );
+    heading.current = THREE.MathUtils.lerp(
+      heading.current,
+      steering * 0.45,
+      1 - Math.exp(-d * 7),
+    );
+    group.rotation.y = heading.current;
+  });
+
   return (
     <group scale={0.92} rotation={[0, 0.35, 0]}>
       {children}
-      <RoundedBox args={[0.98, 0.22, 0.64]} radius={0.06} smoothness={3} position={[0, 0.42, 0]}>
-        <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.34} />
-      </RoundedBox>
-      <mesh position={[0, 0.29, 0]}>
-        <boxGeometry args={[0.8, 0.12, 0.5]} />
-        <meshStandardMaterial color="#141414" metalness={0.5} roughness={0.5} />
-      </mesh>
-      <RoundedBox args={[0.5, 0.18, 0.44]} radius={0.05} smoothness={3} position={[-0.04, 0.58, 0]}>
-        <meshStandardMaterial color="#1b1b1b" metalness={0.5} roughness={0.4} />
-      </RoundedBox>
-      <mesh position={[0.42, 0.45, 0]}>
-        <boxGeometry args={[0.16, 0.12, 0.5]} />
-        <meshStandardMaterial color="#111111" metalness={0.6} roughness={0.35} />
-      </mesh>
-      <mesh position={[0.5, 0.4, 0.19]}>
-        <cylinderGeometry args={[0.045, 0.045, 0.03, 16]} />
-        <meshStandardMaterial color="#00e5ff" emissive="#00c8e0" emissiveIntensity={2.5} toneMapped={false} />
-      </mesh>
-      <mesh position={[0.5, 0.4, -0.19]}>
-        <cylinderGeometry args={[0.045, 0.045, 0.03, 16]} />
-        <meshStandardMaterial color="#00e5ff" emissive="#00c8e0" emissiveIntensity={2.5} toneMapped={false} />
-      </mesh>
-      <mesh position={[0.48, 0.29, 0.26]}>
-        <boxGeometry args={[0.04, 0.05, 0.1]} />
-        <meshStandardMaterial color="#fff4c2" emissive="#ffe066" emissiveIntensity={2.6} toneMapped={false} />
-      </mesh>
-      <mesh position={[0.48, 0.29, -0.26]}>
-        <boxGeometry args={[0.04, 0.05, 0.1]} />
-        <meshStandardMaterial color="#fff4c2" emissive="#ffe066" emissiveIntensity={2.6} toneMapped={false} />
-      </mesh>
-      {[-0.34, 0.34].map((x) =>
-        [-0.37, 0.37].map((z) => (
-          <Wheel key={`${x}-${z}`} position={[x, 0.24, z]} radius={0.22} width={0.16} spin={x > 0 ? 1.1 : -1.1} />
-        )),
-      )}
-      <mesh position={[0.3, 0.62, 0]}>
-        <cylinderGeometry args={[0.008, 0.008, 0.36, 6]} />
-        <meshStandardMaterial color="#bdbdbd" metalness={0.9} roughness={0.3} />
-      </mesh>
-      <Led color="#39ff14" position={[0.3, 0.82, 0]} size={0.03} />
-      <SensorWaves position={[0.55, 0.44, 0]} />
-      <mesh position={[0.02, 0.7, 0]}>
-        <boxGeometry args={[0.18, 0.045, 0.22]} />
-        <meshStandardMaterial color="#2e2e2e" metalness={0.6} roughness={0.35} />
-      </mesh>
+      <group ref={body}>
+        <RoundedBox args={[0.98, 0.22, 0.64]} radius={0.06} smoothness={3} position={[0, 0.42, 0]}>
+          <meshStandardMaterial color="#FFC107" metalness={0.4} roughness={0.34} />
+        </RoundedBox>
+        <mesh position={[0, 0.29, 0]}>
+          <boxGeometry args={[0.8, 0.12, 0.5]} />
+          <meshStandardMaterial color="#141414" metalness={0.5} roughness={0.5} />
+        </mesh>
+        <RoundedBox args={[0.5, 0.18, 0.44]} radius={0.05} smoothness={3} position={[-0.04, 0.58, 0]}>
+          <meshStandardMaterial color="#1b1b1b" metalness={0.5} roughness={0.4} />
+        </RoundedBox>
+        <mesh position={[0.42, 0.45, 0]}>
+          <boxGeometry args={[0.16, 0.12, 0.5]} />
+          <meshStandardMaterial color="#111111" metalness={0.6} roughness={0.35} />
+        </mesh>
+        <mesh position={[0.5, 0.4, 0.19]}>
+          <cylinderGeometry args={[0.045, 0.045, 0.03, 16]} />
+          <meshStandardMaterial
+            color={headlights ? "#00e5ff" : "#1e4a52"}
+            emissive="#00c8e0"
+            emissiveIntensity={headlights ? 2.5 : 0.06}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh position={[0.5, 0.4, -0.19]}>
+          <cylinderGeometry args={[0.045, 0.045, 0.03, 16]} />
+          <meshStandardMaterial
+            color={headlights ? "#00e5ff" : "#1e4a52"}
+            emissive="#00c8e0"
+            emissiveIntensity={headlights ? 2.5 : 0.06}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh position={[0.48, 0.29, 0.26]}>
+          <boxGeometry args={[0.04, 0.05, 0.1]} />
+          <meshStandardMaterial
+            color={headlights ? "#fff4c2" : "#6b6655"}
+            emissive="#ffe066"
+            emissiveIntensity={headlights ? 2.6 : 0.04}
+            toneMapped={false}
+          />
+        </mesh>
+        <mesh position={[0.48, 0.29, -0.26]}>
+          <boxGeometry args={[0.04, 0.05, 0.1]} />
+          <meshStandardMaterial
+            color={headlights ? "#fff4c2" : "#6b6655"}
+            emissive="#ffe066"
+            emissiveIntensity={headlights ? 2.6 : 0.04}
+            toneMapped={false}
+          />
+        </mesh>
+        {headlights && (
+          <pointLight
+            position={[0.72, 0.32, 0]}
+            color="#ffe9a8"
+            intensity={1.4}
+            distance={1.4}
+            decay={2}
+          />
+        )}
+        {[-0.34, 0.34].map((x) =>
+          [-0.37, 0.37].map((z) => (
+            <Wheel
+              key={`${x}-${z}`}
+              position={[x, 0.24, z]}
+              radius={0.22}
+              width={0.16}
+              spin={wheelSpin ?? (x > 0 ? 1.1 : -1.1)}
+            />
+          )),
+        )}
+        <mesh position={[0.3, 0.62, 0]}>
+          <cylinderGeometry args={[0.008, 0.008, 0.36, 6]} />
+          <meshStandardMaterial color="#bdbdbd" metalness={0.9} roughness={0.3} />
+        </mesh>
+        <Led color="#39ff14" position={[0.3, 0.82, 0]} size={0.03} />
+        <SensorWaves position={[0.55, 0.44, 0]} active={sensors} />
+        <mesh position={[0.02, 0.7, 0]}>
+          <boxGeometry args={[0.18, 0.045, 0.22]} />
+          <meshStandardMaterial color="#2e2e2e" metalness={0.6} roughness={0.35} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -1073,10 +1260,12 @@ export function LabModel({
   id,
   children,
   explode = 0,
+  simulation,
 }: {
   id: string;
   children?: ReactNode;
   explode?: number;
+  simulation?: LabSimulation;
 }) {
   switch (id) {
     case "arduino-lab":
@@ -1084,13 +1273,15 @@ export function LabModel({
     case "nano-lab":
       return <NanoBotModel>{children}</NanoBotModel>;
     case "esp32-lab":
-      return <Esp32Model>{children}</Esp32Model>;
+      return <Esp32Model simulation={simulation}>{children}</Esp32Model>;
     case "protocol-explorer":
       return <ProtocolModel>{children}</ProtocolModel>;
     case "electronics-101":
-      return <ElectronicsModel>{children}</ElectronicsModel>;
+      return (
+        <ElectronicsModel simulation={simulation}>{children}</ElectronicsModel>
+      );
     case "roverkit-lab":
-      return <RoverModel>{children}</RoverModel>;
+      return <RoverModel simulation={simulation}>{children}</RoverModel>;
     case "how-its-wired":
       return <WiringModel>{children}</WiringModel>;
     case "wokwi-lab":
@@ -1116,7 +1307,9 @@ export function LabModel({
     case "mlcrunch-lab":
       return <AlgorithmModel>{children}</AlgorithmModel>;
     case "christmas-electronics-lab":
-      return <ElectronicsModel>{children}</ElectronicsModel>;
+      return (
+        <ElectronicsModel simulation={simulation}>{children}</ElectronicsModel>
+      );
     case "well-kept-secrets-lab":
       return <SystemDesignModel>{children}</SystemDesignModel>;
     case "os-visualized-lab":

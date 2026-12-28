@@ -5,11 +5,13 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Boxes, Play, Star } from "lucide-react";
+import { ArrowUpRight, Boxes, Play } from "lucide-react";
 import type { Lab } from "@/src/lib/labs";
 import { LabGlyph } from "@/components/shared/icons";
 import { Lab3DPreview } from "@/components/laboratories/lab-3d-preview";
 import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
+import { Button, LikeButton } from "@/components/shared/action-button";
+import { TiltCard } from "@/components/shared/tilt-card";
 import { useApp } from "@/src/lib/store/app-provider";
 import { cn } from "@/src/lib/utils";
 
@@ -38,9 +40,10 @@ export function LabCard({
   }
 
   return (
-    <div
+    <TiltCard
+      maxTilt={4}
       className={cn(
-        "lab-card-group group/card relative grid h-full gap-3 rounded-[26px] border border-ink/[0.08] bg-white p-3 transition-all duration-500 hover:-translate-y-1 hover:border-spark-dark/40 hover:shadow-card xl:grid-cols-[42%_minmax(0,1fr)] xl:gap-4 xl:p-3.5",
+        "lab-card-group group/card relative grid h-full gap-3 rounded-[26px] border border-ink/[0.08] bg-white p-3 transition-[border-color,box-shadow] duration-500 hover:border-spark-dark/40 hover:shadow-card xl:grid-cols-[42%_minmax(0,1fr)] xl:gap-4 xl:p-3.5",
         className,
       )}
     >
@@ -50,20 +53,16 @@ export function LabCard({
           onExpand={() => setViewerOpen(true)}
           className="relative h-full w-full"
         />
-        <button
-          onClick={() => toggleFavorite("lab", lab.id)}
-          className="absolute right-1.5 top-1.5 z-40 flex h-7 w-7 items-center justify-center rounded-full border border-white/70 bg-white/85 text-ink-muted/60 backdrop-blur transition-colors hover:text-ink"
-          aria-label={
-            favorite ? "Remove lab from favorites" : "Add lab to favorites"
-          }
-        >
-          <Star
-            className={cn(
-              "h-3.5 w-3.5",
-              favorite && "fill-current text-spark-dark",
-            )}
+        <span className="absolute right-1.5 top-1.5 z-40">
+          <LikeButton
+            active={favorite}
+            onToggle={() => toggleFavorite("lab", lab.id)}
+            label="Add lab to favorites"
+            activeLabel="Remove lab from favorites"
+            variant="secondary"
+            className="h-8 w-8 border-white/70 bg-white/85 backdrop-blur"
           />
-        </button>
+        </span>
       </div>
 
       <div className="flex min-w-0 flex-col px-1 pb-1 xl:py-1 xl:pl-0 xl:pr-1.5">
@@ -109,23 +108,28 @@ export function LabCard({
             Lab online
           </span>
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setViewerOpen(true)}
-              className="lab-btn-secondary"
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Boxes className="h-3.5 w-3.5" />}
+              tooltip={`Open 3D preview of ${lab.name}`}
               aria-label={`Open 3D preview of ${lab.name}`}
+              onClick={() => setViewerOpen(true)}
+              className="px-3"
             >
-              <Boxes className="lab-btn-secondary__icon h-3.5 w-3.5" />
               3D
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              icon={<Play className="h-3 w-3 fill-current" />}
+              arrow
+              shine
+              tooltip={`Enter ${lab.name}`}
               onClick={enterLab}
-              className="lab-btn-primary"
             >
-              <Play className="lab-btn-primary__icon h-3 w-3 fill-current" />
               Enter Lab
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -208,6 +212,6 @@ export function LabCard({
           </AnimatePresence>,
           document.body,
         )}
-    </div>
+    </TiltCard>
   );
 }

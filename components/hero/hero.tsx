@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Play, Sparkles } from "lucide-react";
+import { Check, Play, Sparkles } from "lucide-react";
 import { CampusExplorer } from "@/components/campus/campus-explorer";
-import { buttonClass } from "@/components/shared/button";
+import { ButtonLink } from "@/components/shared/action-button";
 import { cn } from "@/src/lib/utils";
 
 function LetterReveal({
@@ -112,21 +111,29 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.92 }}
             className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            <Link
+            <ButtonLink
               href="/playground"
-              className={buttonClass("primary", "lg", "w-full sm:w-auto")}
+              size="lg"
+              magnetic
+              shine
+              arrow
+              icon={<Play className="h-4 w-4 fill-current" />}
+              className="w-full sm:w-auto"
+              tooltip="Open the 22-lab playground"
             >
-              <Play className="h-4 w-4 fill-current" />
               EXPLORE PLAYGROUND
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
               href="/tools"
-              className={buttonClass("outline", "lg", "w-full sm:w-auto")}
+              variant="outline"
+              size="lg"
+              magnetic
+              arrow
+              className="w-full sm:w-auto"
+              tooltip="Browse 16 tools and platforms"
             >
               DISCOVER TOOLS
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            </ButtonLink>
           </motion.div>
 
           <motion.div

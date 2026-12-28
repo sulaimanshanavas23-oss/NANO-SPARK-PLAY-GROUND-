@@ -149,6 +149,11 @@ function LabStage({
                 url={labEmbedUrl(lab)}
                 name={lab.name}
                 onLoad={() => onLoaded(lab.id)}
+                sandbox={
+                  PROXIED_LABS.has(lab.id)
+                    ? "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation"
+                    : undefined
+                }
               />
             </div>
           );

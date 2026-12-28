@@ -1,16 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { CircuitBackground } from "@/components/about/circuit-background";
+import { ButtonLink } from "@/components/shared/action-button";
 import { LetterReveal } from "@/components/shared/reveal";
 
 const pills = ["MSME Registered", "StartupTN Recognized"];
 
 export function AboutHero() {
   const reduceMotion = useReducedMotion();
-  const hover = reduceMotion ? undefined : { scale: 1.02 };
-  const tap = reduceMotion ? undefined : { scale: 0.97 };
 
   return (
     <section className="relative overflow-hidden bg-ink py-16 text-white sm:py-20">
@@ -67,23 +65,29 @@ export function AboutHero() {
           transition={{ duration: 0.6, delay: 0.55, ease: "easeOut" }}
           className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-          <motion.a
+          <ButtonLink
             href="#founder"
-            whileHover={hover}
-            whileTap={tap}
-            className="ns-btn ns-btn-yellow w-full sm:w-auto"
+            variant="primary"
+            size="lg"
+            magnetic
+            arrow
+            shine
+            className="w-full sm:w-auto"
+            tooltip="Jump to the founder story"
           >
             Meet the Founder
-            <ArrowRight className="h-4 w-4" />
-          </motion.a>
-          <motion.a
+          </ButtonLink>
+          <ButtonLink
             href="#vision"
-            whileHover={hover}
-            whileTap={tap}
-            className="ns-btn ns-btn-outline-light w-full sm:w-auto"
+            variant="outlineLight"
+            size="lg"
+            magnetic
+            arrow
+            className="w-full sm:w-auto"
+            tooltip="Read the founder's vision"
           >
             Founder&apos;s Vision
-          </motion.a>
+          </ButtonLink>
         </motion.div>
       </div>
     </section>

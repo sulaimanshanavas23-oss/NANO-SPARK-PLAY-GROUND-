@@ -384,7 +384,7 @@ export function FeedbackForm() {
                     exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
                     transition={{ duration: 0.25 }}
                     role="alert"
-                    className="mt-4 flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-[12.5px] font-medium text-red-600"
+                    className="ui-shake mt-4 flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-[12.5px] font-medium text-red-600"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{error}</span>

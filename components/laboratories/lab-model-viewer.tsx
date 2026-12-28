@@ -8,27 +8,38 @@ import {
   type ElementRef,
 } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Canvas, useThree } from "@react-three/fiber";
 import { ContactShadows, Html, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import {
-  ArrowRight,
   Boxes,
   Info,
   Layers,
+  Lightbulb,
   Loader2,
   Move3D,
   Play,
+  Radar,
   Rotate3D,
   RotateCcw,
-  Star,
   X,
   ZoomIn,
 } from "lucide-react";
-import { LabModel } from "@/components/campus/lab-models";
+import {
+  LabModel,
+  type LabSimulation,
+} from "@/components/campus/lab-models";
+import {
+  Button,
+  ButtonLink,
+  CopyButton,
+  LikeButton,
+  PlayPauseButton,
+  ShareButton,
+  Stepper,
+} from "@/components/shared/action-button";
 import { LabGlyph } from "@/components/shared/icons";
 import { getLabComponents, type LabHotspot } from "@/src/data/labComponents";
 import { protocols } from "@/src/data/protocols";
@@ -91,12 +102,28 @@ function CameraFocusController({
   return null;
 }
 
+const ROVER_LABS = new Set(["roverkit-lab"]);
+const ELECTRONICS_LABS = new Set([
+  "electronics-101",
+  "christmas-electronics-lab",
+]);
+const DEFAULT_SIMULATION: LabSimulation = {
+  drive: 0,
+  steering: 0,
+  headlights: true,
+  sensors: true,
+  ledRed: true,
+  ledYellow: true,
+};
+
 function ViewerScene({
   lab,
   explode,
+  simulation,
 }: {
   lab: Lab;
   explode: number;
+  simulation?: LabSimulation;
 }) {
   return (
     <>
@@ -120,7 +147,7 @@ function ViewerScene({
       />
 
       <group position={[0, -0.22, 0]}>
-        <LabModel id={lab.id} explode={explode} />
+        <LabModel id={lab.id} explode={explode} simulation={simulation} />
       </group>
 
       <group position={[0, -0.6, 0]}>
@@ -173,6 +200,15 @@ export function LabModelViewer({
   const [autoRotate, setAutoRotate] = useState(true);
   const [rotationSpeed, setRotationSpeed] = useState(55);
   const [explode, setExplode] = useState(0);
+  const [simulation, setSimulation] = useState<LabSimulation>(DEFAULT_SIMULATION);
+  const isRover = ROVER_LABS.has(lab.id);
+  const isElectronics = ELECTRONICS_LABS.has(lab.id);
+  const labUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/playground?lab=${lab.id}&embed=1`
+      : `/playground?lab=${lab.id}&embed=1`;
+  const updateSimulation = (patch: Partial<LabSimulation>) =>
+    setSimulation((current) => ({ ...current, ...patch }));
   const [focusTarget, setFocusTarget] = useState<
     [number, number, number] | null
   >(null);
@@ -217,6 +253,7 @@ export function LabModelViewer({
     setAutoRotate(true);
     setRotationSpeed(55);
     setExplode(0);
+    setSimulation(DEFAULT_SIMULATION);
     setFocusTarget(null);
     setMobilePanel(null);
     setSidebarTab("components");
@@ -477,6 +514,9 @@ export function LabModelViewer({
                     <ViewerScene
                       lab={lab}
                       explode={explode}
+                      simulation={
+                        isRover || isElectronics ? simulation : undefined
+                      }
                     />
                   </Suspense>
                   <OrbitControls
@@ -546,6 +586,120 @@ export function LabModelViewer({
                       className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#FFC107]"
                       aria-label="Explode vehicle view"
                     />
+                  </div>
+                )}
+
+                {isRover && (
+                  <div className="absolute right-3 top-14 z-10 w-[220px] rounded-2xl border border-white/12 bg-black/65 p-3 shadow-xl backdrop-blur sm:top-3 sm:right-3">
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                      Rover simulator
+                    </p>
+                    <div className="mt-2 space-y-2">
+                      <Stepper
+                        label="Speed"
+                        value={simulation.drive ?? 0}
+                        min={-1}
+                        max={1}
+                        step={0.25}
+                        onChange={(drive) => updateSimulation({ drive })}
+                        format={(value) => `${Math.round(value * 100)}%`}
+                      />
+                      <Stepper
+                        label="Steering"
+                        value={simulation.steering ?? 0}
+                        min={-1}
+                        max={1}
+                        step={0.25}
+                        onChange={(steering) => updateSimulation({ steering })}
+                        format={(value) =>
+                          value === 0
+                            ? "Center"
+                            : `${value < 0 ? "L" : "R"} ${Math.round(Math.abs(value) * 100)}%`
+                        }
+                      />
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <PlayPauseButton
+                        playing={(simulation.drive ?? 0) !== 0}
+                        onToggle={() =>
+                          updateSimulation({
+                            drive: (simulation.drive ?? 0) === 0 ? 0.5 : 0,
+                          })
+                        }
+                        playLabel="Drive"
+                        pauseLabel="Stop"
+                        tooltip="Start or stop the rover"
+                        variant={(simulation.drive ?? 0) !== 0 ? "primary" : "secondary"}
+                        className="px-2.5"
+                      />
+                      <Button
+                        variant={simulation.headlights ? "primary" : "secondary"}
+                        size="sm"
+                        icon={<Lightbulb className="h-3.5 w-3.5" />}
+                        onClick={() =>
+                          updateSimulation({
+                            headlights: !simulation.headlights,
+                          })
+                        }
+                        aria-pressed={Boolean(simulation.headlights)}
+                        tooltip="Toggle headlights"
+                        className="px-2.5"
+                      >
+                        Lights
+                      </Button>
+                      <Button
+                        variant={simulation.sensors ? "primary" : "secondary"}
+                        size="sm"
+                        icon={<Radar className="h-3.5 w-3.5" />}
+                        onClick={() =>
+                          updateSimulation({ sensors: !simulation.sensors })
+                        }
+                        aria-pressed={Boolean(simulation.sensors)}
+                        tooltip="Toggle ultrasonic sensor waves"
+                        className="px-2.5"
+                      >
+                        Sensors
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {isElectronics && (
+                  <div className="absolute right-3 top-14 z-10 w-[200px] rounded-2xl border border-white/12 bg-black/65 p-3 shadow-xl backdrop-blur sm:top-3 sm:right-3">
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                      Circuit controls
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <Button
+                        variant={simulation.ledRed ? "primary" : "secondary"}
+                        size="sm"
+                        onClick={() =>
+                          updateSimulation({ ledRed: !simulation.ledRed })
+                        }
+                        aria-pressed={Boolean(simulation.ledRed)}
+                        tooltip="Toggle the red LED"
+                        className="px-2.5"
+                      >
+                        Red LED
+                      </Button>
+                      <Button
+                        variant={simulation.ledYellow ? "primary" : "secondary"}
+                        size="sm"
+                        onClick={() =>
+                          updateSimulation({
+                            ledYellow: !simulation.ledYellow,
+                          })
+                        }
+                        aria-pressed={Boolean(simulation.ledYellow)}
+                        tooltip="Toggle the yellow LED"
+                        className="px-2.5"
+                      >
+                        Yellow LED
+                      </Button>
+                    </div>
+                    <p className="mt-2 text-[9px] leading-snug text-white/40">
+                      LED changes also change the signal pulse along each wire.
+                    </p>
                   </div>
                 )}
 
@@ -640,31 +794,49 @@ export function LabModelViewer({
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite("lab", lab.id)}
-                    className={cn(
-                      "flex h-11 w-11 items-center justify-center rounded-full border transition-colors",
-                      favorite
-                        ? "border-spark-yellow/60 bg-spark-yellow/15 text-spark-yellow"
-                        : "border-white/15 text-white/60 hover:bg-white/10 hover:text-white",
-                    )}
-                    aria-label={
-                      favorite
-                        ? "Remove lab from favorites"
-                        : "Add lab to favorites"
-                    }
-                  >
-                    <Star className={cn("h-4 w-4", favorite && "fill-current")} />
-                  </button>
-                  <Link
+                  <CopyButton
+                    value={labUrl}
+                    iconOnly
+                    label="Copy lab link"
+                    copiedLabel="Copied"
+                    tooltip="Copy lab link"
+                    variant="outlineLight"
+                    size="md"
+                    className="h-11 w-11 rounded-full"
+                  />
+                  <ShareButton
+                    url={labUrl}
+                    title={`${config.title} · Nano Spark Playground`}
+                    iconOnly
+                    label="Share lab"
+                    tooltip="Share this lab"
+                    variant="outlineLight"
+                    size="md"
+                    className="h-11 w-11 rounded-full"
+                  />
+                  <LikeButton
+                    active={favorite}
+                    onToggle={() => toggleFavorite("lab", lab.id)}
+                    label="Add lab to favorites"
+                    activeLabel="Remove lab from favorites"
+                    variant="outlineLight"
+                    size="icon"
+                    className="h-11 w-11"
+                  />
+                  <ButtonLink
                     href={`/playground?lab=${lab.id}&embed=1`}
                     onClick={onClose}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-spark-yellow px-6 text-[13px] font-bold text-ink shadow-[0_10px_30px_-10px_rgba(255,193,7,0.8)] transition-transform hover:-translate-y-0.5"
+                    variant="primary"
+                    size="lg"
+                    icon={<Play className="h-3.5 w-3.5 fill-current" />}
+                    arrow
+                    shine
+                    magnetic
+                    tooltip="Open this lab in the playground"
+                    className="font-bold"
                   >
-                    <Play className="h-3.5 w-3.5 fill-current" /> Enter lab
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                    Enter lab
+                  </ButtonLink>
                 </div>
               </div>
             </div>

@@ -25,6 +25,7 @@ import { assets } from "@/src/lib/assets";
 import { useApp } from "@/src/lib/store/app-provider";
 import { LabGlyph } from "@/components/shared/icons";
 import { buttonClass } from "@/components/shared/button";
+import { ButtonLink, LikeButton } from "@/components/shared/action-button";
 import { cn } from "@/src/lib/utils";
 
 function formatDate(value: string) {
@@ -204,7 +205,7 @@ export function DashboardView() {
 
       <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: "Labs explored", value: `${explored}/7`, icon: Compass },
+          { label: "Labs explored", value: `${explored}/${labs.length}`, icon: Compass },
           { label: "Lab visits", value: `${totalVisits}`, icon: Flame },
           { label: "Average progress", value: `${average}%`, icon: TrendingUp },
           {
@@ -238,7 +239,7 @@ export function DashboardView() {
                 Learning progress
               </p>
               <h2 className="mt-1 font-display text-xl font-semibold">
-                The Twenty-two labs
+                All {labs.length} labs
               </h2>
             </div>
             <Link
@@ -276,9 +277,9 @@ export function DashboardView() {
                         {entry ? `${entry.percent}%` : "Not started"}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-ink/10">
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10">
                       <div
-                        className="h-full rounded-full bg-spark-yellow transition-all duration-500"
+                        className="ui-liquid h-full rounded-full bg-spark-yellow transition-all duration-500"
                         style={{ width: `${entry?.percent ?? 0}%` }}
                       />
                     </div>
@@ -312,13 +313,17 @@ export function DashboardView() {
               </p>
               <p className="text-[10px] text-white/45">{nextLab.tagline}</p>
             </div>
-            <Link
+            <ButtonLink
               href={`/playground?lab=${nextLab.id}`}
-              className={buttonClass("primary", "sm", "shrink-0")}
+              variant="primary"
+              size="sm"
+              arrow
+              shine
+              className="shrink-0"
+              tooltip={progress[nextLab.id] ? "Resume this lab" : "Start this lab"}
             >
-              {progress[nextLab.id] ? "Resume" : "Start lab"}{" "}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              {progress[nextLab.id] ? "Resume" : "Start lab"}
+            </ButtonLink>
           </div>
         </div>
 
@@ -362,13 +367,14 @@ export function DashboardView() {
                     >
                       {lab.name}
                     </Link>
-                    <button
-                      onClick={() => toggleFavorite("lab", lab.id)}
-                      className="text-spark-dark"
-                      aria-label={`Remove ${lab.name} from favourites`}
-                    >
-                      <Star className="h-3 w-3 fill-current" />
-                    </button>
+                    <LikeButton
+                      active
+                      onToggle={() => toggleFavorite("lab", lab.id)}
+                      label={`Remove ${lab.name} from favourites`}
+                      activeLabel={`Remove ${lab.name} from favourites`}
+                      size="icon"
+                      className="h-7 w-7 text-spark-dark"
+                    />
                   </div>
                 ))}
                 {favoriteTools.map((tool) => (
@@ -388,13 +394,14 @@ export function DashboardView() {
                     >
                       {tool.name}
                     </Link>
-                    <button
-                      onClick={() => toggleFavorite("tool", tool.id)}
-                      className="text-spark-dark"
-                      aria-label={`Remove ${tool.name} from favourites`}
-                    >
-                      <Star className="h-3 w-3 fill-current" />
-                    </button>
+                    <LikeButton
+                      active
+                      onToggle={() => toggleFavorite("tool", tool.id)}
+                      label={`Remove ${tool.name} from favourites`}
+                      activeLabel={`Remove ${tool.name} from favourites`}
+                      size="icon"
+                      className="h-7 w-7 text-spark-dark"
+                    />
                   </div>
                 ))}
               </div>

@@ -186,7 +186,16 @@ function SceneCleanup() {
   return null;
 }
 
-function Ground({ quality }: { quality: SceneQuality }) {
+export type CampusTheme = "day" | "night";
+
+function Ground({
+  quality,
+  theme,
+}: {
+  quality: SceneQuality;
+  theme: CampusTheme;
+}) {
+  const night = theme === "night";
   return (
     <group>
       <mesh
@@ -195,17 +204,21 @@ function Ground({ quality }: { quality: SceneQuality }) {
         receiveShadow
       >
         <circleGeometry args={[60, 72]} />
-        <meshStandardMaterial color="#f7f6f1" roughness={0.96} metalness={0} />
+        <meshStandardMaterial
+          color={night ? "#151a24" : "#f7f6f1"}
+          roughness={0.96}
+          metalness={0}
+        />
       </mesh>
       <Grid
         position={[0, -0.02, 0]}
         args={[60, 60]}
         cellSize={0.6}
         cellThickness={0.55}
-        cellColor="#d8d4c8"
+        cellColor={night ? "#273042" : "#d8d4c8"}
         sectionSize={3}
         sectionThickness={0.9}
-        sectionColor="#cbc7ba"
+        sectionColor={night ? "#34405a" : "#cbc7ba"}
         fadeDistance={quality === "low" ? 18 : 23}
         fadeStrength={2.4}
         fadeFrom={0}
@@ -605,6 +618,7 @@ function Scene({
   reduceMotion,
   quality,
   modelSpeed,
+  theme,
 }: {
   selectedId: string | null;
   onSelect: (id: string | null) => void;
@@ -617,24 +631,33 @@ function Scene({
   reduceMotion: boolean;
   quality: SceneQuality;
   modelSpeed: number;
+  theme: CampusTheme;
 }) {
   const settings = QUALITY_SETTINGS[quality];
   const size = useThree((state) => state.size);
   const fitDistance = getFitDistance(size, exploded);
+  const night = theme === "night";
+  const sky = night ? "#0d1320" : "#f7f6f1";
 
   return (
     <>
-      <color attach="background" args={["#f7f6f1"]} />
+      <color attach="background" args={[sky]} />
       <fog
         attach="fog"
-        args={["#f7f6f1", fitDistance * 1.15, fitDistance * 2.4]}
+        args={[sky, fitDistance * 1.15, fitDistance * 2.4]}
       />
 
-      <hemisphereLight args={["#ffffff", "#e8e1d2", 0.95]} />
+      <hemisphereLight
+        args={[
+          night ? "#8ea4d6" : "#ffffff",
+          night ? "#1b2030" : "#e8e1d2",
+          night ? 0.5 : 0.95,
+        ]}
+      />
       <directionalLight
-        position={[8, 12, 8]}
-        intensity={2.2}
-        color="#fff3d6"
+        position={night ? [-8, 12, 8] : [8, 12, 8]}
+        intensity={night ? 0.95 : 2.2}
+        color={night ? "#b9c7ff" : "#fff3d6"}
         castShadow={settings.shadows}
         shadow-mapSize={[settings.shadowMap, settings.shadowMap]}
         shadow-camera-left={-16}
@@ -648,18 +671,27 @@ function Scene({
       />
       <directionalLight
         position={[-8, 6, -6]}
-        intensity={0.55}
-        color="#dfe8ff"
+        intensity={night ? 0.3 : 0.55}
+        color={night ? "#ffcf70" : "#dfe8ff"}
       />
+      {night && (
+        <pointLight
+          position={[0, 6, 0]}
+          intensity={18}
+          distance={26}
+          decay={2}
+          color="#ffd166"
+        />
+      )}
 
-      <Ground quality={quality} />
+      <Ground quality={quality} theme={theme} />
       <Pathways exploded={exploded} />
       <group scale={1.35}>
         <CentralHub onReset={onReset} reduceMotion={reduceMotion} />
       </group>
       <ContactShadows
         position={[0, 0.008, 0]}
-        opacity={0.28}
+        opacity={night ? 0.18 : 0.28}
         scale={18}
         blur={2.6}
         far={4}
@@ -724,6 +756,7 @@ export default function CampusCanvas({
   resetSignal = 0,
   reduceMotion = false,
   modelSpeed = 1,
+  theme = "day",
 }: {
   selectedId: string | null;
   onSelect: (id: string | null) => void;
@@ -735,6 +768,7 @@ export default function CampusCanvas({
   resetSignal?: number;
   reduceMotion?: boolean;
   modelSpeed?: number;
+  theme?: CampusTheme;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const quality = useDeviceQuality();
@@ -766,6 +800,7 @@ export default function CampusCanvas({
             reduceMotion={reduceMotion}
             quality={quality}
             modelSpeed={modelSpeed}
+            theme={theme}
           />
         </Suspense>
       </Canvas>

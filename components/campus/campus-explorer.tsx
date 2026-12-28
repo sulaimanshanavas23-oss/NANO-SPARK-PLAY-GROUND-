@@ -3,20 +3,21 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   Boxes,
   Expand,
   Minus,
+  Moon,
   MousePointerClick,
   PackageOpen,
   Plus,
   RotateCcw,
   Rotate3D,
   Sparkles,
+  Sun,
   X,
 } from "lucide-react";
 import { labs } from "@/src/lib/labs";
@@ -24,6 +25,12 @@ import { assets } from "@/src/lib/assets";
 import { LabGlyph } from "@/components/shared/icons";
 import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
 import { useWebGLAvailable } from "@/components/shared/webgl";
+import {
+  Button,
+  ButtonLink,
+  CopyButton,
+  ShareButton,
+} from "@/components/shared/action-button";
 import { cn } from "@/src/lib/utils";
 
 const CampusCanvas = dynamic(() => import("@/components/campus/campus-canvas"), {
@@ -109,6 +116,12 @@ export function CampusExplorer({
   const [rotationSpeed, setRotationSpeed] = useState(0.55);
   const [zoom, setZoom] = useState(0);
   const [resetSignal, setResetSignal] = useState(0);
+  const [theme, setTheme] = useState<"day" | "night">("day");
+  const [shareUrl, setShareUrl] = useState("");
+
+  useEffect(() => {
+    setShareUrl(`${window.location.origin}/`);
+  }, []);
 
   const selectedLab = useMemo(
     () => labs.find((lab) => lab.id === selectedId) ?? null,
@@ -165,6 +178,7 @@ export function CampusExplorer({
             resetSignal={resetSignal}
             reduceMotion={reduceMotion}
             modelSpeed={0.45 + rotationSpeed * 1.2}
+            theme={theme}
           />
         )}
 
@@ -185,15 +199,42 @@ export function CampusExplorer({
 
             <div className="absolute right-4 top-4 z-20 flex items-center gap-2">
               <button
+                onClick={() =>
+                  setTheme((value) => (value === "day" ? "night" : "day"))
+                }
+                className={cn(
+                  "flex h-9 w-9 items-center justify-center rounded-full border shadow-sm backdrop-blur transition-colors",
+                  theme === "night"
+                    ? "border-spark-yellow/40 bg-ink/85 text-spark-yellow"
+                    : "border-ink/10 bg-white/85 text-ink-muted hover:text-ink",
+                )}
+                aria-label={
+                  theme === "day"
+                    ? "Switch to night lighting"
+                    : "Switch to day lighting"
+                }
+                aria-pressed={theme === "night"}
+                title={
+                  theme === "day"
+                    ? "Night mode lighting"
+                    : "Day mode lighting"
+                }
+              >
+                {theme === "day" ? (
+                  <Moon className="h-4 w-4" />
+                ) : (
+                  <Sun className="h-4 w-4" />
+                )}
+              </button>
+              <button
                 onClick={enterFullscreen}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white/85 text-ink-muted shadow-sm backdrop-blur transition-colors hover:text-ink"
                 aria-label="Toggle fullscreen campus"
+                title="Fullscreen"
               >
                 <Expand className="h-4 w-4" />
               </button>
             </div>
-
-
 
             <div className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-ink/90 p-1.5 text-white shadow-2xl backdrop-blur-md">
               <button
@@ -204,6 +245,8 @@ export function CampusExplorer({
                     ? "bg-spark-yellow text-ink"
                     : "text-white/70 hover:bg-white/10 hover:text-white",
                 )}
+                aria-pressed={exploded}
+                title={exploded ? "Assemble labs" : "Explode labs"}
               >
                 {exploded ? (
                   <PackageOpen className="h-3.5 w-3.5" />
@@ -267,6 +310,7 @@ export function CampusExplorer({
                 disabled={zoom === 0}
                 className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30"
                 aria-label="Zoom out"
+                title="Zoom out"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -275,6 +319,7 @@ export function CampusExplorer({
                 disabled={zoom === 4}
                 className="flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30"
                 aria-label="Zoom in"
+                title="Zoom in"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -363,26 +408,38 @@ export function CampusExplorer({
 
                 <div className="mt-5 grid gap-2">
                   {selectedLab.has3D && (
-                    <button
+                    <Button
                       type="button"
+                      variant="dark"
+                      size="md"
+                      fullWidth
+                      icon={<Rotate3D className="h-4 w-4" />}
                       onClick={() => setViewerOpen(true)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-spark-dark"
+                      className="rounded-xl"
                     >
-                      <Rotate3D className="h-4 w-4" /> Explore in 3D
-                    </button>
+                      Explore in 3D
+                    </Button>
                   )}
-                  <Link
+                  <ButtonLink
                     href={`/playground?lab=${selectedLab.id}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-ink/10 bg-white px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-warm"
+                    variant="secondary"
+                    size="md"
+                    fullWidth
+                    arrow
+                    className="rounded-xl"
                   >
-                    Open in playground <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
+                    Open in playground
+                  </ButtonLink>
+                  <ButtonLink
                     href={`/playground?lab=${selectedLab.id}&embed=1`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-spark-dark/25 bg-spark-yellow/10 px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-spark-yellow/25"
+                    variant="primary"
+                    size="md"
+                    fullWidth
+                    icon={<ArrowUpRight className="h-3.5 w-3.5" />}
+                    className="rounded-xl"
                   >
-                    Enter lab <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
+                    Enter lab
+                  </ButtonLink>
                 </div>
               </div>
             </motion.aside>
@@ -404,14 +461,41 @@ export function CampusExplorer({
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-ink-muted">
         <p className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-spark-dark" />
-          Three.js campus - assembled and exploded states
+          Three.js campus - day &amp; night lighting, assembled and exploded
+          states
         </p>
-        <Link
-          href="/explore"
-          className="inline-flex items-center gap-1 font-semibold text-ink transition-colors hover:text-spark-dark"
-        >
-          Explore all labs <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {shareUrl && (
+            <>
+              <CopyButton
+                value={shareUrl}
+                label="Copy link"
+                copiedLabel="Copied"
+                tooltip="Copy campus link"
+                variant="ghost"
+                size="sm"
+              />
+              <ShareButton
+                url={shareUrl}
+                title="Nano Spark Playground · 3D Campus"
+                text="Explore the interactive 3D engineering campus."
+                label="Share"
+                tooltip="Share the 3D campus"
+                variant="ghost"
+                size="sm"
+              />
+            </>
+          )}
+          <ButtonLink
+            href="/explore"
+            variant="ghost"
+            size="sm"
+            arrow
+            className="px-2.5 text-ink"
+          >
+            Explore all labs
+          </ButtonLink>
+        </div>
       </div>
     </div>
   );

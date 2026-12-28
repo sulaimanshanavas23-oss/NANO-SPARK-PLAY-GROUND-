@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/shared/action-button";
 import { Reveal } from "@/components/shared/reveal";
 
 export function GoldCTA() {
@@ -29,16 +28,29 @@ export function GoldCTA() {
               Ambassador Program. Let&apos;s build something brilliant together.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href="/contact" className="ns-btn ns-btn-dark w-full sm:w-auto">
-                Contact Us
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
+              <ButtonLink
                 href="/contact"
-                className="ns-btn ns-btn-outline w-full sm:w-auto"
+                variant="dark"
+                size="lg"
+                magnetic
+                arrow
+                shine
+                className="w-full sm:w-auto"
+                tooltip="Tell us about your school or lab"
               >
-                Explore Careers
-              </Link>
+                Contact Us
+              </ButtonLink>
+              <ButtonLink
+                href="/contact"
+                variant="outline"
+                size="lg"
+                magnetic
+                arrow
+                className="w-full sm:w-auto"
+                tooltip="Partner with Nano Spark"
+              >
+                Partner with us
+              </ButtonLink>
             </div>
           </motion.div>
         </Reveal>

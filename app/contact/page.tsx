@@ -12,6 +12,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
+import { CopyButton } from "@/components/shared/action-button";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -43,10 +44,14 @@ const contactRows = [
   },
 ];
 
-const socials = [
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: Instagram, label: "Instagram", href: "#" },
-  { icon: Youtube, label: "YouTube", href: "#" },
+const socials: {
+  icon: typeof Linkedin;
+  label: string;
+  href: string | null;
+}[] = [
+  { icon: Linkedin, label: "LinkedIn", href: null },
+  { icon: Instagram, label: "Instagram", href: null },
+  { icon: Youtube, label: "YouTube", href: null },
   {
     icon: Github,
     label: "GitHub",
@@ -163,25 +168,32 @@ export default function ContactPage() {
                 <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-muted/60">
                   Find us
                 </p>
-                <div className="mt-2.5 flex gap-2">
-                  {socials.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target={
-                        social.href.startsWith("http") ? "_blank" : undefined
-                      }
-                      rel={
-                        social.href.startsWith("http")
-                          ? "noreferrer noopener"
-                          : undefined
-                      }
-                      aria-label={social.label}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:border-ink hover:bg-ink hover:text-spark-yellow"
-                    >
-                      <social.icon className="h-4 w-4" />
-                    </a>
-                  ))}
+                <div className="mt-2.5 flex items-center gap-2">
+                  {socials.map((social) =>
+                    social.href ? (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label={social.label}
+                        title={`${social.label} — opens in a new tab`}
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 text-ink-muted transition-colors hover:border-ink hover:bg-ink hover:text-spark-yellow"
+                      >
+                        <social.icon className="h-4 w-4" />
+                      </a>
+                    ) : (
+                      <span
+                        key={social.label}
+                        aria-label={`${social.label} — coming soon`}
+                        aria-disabled="true"
+                        title={`${social.label} profile coming soon`}
+                        className="flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full border border-dashed border-ink/10 text-ink-muted/35"
+                      >
+                        <social.icon className="h-4 w-4" />
+                      </span>
+                    ),
+                  )}
                 </div>
               </div>
             </div>
@@ -207,6 +219,22 @@ export default function ContactPage() {
 
           {/* Right column */}
           <div className="flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-ink/[0.07] bg-white px-4 py-3 shadow-soft">
+              <p className="text-[11px] text-ink-muted">
+                Prefer email?{" "}
+                <span className="font-semibold text-ink">
+                  nanospark46@gmail.com
+                </span>
+              </p>
+              <CopyButton
+                value="nanospark46@gmail.com"
+                label="Copy email"
+                copiedLabel="Email copied"
+                tooltip="Copy our email address"
+                variant="outline"
+                size="sm"
+              />
+            </div>
             <ContactForm />
 
             <div className="grid grid-cols-3 gap-3">

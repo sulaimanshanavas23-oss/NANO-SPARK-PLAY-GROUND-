@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -17,6 +17,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const inlineSearchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -29,9 +32,14 @@ export function Navbar() {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        setSearchExpanded(false);
+        setSearchQuery("");
         setSearchOpen(true);
       }
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        setSearchExpanded(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -39,7 +47,19 @@ export function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setSearchExpanded(false);
+    setSearchQuery("");
   }, [pathname]);
+
+  function expandSearch() {
+    setSearchExpanded(true);
+    window.setTimeout(() => inlineSearchRef.current?.focus(), 40);
+  }
+
+  function submitInlineSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSearchOpen(true);
+  }
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -96,13 +116,54 @@ export function Navbar() {
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-1">
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-ink/[0.04] hover:text-ink"
-              aria-label="Search Nano Playground (Command K)"
-            >
-              <Search className="h-4 w-4" />
-            </button>
+            {searchExpanded ? (
+              <form
+                onSubmit={submitInlineSearch}
+                className="ui-search-expand flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-warm/70 pl-3 pr-1"
+                role="search"
+              >
+                <Search className="h-3.5 w-3.5 shrink-0 text-ink-muted" aria-hidden />
+                <input
+                  ref={inlineSearchRef}
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.preventDefault();
+                      setSearchExpanded(false);
+                      setSearchQuery("");
+                    }
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      setSearchOpen(true);
+                    }
+                  }}
+                  placeholder="Search labs, tools…"
+                  aria-label="Search Nano Playground"
+                  className="h-7 w-[112px] border-0 bg-transparent text-[12px] outline-none placeholder:text-ink-muted/60 sm:w-[168px]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchExpanded(false);
+                    setSearchQuery("");
+                  }}
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink"
+                  aria-label="Collapse search"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </form>
+            ) : (
+              <button
+                onClick={expandSearch}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-ink/[0.04] hover:text-ink"
+                aria-label="Search Nano Playground (Command K)"
+                title="Search (Ctrl/⌘ K)"
+              >
+                <Search className="h-4 w-4" />
+              </button>
+            )}
 
             <button
               onClick={() => setMobileOpen(true)}
@@ -116,7 +177,11 @@ export function Navbar() {
         </div>
       </header>
 
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SearchDialog
+        open={searchOpen}
+        initialQuery={searchQuery}
+        onClose={() => setSearchOpen(false)}
+      />
 
       <AnimatePresence>
         {mobileOpen && (
