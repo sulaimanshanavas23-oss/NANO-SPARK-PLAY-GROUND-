@@ -10,6 +10,7 @@ Date: 2026-12-28
 - `isMockLoginEnabled()` requires `NODE_ENV !== "production"` **and** `ADMIN_MOCK_LOGIN === "true"`.
 - Hardcoded secret removed. `getMockSessionSecret()` derives a key from `AUTH_SECRET` (SHA-256 domain-separated) or a random per-process value if absent.
 - `verifyMockSession` and login route use the derived secret.
+- Local dev convenience: when mock login is enabled, clicking Enter Playground routes through `GET /api/auth/mock-login?next=...`, which issues the short-lived mock cookie and redirects back (preserving lab query string); disabled in production, where `/admin` login is required.
 - `.env.example` documents "local development only" and default `false`.
 - Local `.env.local` still has `ADMIN_MOCK_LOGIN=true` for convenience; production ignores it.
 

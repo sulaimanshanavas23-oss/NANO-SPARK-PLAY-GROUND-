@@ -15,8 +15,24 @@ export const metadata: Metadata = {
     "One workspace for all Twenty-two Nano Spark interactive labs — electronics, wiring, robotics, Arduino, ESP32, RoverKit, Wokwi, 3D exploration, algorithms, system design, protocols, AI/ML, cybersecurity, operating systems and SQL.",
 };
 
-export default async function PlaygroundPage() {
-  await requireAdminSession();
+export default async function PlaygroundPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const resolvedSearchParams = await searchParams;
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(resolvedSearchParams)) {
+    if (Array.isArray(value)) {
+      value.forEach((item) => query.append(key, item));
+    } else if (typeof value === "string") {
+      query.set(key, value);
+    }
+  }
+  const queryString = query.toString();
+  await requireAdminSession(
+    queryString ? `/playground?${queryString}` : "/playground",
+  );
 
   return (
     <>

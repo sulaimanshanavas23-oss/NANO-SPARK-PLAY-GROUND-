@@ -8,7 +8,10 @@ import {
   verifySessionToken,
   type AdminSessionPayload,
 } from "@/src/lib/auth/session";
-import { verifyMockSession } from "@/src/lib/auth/mock-session";
+import {
+  isMockLoginEnabled,
+  verifyMockSession,
+} from "@/src/lib/auth/mock-session";
 
 export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   const cookieStore = await cookies();
@@ -34,8 +37,15 @@ export async function getAdminSession(): Promise<AdminSessionPayload | null> {
   return session;
 }
 
-export async function requireAdminSession(): Promise<AdminSessionPayload> {
+export async function requireAdminSession(
+  nextPath = "/playground",
+): Promise<AdminSessionPayload> {
   const session = await getAdminSession();
-  if (!session) redirect("/admin?next=/playground");
+  if (!session) {
+    if (isMockLoginEnabled()) {
+      redirect(`/api/auth/mock-login?next=${encodeURIComponent(nextPath)}`);
+    }
+    redirect(`/admin?next=${encodeURIComponent(nextPath)}`);
+  }
   return session;
 }
