@@ -7,7 +7,7 @@ export const MOCK_PASSWORD_VERSION = "mocklogin";
 let cachedSecret: Promise<string> | null = null;
 
 export function isMockLoginEnabled(): boolean {
-  return process.env.ADMIN_MOCK_LOGIN !== "false";
+  return process.env.ADMIN_MOCK_LOGIN !== "disabled";
 }
 
 export function getMockSessionSecret(): Promise<string> {

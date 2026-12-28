@@ -45,4 +45,4 @@ These are documented rather than invented.
 - 3D: React Three Fiber + Drei; procedural lab models in `components/campus/lab-models.tsx`; optional GLB overlay via `model-viewer`.
 - State: `src/lib/store/app-provider.tsx` (localStorage + optional Supabase sync).
 - Button system: new shared `components/shared/action-button.tsx`; legacy `components/shared/button.tsx` (`buttonClass`) retained for admin/forms compatibility.
-- Auth: admin HMAC cookie session (`src/lib/auth/session.ts`); mock login currently enabled by default so clicking Enter Playground auto-signs in (set `ADMIN_MOCK_LOGIN=false` to restore real admin login); student cloud sync via Supabase RLS.
+- Auth: admin HMAC cookie session (`src/lib/auth/session.ts`); mock login currently enabled by default so clicking Enter Playground auto-signs in (set `ADMIN_MOCK_LOGIN=disabled` to restore real admin login); student cloud sync via Supabase RLS.
