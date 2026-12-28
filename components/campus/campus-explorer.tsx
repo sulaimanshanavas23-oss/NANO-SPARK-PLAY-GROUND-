@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -25,12 +25,7 @@ import { assets } from "@/src/lib/assets";
 import { LabGlyph } from "@/components/shared/icons";
 import { LabModelViewer } from "@/components/laboratories/lab-model-viewer";
 import { useWebGLAvailable } from "@/components/shared/webgl";
-import {
-  Button,
-  ButtonLink,
-  CopyButton,
-  ShareButton,
-} from "@/components/shared/action-button";
+import { Button, ButtonLink } from "@/components/shared/action-button";
 import { cn } from "@/src/lib/utils";
 
 const CampusCanvas = dynamic(() => import("@/components/campus/campus-canvas"), {
@@ -117,11 +112,6 @@ export function CampusExplorer({
   const [zoom, setZoom] = useState(0);
   const [resetSignal, setResetSignal] = useState(0);
   const [theme, setTheme] = useState<"day" | "night">("day");
-  const [shareUrl, setShareUrl] = useState("");
-
-  useEffect(() => {
-    setShareUrl(`${window.location.origin}/`);
-  }, []);
 
   const selectedLab = useMemo(
     () => labs.find((lab) => lab.id === selectedId) ?? null,
@@ -464,38 +454,15 @@ export function CampusExplorer({
           Three.js campus - day &amp; night lighting, assembled and exploded
           states
         </p>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {shareUrl && (
-            <>
-              <CopyButton
-                value={shareUrl}
-                label="Copy link"
-                copiedLabel="Copied"
-                tooltip="Copy campus link"
-                variant="ghost"
-                size="sm"
-              />
-              <ShareButton
-                url={shareUrl}
-                title="Nano Spark Playground · 3D Campus"
-                text="Explore the interactive 3D engineering campus."
-                label="Share"
-                tooltip="Share the 3D campus"
-                variant="ghost"
-                size="sm"
-              />
-            </>
-          )}
-          <ButtonLink
-            href="/explore"
-            variant="ghost"
-            size="sm"
-            arrow
-            className="px-2.5 text-ink"
-          >
-            Explore all labs
-          </ButtonLink>
-        </div>
+        <ButtonLink
+          href="/explore"
+          variant="ghost"
+          size="sm"
+          arrow
+          className="px-2.5 text-ink"
+        >
+          Explore all labs
+        </ButtonLink>
       </div>
     </div>
   );

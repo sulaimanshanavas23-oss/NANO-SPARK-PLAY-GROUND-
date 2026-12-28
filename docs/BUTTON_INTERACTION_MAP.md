@@ -22,14 +22,14 @@ Styling: `.ui-btn*`, `.ui-ripple`, `.ui-shake`, `.ui-tooltip`, `.ui-tilt`, `.ui-
 | Campus | Explode/Assemble | Existing state; added `aria-pressed` + tooltip | Exploded campus view | Improved |
 | Campus | Reset, auto-rotate, zoom, fullscreen | Existing controls; tooltips/titles and labels confirmed | Camera control | Improved |
 | Campus | Lab side panel buttons | Explore in 3D (dark Button), Open in playground (secondary ButtonLink, arrow), Enter lab (primary ButtonLink) | Open selected lab | Implemented |
-| Campus footer | Copy link / Share | CopyButton + ShareButton (Web Share/clipboard fallback) + Explore all labs ButtonLink | Share campus | Implemented |
+| Campus footer | Explore all labs | Ghost ButtonLink with arrow slide | Browse all labs | Implemented |
 | Lab cards (`components/laboratories/lab-card.tsx`) | Card surface | TiltCard (maxTilt 4), spotlight | Tactile card interaction | Implemented |
 | Lab cards | Favorite star | LikeButton with burst + aria-pressed | Save lab | Implemented |
 | Lab cards | 3D button | Secondary Button, tooltip, icon | Open 3D viewer | Implemented |
 | Lab cards | Enter Lab | Primary Button, arrow, shine, tooltip | Open lab workspace | Implemented |
 | 3D Viewer (`components/laboratories/lab-model-viewer.tsx`) | Rover simulator | Speed & Steering Stepper, Drive/Stop PlayPauseButton, Lights/Sensors toggle Buttons | Interactive rover model | Implemented |
 | 3D Viewer | Circuit controls | Red LED / Yellow LED toggle Buttons; LEDs + wire signal pulse react | Interactive electronics model | Implemented |
-| 3D Viewer | Copy link / Share / Favorite | CopyButton, ShareButton, LikeButton (icon buttons, tooltips) | Share/save lab | Implemented |
+| 3D Viewer | Favorite | LikeButton (icon button, tooltip) | Save lab | Implemented |
 | 3D Viewer | Enter lab | Primary ButtonLink, magnetic, arrow, shine | Open lab with embed | Implemented |
 | 3D Viewer | Hotspots/protocol/legend | Existing interactions unchanged; orbit controls + reset retained | Model inspection | Existing |
 | Tools (`components/tool-stations/tools-explorer.tsx`) | Favorite | LikeButton | Save tool | Implemented |

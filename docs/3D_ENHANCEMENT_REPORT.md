@@ -49,7 +49,7 @@ export type LabSimulation = {
 - Rover labs get a compact "Rover simulator" panel: Speed/Steering `Stepper`s, Drive/Stop `PlayPauseButton`, Lights and Sensors toggle buttons.
 - Electronics labs get "Circuit controls": Red LED / Yellow LED toggle buttons and an explanatory note.
 - Simulation state resets when the viewer opens; auto-rotate and rotation speed UI retained.
-- Added Copy link / Share / Like / Enter lab actions in the viewer footer, with sandboxed lab links consistent with the workspace.
+- Added Like / Enter lab actions in the viewer footer, with sandboxed lab links consistent with the workspace.
 
 ## Performance / motion notes
 - All new per-frame logic uses `useFrame` only where required (rover, wire pulse, sensor waves), with delta-time clamping and conditional point light only when enabled.

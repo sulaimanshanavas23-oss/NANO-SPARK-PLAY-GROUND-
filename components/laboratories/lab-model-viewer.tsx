@@ -34,10 +34,8 @@ import {
 import {
   Button,
   ButtonLink,
-  CopyButton,
   LikeButton,
   PlayPauseButton,
-  ShareButton,
   Stepper,
 } from "@/components/shared/action-button";
 import { LabGlyph } from "@/components/shared/icons";
@@ -203,10 +201,6 @@ export function LabModelViewer({
   const [simulation, setSimulation] = useState<LabSimulation>(DEFAULT_SIMULATION);
   const isRover = ROVER_LABS.has(lab.id);
   const isElectronics = ELECTRONICS_LABS.has(lab.id);
-  const labUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/playground?lab=${lab.id}&embed=1`
-      : `/playground?lab=${lab.id}&embed=1`;
   const updateSimulation = (patch: Partial<LabSimulation>) =>
     setSimulation((current) => ({ ...current, ...patch }));
   const [focusTarget, setFocusTarget] = useState<
@@ -794,26 +788,6 @@ export function LabModelViewer({
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <CopyButton
-                    value={labUrl}
-                    iconOnly
-                    label="Copy lab link"
-                    copiedLabel="Copied"
-                    tooltip="Copy lab link"
-                    variant="outlineLight"
-                    size="md"
-                    className="h-11 w-11 rounded-full"
-                  />
-                  <ShareButton
-                    url={labUrl}
-                    title={`${config.title} · Nano Spark Playground`}
-                    iconOnly
-                    label="Share lab"
-                    tooltip="Share this lab"
-                    variant="outlineLight"
-                    size="md"
-                    className="h-11 w-11 rounded-full"
-                  />
                   <LikeButton
                     active={favorite}
                     onToggle={() => toggleFavorite("lab", lab.id)}

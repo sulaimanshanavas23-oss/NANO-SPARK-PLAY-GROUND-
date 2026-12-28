@@ -5,8 +5,8 @@ Date: 2026-12-28
 ## What changed
 - **Consistent action system:** Introduced `Button` / `ButtonLink` and helper controls (copy, share, like, play/pause, stepper) with shared hover, press, focus, loading, success and error states. Yellow remains selective (primary CTAs, active states); body surfaces stay white/warm with ink text.
 - **Search discoverability:** Navbar search now expands inline on click, supports typing and Enter to open results, keeps Ctrl/Cmd+K, and collapses on Escape. Search dialog closes on Escape and pre-fills the typed query.
-- **3D campus usability:** Added Day/Night lighting toggle (a real scene change, not a site-wide theme), plus tooltips/titles and `aria-pressed` on icon controls. Share/copy actions added below the stage where they cannot be clipped.
-- **3D lab viewer interactivity:** Added rover driving controls (speed, steering, drive/stop, headlights, sensors) and electronics circuit toggles (red/yellow LED + signal pulse on wires), plus copy/share/favorite actions and an upgraded Enter lab CTA.
+- **3D campus usability:** Added Day/Night lighting toggle (a real scene change, not a site-wide theme), plus tooltips/titles and `aria-pressed` on icon controls.
+- **3D lab viewer interactivity:** Added rover driving controls (speed, steering, drive/stop, headlights, sensors) and electronics circuit toggles (red/yellow LED + signal pulse on wires), plus a favorite action and an upgraded Enter lab CTA.
 - **Feedback & forms:** Contact submission now shows Confetti on success and shakes validation errors; feedback errors also shake. Contact form submit uses shared loading button.
 - **Dashboard clarity:** Fixed the incorrect `/7` lab-count denominator, dynamic lab-count heading, thicker progress bars with subtle liquid sheen, shared Resume/Start CTA and LikeButton unfavouriting.
 - **Content honesty:** "Explore Careers" CTA on About renamed "Partner with us"; placeholder social links on Contact are disabled and labelled "coming soon" instead of pointing to `#`.
