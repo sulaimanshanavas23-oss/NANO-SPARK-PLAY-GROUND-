@@ -6,13 +6,13 @@ Date: 2026-12-28
 ### 1. Mock admin login enabled by default (critical)
 **Before:** `isMockLoginEnabled()` returned `process.env.ADMIN_MOCK_LOGIN !== "false"` — mock admin login was enabled whenever the variable was absent, including production. A hardcoded signing secret (`MOCK_SESSION_SECRET`) lived in source, and the login route accepted `mock: true`.
 
-**After:**
-- `isMockLoginEnabled()` requires `NODE_ENV !== "production"` **and** `ADMIN_MOCK_LOGIN === "true"`.
-- Hardcoded secret removed. `getMockSessionSecret()` derives a key from `AUTH_SECRET` (SHA-256 domain-separated) or a random per-process value if absent.
-- `verifyMockSession` and login route use the derived secret.
-- Local dev convenience: when mock login is enabled, clicking Enter Playground routes through `GET /api/auth/mock-login?next=...`, which issues the short-lived mock cookie and redirects back (preserving lab query string); disabled in production, where `/admin` login is required.
-- `.env.example` documents "local development only" and default `false`.
-- Local `.env.local` still has `ADMIN_MOCK_LOGIN=true` for convenience; production ignores it.
+**After (temporary demo override, current):**
+- Clicking Enter Playground routes through `GET /api/auth/mock-login?next=...`, which issues an 8-hour HTTP-only demo admin cookie and redirects back (preserving the lab query string). No email/password is requested. Works in every environment.
+- `isMockLoginEnabled()` returns `ADMIN_MOCK_LOGIN !== "false"` — **enabled by default for the current demo**, including production. Set `ADMIN_MOCK_LOGIN=false` to restore the real admin login gate (`/admin` + credentials).
+- The earlier hardcoded secret was removed. `getMockSessionSecret()` derives a SHA-256 key from `AUTH_SECRET` (or a deterministic public demo fallback if absent, preventing multi-instance session loss). Mock and real admin sessions use separate derived keys.
+- `verifyMockSession`, `/api/auth/login`, and `/api/auth/mock-login` use the derived secret.
+- `.env.example` documents the demo default and how to disable it.
+- **Accepted risk (temporary):** anyone can obtain the demo admin session, which unlocks `/playground` and causes `/admin` to show the authorized state. Do not treat playground or admin as protected while this is enabled; set `ADMIN_MOCK_LOGIN=false` before storing sensitive data. Previously documented production block is intentionally suspended per current request.
 
 ### 2. Lab proxy hardening (high)
 **Before:** Host-only allowlist, automatic redirect following (`redirect: "follow"`), unbounded cache, no rate limit, returned non-HTML upstream bytes, static shared browser UA.
